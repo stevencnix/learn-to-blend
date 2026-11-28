@@ -1,5 +1,7 @@
 """GUI smoke test: opens Blender, starts lessons, screenshots the UI, quits.
 
+Pass a .blend before --python to skip the splash screen; LTB_FRAME=<distance> frames work + reference.
+
     flatpak run org.blender.Blender --factory-startup --python tests/gui_smoke.py -- lesson_id [lesson_id...]
 """
 import os, sys
@@ -12,6 +14,15 @@ os.makedirs(OUT, exist_ok=True)
 import bpy
 import learn_to_blender as ltb
 ltb.register()
+if os.environ.get("LTB_FRAME"):
+    # Screenshot mode: scripts can't switch sidebar tabs, so show the Learn panels in the Item tab.
+    from learn_to_blender import ui as _ui
+    for c in _ui.classes:
+        if getattr(c, "bl_space_type", None) == 'VIEW_3D' and hasattr(c, "bl_category"):
+            bpy.utils.unregister_class(c)
+            c.bl_category = "Item"
+            c.bl_order = -10
+            bpy.utils.register_class(c)
 from learn_to_blender import engine
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -57,6 +68,14 @@ def run():
                 print("solve failed", e)
         s.goto(st)
     open_sidebar()
+    if os.environ.get("LTB_FRAME"):
+        with bpy.context.temp_override(window=win, area=area, region=region):
+            bpy.ops.ltb.frame(target='BOTH')
+            rv = area.spaces.active.region_3d
+            rv.view_distance = float(os.environ["LTB_FRAME"])
+            if os.environ.get("LTB_GHOST"):
+                bpy.ops.ltb.ref(action='GHOST')
+                bpy.ops.ltb.frame(target='WORK')
     bpy.app.timers.register(lambda: shot(lid, st), first_interval=1.5)
     return None
 

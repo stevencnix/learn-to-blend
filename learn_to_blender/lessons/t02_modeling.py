@@ -82,8 +82,9 @@ def _roof_faces(bm):
 
 
 def h_chimney(bm):
-    f = max(_roof_faces(bm), key=lambda f: f.calc_center_median().y)
-    r = bmesh.ops.inset_region(bm, faces=[f], thickness=0.3, depth=0.0, use_even_offset=True)
+    f = min(_roof_faces(bm), key=lambda f: f.calc_center_median().y)   # front roof, same side as the window
+    bmesh.ops.inset_region(bm, faces=[f], thickness=0.3, depth=0.0, use_even_offset=True)
+    H.scale_verts(bm, f.verts, (0.35, 1, 1))   # narrow it on X so the chimney is square
     H.extrude_faces(bm, [f], (0, 0, 0.7))
 
 
@@ -209,9 +210,10 @@ move the mouse inward, then click. Inset makes a smaller face inside the selecte
              "into the wall a little (or type -0.2). That gives the window depth.",
              chk_window_pushed, keys="E  -0.2  Enter", solve=on_learner("house", h_push_window),
              ref=on_ref("house", h_push_window)),
-        Step("Add a chimney", """Select one of the two roof faces. Inset it (I), then extrude the inner face
-straight up (E, then Z to lock to the vertical axis, type 0.7, Enter).""",
-             chk_chimney, keys="I  ·  E  Z  0.7", solve=on_learner("house", h_chimney),
+        Step("Add a chimney", """Select the front roof face (above the window). Inset it (I 0.3 Enter), then narrow the
+inner face on X so it's roughly square (S X 0.35 Enter). Finally extrude it straight up: E, then Z to lock
+to the vertical axis, 0.7, Enter.""",
+             chk_chimney, keys="I 0.3  ·  S X 0.35  ·  E Z 0.7", solve=on_learner("house", h_chimney),
              ref=on_ref("house", h_chimney)),
         Step("Back to Object Mode", "Press Tab to leave Edit Mode and admire your house.",
              in_object("house"), keys="Tab", solve=_tab("house", 'OBJECT')),

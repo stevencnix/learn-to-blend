@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Learn to Blender: interactive, step-by-step lessons inside Blender">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14161c"/>
+      <stop offset="1" stop-color="#262a35"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff9e28"/>
+      <stop offset="1" stop-color="#f5792a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#grid)"/>
+
+  <!-- floor axes, like the 3D viewport -->
+  <line x1="40" y1="262" x2="370" y2="219" stroke="#d9534f" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="80" y1="190" x2="420" y2="290" stroke="#8cc63f" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- step-by-step staircase of blocks -->
+  <g stroke="#ffb35c" stroke-width="2" stroke-linejoin="round">
+    <g fill="#3a3f4d">
+      <path d="M96 236 L146 211 L196 236 L146 261 Z" fill="#4a5060"/>
+      <path d="M96 236 L96 256 L146 281 L146 261 Z"/>
+      <path d="M196 236 L196 256 L146 281 L146 261 Z" fill="#30343f"/>
+    </g>
+    <g fill="#3a3f4d">
+      <path d="M146 196 L196 171 L246 196 L196 221 Z" fill="#4a5060"/>
+      <path d="M146 196 L146 236 L196 261 L196 221 Z"/>
+      <path d="M246 196 L246 236 L196 261 L196 221 Z" fill="#30343f"/>
+    </g>
+    <g fill="#3a3f4d">
+      <path d="M196 156 L246 131 L296 156 L246 181 Z" fill="#4a5060"/>
+      <path d="M196 156 L196 216 L246 241 L246 181 Z"/>
+      <path d="M296 156 L296 216 L246 241 L246 181 Z" fill="#30343f"/>
+    </g>
+  </g>
+  <!-- the glowing goal cube on top -->
+  <g filter="url(#glow)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+    <path d="M226 96 L256 81 L286 96 L256 111 Z" fill="url(#accent)"/>
+    <path d="M226 96 L226 126 L256 141 L256 111 Z" fill="#e0701f"/>
+    <path d="M286 96 L286 126 L256 141 L256 111 Z" fill="#b85614"/>
+  </g>
+  <!-- step markers -->
+  <g font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#14161c">
+    <circle cx="146" cy="236" r="11" fill="#ff9e28"/><text x="146" y="241" text-anchor="middle">1</text>
+    <circle cx="196" cy="196" r="11" fill="#ff9e28"/><text x="196" y="201" text-anchor="middle">2</text>
+    <circle cx="246" cy="156" r="11" fill="#ff9e28"/><text x="246" y="161" text-anchor="middle">3</text>
+  </g>
+
+  <!-- title block -->
+  <g font-family="'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+    <text x="420" y="132" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="-1">Learn to <tspan fill="url(#accent)">Blender</tspan></text>
+    <text x="423" y="178" font-size="25" fill="#c9ccd4">Interactive, step-by-step lessons — inside Blender.</text>
+    <text x="423" y="210" font-size="19" fill="#8b909c">No video to pause. The tutor checks your work and shows you how.</text>
+
+    <g font-size="16" font-weight="600">
+      <rect x="423" y="236" width="120" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
+      <text x="483" y="258" text-anchor="middle" fill="#ffb35c">32 lessons</text>
+      <rect x="555" y="236" width="110" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
+      <text x="610" y="258" text-anchor="middle" fill="#ffb35c">12 tracks</text>
+      <rect x="677" y="236" width="196" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
+      <text x="775" y="258" text-anchor="middle" fill="#ffb35c">Beginner → Expert</text>
+      <rect x="885" y="236" width="150" height="34" rx="17" fill="#5aa9ff" fill-opacity="0.12" stroke="#5aa9ff" stroke-opacity="0.55"/>
+      <text x="960" y="258" text-anchor="middle" fill="#8cc4ff">Blender 5.x</text>
+    </g>
+  </g>
+</svg>

@@ -561,15 +561,17 @@ def chk_thick(s):
 
 
 def solve_thick(s):
+    """Only fix a donut that is too flat: stretch it vertically to ~0.85 m tall."""
+    if chk_thick(s):
+        return
     o = _donut(s)
     with H.edit_bm(s, o) as bm:
-        for v in bm.verts:
-            r = Vector((v.co.x, v.co.y)).length
-            if r > 1e-6:
-                k = (1.0 + (r - 1.0) * 1.8) / r
-                v.co.x *= k
-                v.co.y *= k
-            v.co.z *= 1.8
+        zs = [v.co.z for v in bm.verts]
+        h = max(zs) - min(zs)
+        if h > 1e-6:
+            f = 0.85 / (h * abs(o.scale.z))
+            for v in bm.verts:
+                v.co.z *= f
     H.set_mode(s, o, 'OBJECT')
 
 
