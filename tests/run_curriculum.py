@@ -55,8 +55,13 @@ if "--list-md" in argv:
         group = by_track.get(tr.name, [])
         if not group:
             continue
-        first, last = group[0].number, group[-1].number
-        span = f"L{first}" if first == last else f"L{first}–L{last}"
+        nums = [l.number for l in group]
+        runs, start = [], nums[0]
+        for a, b in zip(nums, nums[1:] + [None]):
+            if b != a + 1:
+                runs.append(f"L{start}" if start == a else f"L{start}–L{a}")
+                start = b
+        span = ", ".join(runs)
         md(f"## {tr.number} · {tr.name} ({span})")
         md()
         md(tr.blurb)

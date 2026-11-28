@@ -54,6 +54,7 @@ _MODULES = [
     "g_graduate",
     "d_detail",
     "p05_hangar",
+    "x_upgrades",
 ]
 
 ALL = []

@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="85 lessons" src="https://img.shields.io/badge/lessons-85-FF9E28">
-  <img alt="800 steps" src="https://img.shields.io/badge/steps-800-FF9E28">
+  <img alt="89 lessons" src="https://img.shields.io/badge/lessons-89-FF9E28">
+  <img alt="828 steps" src="https://img.shields.io/badge/steps-828-FF9E28">
   <img alt="5 projects" src="https://img.shields.io/badge/projects-5-2E8B57">
   <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
@@ -63,7 +63,7 @@ four full projects, to graduate topics and a capstone scene of your own.
 
 ## 📚 Curriculum
 
-85 lessons in 20 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
+89 lessons in 20 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
 lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, the
 Graduate specialisms, Detail Modeling, and the detailed Sci-Fi Hangar project.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
@@ -84,8 +84,8 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **12 · The Full Suite** | `L29` 🟣 Compositing · `L30` 🔵 Video Sequencer · `L31` 🔵 Grease Pencil · `L32` 🟠 Python Scripting |
 | **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
 | **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
-| **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot |
-| **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot |
+| **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot · bonus: `L86` 🔴 Detailed Trees · `L87` 🟠 Rocks & Grass |
+| **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot · bonus: `L88` 🔴 Facade Detail · `L89` 🟠 Street Life |
 | **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
 | **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
 | **19 · Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
@@ -255,7 +255,8 @@ below is now built.
 | ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, **Capstone** |
 | ✅ **Detail Modeling** | `L73`–`L77`: hard-surface panels, greebles, human base mesh, vehicle from blueprints, cables |
 | ✅ **Project: Sci-Fi Hangar** | `L78`–`L85`: a detailed environment with a dropship, crew, machinery and god-ray lighting |
-| 🚧 **Next** | Bonus detail chapters for Natural World (realistic trees, rocks, grass) and City Block (facade detail, street props, cars, people) |
+| ✅ **Year 3 bonus chapters** | `L86`–`L87` Natural World: detailed trees, rocks & grass · `L88`–`L89` City Block: facade detail, street life |
+| 🚧 **Next** | **Realism**: photographic CC0 textures, HDRIs and scanned assets from Poly Haven, and a photoreal rainy neon-alley project |
 | 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.

@@ -11,6 +11,10 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
 - **Project: Sci-Fi Hangar** (`L78`–`L85`): a detailed eight-chapter environment with panelled walls, a landing
   pad with radial lights, a dropship and hover car, kitbashed machinery, hoses and pipes, crew and cargo,
   god-ray lighting and a cinematic hero shot.
+- **Bonus chapters** for Year 3 (registered at the end so codes stay stable): Natural World 7-8 (`L86`–`L87`:
+  branching Skin-modifier trees with leaf cards, displaced rocks, a grass layer) and City Block 7-8
+  (`L88`–`L89`: window frames, cornices, balconies, random floor modules, shops; cars, a crossing, street
+  furniture, a traffic light, pedestrians).
 
 ## 1.1.0 (2026-11-28)
 

@@ -644,7 +644,7 @@ L47  Link, Append & Library Overrides
       L47S9    Lesson complete!
 ```
 
-## 15 · Year 3: Project · Natural World (L48–L53)
+## 15 · Year 3: Project · Natural World (L48–L53, L86–L87)
 
 A six-chapter mountain lake valley: terrain, slope and height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot.
 
@@ -706,9 +706,22 @@ L53  Nature 6 · The Landscape Shot
       L53S6    Render it
       L53S7    Where to go next
       L53S8    Lesson complete!
+L86  Nature 7 · Detailed Trees
+      L86S1    About this lesson
+      L86S2    A branching skeleton
+      L86S3    Taper and bark
+      L86S4    Leaves
+      L86S5    Plant the new forest
+      L86S6    Lesson complete!
+L87  Nature 8 · Rocks & Grass
+      L87S1    About this lesson
+      L87S2    Three rocks
+      L87S3    Scatter the rocks
+      L87S4    Grass
+      L87S5    Lesson complete!
 ```
 
-## 16 · Year 3: Project · City Block (L54–L59)
+## 16 · Year 3: Project · City Block (L54–L59, L88–L89)
 
 A six-chapter night street: real street dimensions, a modular building kit, a Geometry Nodes building generator, street details, night lighting and the shot.
 
@@ -767,6 +780,25 @@ L59  City 6 · The Street Shot
       L59S5    Render it
       L59S6    Where to go next
       L59S7    Lesson complete!
+L88  City 7 · Facade Detail
+      L88S1    About this lesson
+      L88S2    Show the kit
+      L88S3    Window frames
+      L88S4    A cornice
+      L88S5    A balcony variant
+      L88S6    Mix the floors at random
+      L88S7    Shops at street level
+      L88S8    Hide the kit again
+      L88S9    Lesson complete!
+L89  City 8 · Street Life
+      L89S1    About this lesson
+      L89S2    Parked cars
+      L89S3    A zebra crossing
+      L89S4    Street furniture
+      L89S5    A traffic light
+      L89S6    People
+      L89S7    Render the street again
+      L89S8    Lesson complete!
 ```
 
 ## 17 · Year 3: Project · Stylised World (L60–L64)
@@ -860,7 +892,7 @@ L68  Fire, Smoke & Liquid (Mantaflow)
       L68S4    More detail
       L68S5    Glowing flames
       L68S6    A splash of water
-      L68S7    Liquid detail
+      L68S7    Liquid detailBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
       L68S8    Bake before you render
       L68S9    Lesson complete!
 L69  Render Passes, View Layers & Light Linking
@@ -892,7 +924,7 @@ L71  Write Your Own Add-on
 L72  Capstone: Your Own Scene
       L72S1    About this lesson
       L72S2    The brief
-      L72S3    Build your sceneBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L72S3    Build your scene
       L72S4    Lesson complete!
 ```
 
