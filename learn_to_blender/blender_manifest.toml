@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "learn_to_blender"
+version = "1.0.0"
+name = "Learn to Blender"
+tagline = "Interactive step-by-step Blender lessons, inside Blender"
+maintainer = "Steven Nix"
+type = "add-on"
+
+website = "https://github.com/stevencnix/learn-to-blend"
+tags = ["User Interface", "Modeling", "System"]
+
+blender_version_min = "5.0.0"
+
+license = ["SPDX:MIT"]
+
+[permissions]
+files = "Save lesson progress to the extension's own user folder"

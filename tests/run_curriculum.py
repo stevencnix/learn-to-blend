@@ -1,0 +1,114 @@
+"""Headless curriculum test.
+
+Runs every lesson: for each step, checks that the step's check does NOT pass
+before the solution, runs the tutor's "Show Me" solution, and checks that the
+check then passes. Also builds the reference model at every step.
+
+    flatpak run org.blender.Blender -b --factory-startup --python tests/run_curriculum.py -- [lesson_id ...]
+"""
+
+import os
+import sys
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+os.environ.setdefault("LTB_PROGRESS_DIR", os.path.join(ROOT, ".scratch", "progress"))
+
+import bpy  # noqa: E402
+
+import learn_to_blender as ltb  # noqa: E402
+
+try:
+    bpy.ops.preferences.addon_enable(module='cycles')
+except Exception as e:
+    print('cycles not available', e)
+
+ltb.register()
+from learn_to_blender import engine, lessons  # noqa: E402
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+only = set(a for a in argv if not a.startswith("-"))
+verbose = "-v" in argv
+
+
+def clean_scene():
+    scn = bpy.context.scene
+    if bpy.context.object and bpy.context.object.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    for o in list(scn.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    for c in list(scn.collection.children):
+        scn.collection.children.unlink(c)
+    for k in list(scn.keys()):
+        del scn[k]
+    ts = scn.tool_settings
+    ts.use_snap = False
+    ts.use_proportional_edit = False
+    ts.transform_pivot_point = 'MEDIAN_POINT'
+    scn.frame_current = 1
+    for ng in list(bpy.data.node_groups):
+        if ng.users == 0:
+            bpy.data.node_groups.remove(ng)
+
+
+problems = []
+weak = []
+total_steps = 0
+for lesson in lessons.ALL:
+    if only and lesson.id not in only:
+        continue
+    clean_scene()
+    try:
+        s = engine.start(lesson, bpy.context, new_scene=False)
+    except Exception:
+        problems.append((lesson.id, "start", traceback.format_exc()))
+        continue
+    for i in range(1, len(lesson.steps) - 1):
+        s.goto(i)
+        st = s.step
+        total_steps += 1
+        if s.ref_error:
+            problems.append((lesson.id, f"{i} {st.title} [reference]", s.ref_error))
+        if st.check is None:
+            continue
+        if st.interactive:
+            if st.solve and verbose:
+                print("  (interactive, skipped)", st.title)
+            continue
+        bpy.context.view_layer.update()
+        pre = s.evaluate()
+        if pre:
+            weak.append((lesson.id, i, st.title))
+        if st.solve is None:
+            problems.append((lesson.id, f"{i} {st.title}", "check step has no solve"))
+            continue
+        try:
+            s.solve()
+        except Exception:
+            problems.append((lesson.id, f"{i} {st.title} [solve]", traceback.format_exc()))
+            continue
+        bpy.context.view_layer.update()
+        ok = s.evaluate()
+        if not ok:
+            problems.append((lesson.id, f"{i} {st.title} [check failed after solve]", s.last_error or ""))
+        elif verbose:
+            print("  ok", lesson.id, i, st.title)
+    # final reference
+    s.ref_final = True
+    engine.rebuild_reference(s)
+    if s.ref_error:
+        problems.append((lesson.id, "final reference", s.ref_error))
+    engine.stop()
+    print(f"[done] {lesson.id}")
+
+print("\n==== SUMMARY ====")
+print(f"lessons: {len([l for l in lessons.ALL if not only or l.id in only])}  steps: {total_steps}")
+for w in weak:
+    print("WEAK (passes before solve):", w)
+for p in problems:
+    print("PROBLEM:", p[0], "|", p[1])
+    if p[2]:
+        print("   ", p[2].strip().replace("\n", "\n    ")[-1200:])
+print("RESULT:", "FAIL" if problems else "PASS")
