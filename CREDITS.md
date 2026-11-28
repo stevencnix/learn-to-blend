@@ -39,8 +39,8 @@ by the [Blender Foundation](https://www.blender.org/) and contributors, under Bl
 
 ## Facts and real-world data
 
-The Subway Station and Natural World projects use public, general real-world measurements to set their scale: standard-gauge
-track (1,435 mm), typical platform height (about 1 m), eye height (about 1.6 m) and the index of refraction of water (1.33). These are common
+The Subway Station, Natural World and City Block projects use public, general real-world measurements to set their scale: standard-gauge
+track (1,435 mm), typical platform height (about 1 m), eye height (about 1.6 m) the index of refraction of water (1.33), and typical street dimensions (3.5 m lanes, 15 cm kerbs, 3.2 m floor-to-floor heights). These are common
 engineering facts, not anyone's copyrighted work.
 
 ## Adding third-party content (rules for contributors)

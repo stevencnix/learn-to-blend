@@ -602,4 +602,58 @@ L53  nature_6_shot          Nature 6 · The Landscape Shot
       L53S6    Render it
       L53S7    Where to go next
       L53S8    Lesson complete!
+L54  city_1_layout          City 1 · Street Layout
+      L54S1    About this lesson
+      L54S2    The plan
+      L54S3    A Street collection
+      L54S4    The road
+      L54S5    The north pavement
+      L54S6    The south pavement
+      L54S7    A building plot
+      L54S8    Save the project
+      L54S9    Lesson complete!
+L55  city_2_kit             City 2 · A Modular Building Kit
+      L55S1    About this lesson
+      L55S2    A Kit collection
+      L55S3    The floor block
+      L55S4    Windows
+      L55S5    Wall and glass
+      L55S6    A roof slab
+      L55S7    Lesson complete!
+L56  city_3_generator       City 3 · The Building Generator
+      L56S1    About this lesson
+      L56S2    Geometry Nodes on the plot
+      L56S3    A Floors input
+      L56S4    Stack the floors
+      L56S5    A roof on top
+      L56S6    A street of buildings
+      L56S7    Hide the kit
+      L56S8    Ideas for more variety
+      L56S9    Lesson complete!
+L57  city_4_details         City 4 · Street Details
+      L57S1    About this lesson
+      L57S2    A Details collection
+      L57S3    Dashed centre line
+      L57S4    A street lamp
+      L57S5    A row of lamps
+      L57S6    Lamps on the other side
+      L57S7    Lesson complete!
+L58  city_5_night           City 5 · Night Lighting
+      L58S1    About this lesson
+      L58S2    Switch to Cycles
+      L58S3    Night falls
+      L58S4    Moonlight
+      L58S5    Lamps on
+      L58S6    Some windows lit
+      L58S7    Concrete pavements
+      L58S8    A wet road
+      L58S9    Lesson complete!
+L59  city_6_shot            City 6 · The Street Shot
+      L59S1    About this lesson
+      L59S2    Find the shot
+      L59S3    Render settings
+      L59S4    A glow around the lights
+      L59S5    Render it
+      L59S6    Where to go next
+      L59S7    Lesson complete!
 ```

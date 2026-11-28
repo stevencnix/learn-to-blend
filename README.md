@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="53 lessons" src="https://img.shields.io/badge/lessons-53-FF9E28">
-  <img alt="546 steps" src="https://img.shields.io/badge/steps-546-FF9E28">
+  <img alt="59 lessons" src="https://img.shields.io/badge/lessons-59-FF9E28">
+  <img alt="594 steps" src="https://img.shields.io/badge/steps-594-FF9E28">
   <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -55,8 +55,8 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-53 lessons in 15 tracks: 32 core lessons from your first orbit around the viewport to retopology and
-Python, an 8-chapter environment project, Year 2's production asset skills, and Year 3's first world.
+59 lessons in 16 tracks: 32 core lessons from your first orbit around the viewport to retopology and
+Python, an 8-chapter environment project, Year 2's production asset skills, and two Year 3 world projects.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -76,6 +76,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
 | **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
 | **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot |
+| **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -141,6 +142,22 @@ A six-chapter world build in one scene, with checkpoints so you can start at any
 | `L52` Sky & Atmosphere | A low sun, a physical sky, haze | Sun lamps, Sky Texture, Principled Volume |
 | `L53` The Landscape Shot | The final render | Eye-level framing, thirds, adaptive sampling, denoising, exposure |
 
+## 🌃 Year 3 Project: City Block
+
+<p align="center">
+  <img src="assets/city-render.jpg" alt="Cycles render of the finished night street: brick buildings of different heights with randomly lit windows, rows of glowing street lamps, and a wet road reflecting the lights" width="100%">
+  <br><sub>The finished street (<b>L59</b>), rendered in Cycles. Every building comes from one Geometry Nodes generator.</sub>
+</p>
+
+| Chapter | You build | You learn |
+|---|---|---|
+| `L54` Street Layout | A 60 m road, kerbs, pavements, a building plot | Real street dimensions, collections, typed transforms |
+| `L55` A Modular Building Kit | A 3.2 m floor module with recessed windows, a roof slab | Modules that stack, origins, individual insets, material slots |
+| `L56` The Building Generator | Nine buildings from one node group | Exposed group inputs, Mesh Line, Instance on Points, Math, shared node groups |
+| `L57` Street Details | Dashed centre line, two rows of street lamps | Constant-offset arrays, real spacing |
+| `L58` Night Lighting | Night sky, moonlight, glowing lamps, randomly lit windows, wet asphalt | Emission as light (light tree), Object Info > Random, roughness masks |
+| `L59` The Street Shot | The final render | Low wide cameras, leading lines, Bloom glare |
+
 ## 🗺️ Roadmap
 
 The goal is a complete Blender education, from first steps to graduate-level specialisms.
@@ -149,7 +166,7 @@ The goal is a complete Blender education, from first steps to graduate-level spe
 |---|---|
 | ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
 | ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
-| 🚧 **Year 3: Scenes & worlds** | ✅ **Natural World** (`L48`–`L53`) · next: **City Block** (procedural buildings) · **Stylised World** (toon shading, outlines) · water & weather |
+| 🚧 **Year 3: Scenes & worlds** | ✅ **Natural World** (`L48`–`L53`) · ✅ **City Block** (`L54`–`L59`) · next: **Stylised World** (toon shading, outlines) · water & weather |
 | **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
 
 New lessons are always added at the end, so existing lesson codes never change.

@@ -30,6 +30,8 @@ TRACKS = [
           "trim sheets & decals, baking, shape keys & drivers, hair, and linking from libraries."),
     Track(15, "Year 3: Project · Natural World", "A six-chapter mountain lake valley: terrain, slope and "
           "height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot."),
+    Track(16, "Year 3: Project · City Block", "A six-chapter night street: real street dimensions, a modular "
+          "building kit, a Geometry Nodes building generator, street details, night lighting and the shot."),
 ]
 
 _MODULES = [
@@ -39,6 +41,7 @@ _MODULES = [
     "p01_subway",
     "y2_assets",
     "p02_nature",
+    "p03_city",
 ]
 
 ALL = []
