@@ -954,3 +954,78 @@ L77  Cables, Pipes & Hoses
       L77S7    Lesson complete!
 ```
 
+## 20 · Project: Sci-Fi Hangar (L78–L85)
+
+An eight-chapter detailed environment: panelled walls, a landing pad, a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot.
+
+```text
+L78  Hangar 1 · Blockout & Scale
+      L78S1    About this lesson
+      L78S2    The plan
+      L78S3    A Structure collection
+      L78S4    The floor
+      L78S5    The back wall
+      L78S6    Side walls
+      L78S7    The ceiling
+      L78S8    Cut the hangar door
+      L78S9    A person for scale
+      L78S10   An eye-level camera
+      L78S11   Save the project
+      L78S12   Lesson complete!
+L79  Hangar 2 · Panelled Walls & Beams
+      L79S1    About this lesson
+      L79S2    A wall module
+      L79S3    Tile the wall
+      L79S4    Both walls
+      L79S5    Dark structure
+      L79S6    Ceiling beams
+      L79S7    Detail at scale
+      L79S8    Lesson complete!
+L80  Hangar 3 · Floor, Landing Pad & Lights
+      L80S1    About this lesson
+      L80S2    Steel floor plates
+      L80S3    The landing pad
+      L80S4    Hazard ring
+      L80S5    Radial guide lights
+      L80S6    Lesson complete!
+L81  Hangar 4 · The Dropship
+      L81S1    About this lesson
+      L81S2    The fuselage
+      L81S3    Swept wings
+      L81S4    Engines
+      L81S5    Landing gear
+      L81S6    A parked hover car
+      L81S7    Lesson complete!
+L82  Hangar 5 · Greebles, Cables & Pipes
+      L82S1    About this lesson
+      L82S2    Bring in the greebles
+      L82S3    Machinery on the back wall
+      L82S4    Refuelling hoses
+      L82S5    Pipes along the walls
+      L82S6    Lesson complete!
+L83  Hangar 6 · Crew & Cargo
+      L83S1    About this lesson
+      L83S2    Cargo crates
+      L83S3    Pose a crew member
+      L83S4    A crew around the ship
+      L83S5    Lesson complete!
+L84  Hangar 7 · Lighting & Atmosphere
+      L84S1    About this lesson
+      L84S2    Cycles and darkness
+      L84S3    The planet outside
+      L84S4    Ceiling light strips
+      L84S5    Spotlights on the ship
+      L84S6    Haze and god rays
+      L84S7    Lesson complete!
+L85  Hangar 8 · The Hero Shot
+      L85S1    About this lesson
+      L85S2    A heroic angle
+      L85S3    Focus on the ship
+      L85S4    Glow
+      L85S5    Lens character
+      L85S6    Render settings
+      L85S7    Render it
+      L85S8    Push it further
+      L85S9    Lesson complete!
+```
+

@@ -5,9 +5,9 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="77 lessons" src="https://img.shields.io/badge/lessons-77-FF9E28">
-  <img alt="740 steps" src="https://img.shields.io/badge/steps-740-FF9E28">
-  <img alt="4 projects" src="https://img.shields.io/badge/projects-4-2E8B57">
+  <img alt="85 lessons" src="https://img.shields.io/badge/lessons-85-FF9E28">
+  <img alt="800 steps" src="https://img.shields.io/badge/steps-800-FF9E28">
+  <img alt="5 projects" src="https://img.shields.io/badge/projects-5-2E8B57">
   <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -20,6 +20,7 @@
   <a href="#%EF%B8%8F-year-3-project-natural-world">Year 3</a> ·
   <a href="#-graduate-specialisms">Graduate</a> ·
   <a href="#-detail-modeling">Detail</a> ·
+  <a href="#-project-sci-fi-hangar">Hangar</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-using-it">Using it</a> ·
   <a href="#%EF%B8%8F-lesson-codes">Lesson codes</a> ·
@@ -51,7 +52,7 @@ four full projects, to graduate topics and a capstone scene of your own.
 | ⚠️ **Live warnings** | If a step needs Object Mode and you're in Edit Mode, the tutor says so and offers a one-click fix. |
 | 🛟 **Safe by design** | Every lesson runs in its own new scene. Your other work is never touched. |
 | 💾 **Progress** | Completed lessons get a tick and you can resume a lesson partway through. A lesson in progress is saved with your `.blend`. |
-| 🧱 **Projects with checkpoints** | Four multi-chapter projects build one scene each. Start any chapter and the tutor rebuilds the earlier chapters for you. Open-ended challenges end with a checklist. |
+| 🧱 **Projects with checkpoints** | Five multi-chapter projects build one scene each. Start any chapter and the tutor rebuilds the earlier chapters for you. Open-ended challenges end with a checklist. |
 | 📋 **Copy buttons** | Steps that need a file path or a block of code put it on your clipboard with one click. |
 | 🏷️ **Lesson codes** | Every step has a short code such as **L2S4**, handy for notes and bug reports. |
 
@@ -62,9 +63,9 @@ four full projects, to graduate topics and a capstone scene of your own.
 
 ## 📚 Curriculum
 
-77 lessons in 19 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
+85 lessons in 20 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
 lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, the
-Graduate specialisms, and Detail Modeling.
+Graduate specialisms, Detail Modeling, and the detailed Sci-Fi Hangar project.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -88,6 +89,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
 | **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
 | **19 · Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
+| **20 · Project: Sci-Fi Hangar** | `L78` 🟠 Blockout & Scale · `L79` 🟠 Panelled Walls & Beams · `L80` 🟠 Floor, Landing Pad & Lights · `L81` 🔴 The Dropship · `L82` 🟠 Greebles, Cables & Pipes · `L83` 🟣 Crew & Cargo · `L84` 🔴 Lighting & Atmosphere · `L85` 🟠 The Hero Shot |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -220,6 +222,26 @@ upcoming Sci-Fi Hangar project.
 | `L76` Vehicle from Blueprints | A hover car | Reference blueprints, stations, profile and belt line, mirror modelling, material zones |
 | `L77` Cables, Pipes & Hoses | Cable bundles and a clamped pipe | Bezier curves, Bevel Depth, sag, Array (Fit Curve) + Curve modifier |
 
+## 🚀 Project: Sci-Fi Hangar
+
+<p align="center">
+  <img src="assets/hangar-render.jpg" alt="Cycles render of the sci-fi hangar: a white dropship with swept wings and engines on a landing pad ringed by cyan lights, fuel hoses running to it, crew in orange flight suits, panelled dark walls covered in machinery, ceiling beams with light strips, and warm hazy sunlight pouring through the hangar door" width="100%">
+  <br><sub>The finished hangar (<b>L85</b>), rendered in Cycles. The panels, ship, crew, greebles and hoses all come from the Detail Modeling techniques.</sub>
+</p>
+
+An eight-chapter detailed environment that puts the Detail Modeling lessons to work:
+
+| Chapter | You build | You learn |
+|---|---|---|
+| `L78` Blockout & Scale | A 30 x 20 x 10 m hangar, a door cut with a Boolean, a person, an eye-level camera | Planning big interiors, Boolean openings, scale references |
+| `L79` Panelled Walls & Beams | A detailed wall module tiled over both walls, a dark shell, I-beams | Modules that tile, two-way arrays, mirroring around an object |
+| `L80` Floor, Landing Pad & Lights | Steel floor plates, a pad with a hazard ring, 16 guide lights | Brick Texture plates, material zones, radial arrays |
+| `L81` The Dropship | A 10 m ship with swept wings, engines and landing gear, plus a parked hover car | Re-using a technique at scale, parts mirrored around a body |
+| `L82` Greebles, Cables & Pipes | Machinery on the back wall, refuelling hoses, wall pipes | Re-using a kit, hoses that connect things, clamped pipes |
+| `L83` Crew & Cargo | Crates and a posed crew | Linked duplicates, posing a base mesh, placing people |
+| `L84` Lighting & Atmosphere | Sunlight through the door, light strips, spotlights, haze | Motivated lighting, god rays, warm vs cool |
+| `L85` The Hero Shot | The final render | Low heroic angles, depth of field, glare, lens distortion |
+
 ## 🗺️ Roadmap
 
 The goal was a complete Blender education, from first steps to graduate-level specialisms. Every stage
@@ -232,7 +254,8 @@ below is now built.
 | ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`) · **City Block** (`L54`–`L59`) · **Stylised World** (`L60`–`L64`) |
 | ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, **Capstone** |
 | ✅ **Detail Modeling** | `L73`–`L77`: hard-surface panels, greebles, human base mesh, vehicle from blueprints, cables |
-| 🚧 **Next** | **Project: Sci-Fi Hangar** (detailed world with a vehicle, people, cables and lights) · bonus detail chapters for Natural World and City Block |
+| ✅ **Project: Sci-Fi Hangar** | `L78`–`L85`: a detailed environment with a dropship, crew, machinery and god-ray lighting |
+| 🚧 **Next** | Bonus detail chapters for Natural World (realistic trees, rocks, grass) and City Block (facade detail, street props, cars, people) |
 | 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.

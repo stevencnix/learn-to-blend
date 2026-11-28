@@ -38,6 +38,8 @@ TRACKS = [
           "cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and a capstone."),
     Track(19, "Detail Modeling", "Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, "
           "a human base mesh, a vehicle from blueprints, and cables & pipes."),
+    Track(20, "Project: Sci-Fi Hangar", "An eight-chapter detailed environment: panelled walls, a landing pad, "
+          "a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot."),
 ]
 
 _MODULES = [
@@ -51,6 +53,7 @@ _MODULES = [
     "p04_stylised",
     "g_graduate",
     "d_detail",
+    "p05_hangar",
 ]
 
 ALL = []

@@ -8,6 +8,9 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
 
 - **Detail Modeling** (`L73`–`L77`): hard-surface panelling, greebles & kitbashing, a human base mesh with the
   Skin modifier, a hover car from code-drawn blueprints, and cables & pipes.
+- **Project: Sci-Fi Hangar** (`L78`–`L85`): a detailed eight-chapter environment with panelled walls, a landing
+  pad with radial lights, a dropship and hover car, kitbashed machinery, hoses and pipes, crew and cargo,
+  god-ray lighting and a cinematic hero shot.
 
 ## 1.1.0 (2026-11-28)
 

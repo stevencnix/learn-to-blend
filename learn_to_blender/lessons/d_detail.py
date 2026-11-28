@@ -560,12 +560,22 @@ SKELETON = [
 CENTRE = {"pelvis", "belly", "chest", "neck", "head", "crown"}
 
 
-def human_skeleton_bm(bm, upto="all"):
-    """Build the vertex skeleton (right half + centre line). Returns {name: vert}."""
+ARM = ("elbow", "wrist", "hand")
+
+
+def human_skeleton_bm(bm, upto="all", pose="T", arm_angle=75.0):
+    """Build the vertex skeleton (right half + centre line). Returns {name: vert}.
+
+    pose "T" is the modelling T-pose; "idle" swings the arms down by arm_angle degrees."""
     vs = {}
+    pivot = Vector(next(co for n, co, *_ in SKELETON if n == "shoulder"))
+    rot = Matrix.Rotation(math.radians(arm_angle), 3, 'Y')
     for name, co, _r, parent in SKELETON:
         if upto == "spine" and name not in CENTRE:
             continue
+        co = Vector(co)
+        if pose == "idle" and name in ARM:
+            co = pivot + rot @ (co - pivot)
         vs[name] = bm.verts.new(co)
         if parent and parent in vs:
             bm.edges.new((vs[parent], vs[name]))
@@ -573,25 +583,31 @@ def human_skeleton_bm(bm, upto="all"):
 
 
 def set_skin_radii(o):
+    """Skin radius per joint: by vertex order for built skeletons, else by nearest joint position."""
     me = o.data
     if not me.skin_vertices:
         me.skin_vertices.new()
-    rad = {tuple(round(c, 3) for c in co): r for _, co, r, _ in SKELETON}
-    for v, d in zip(me.vertices, me.skin_vertices[0].data):
-        r = rad.get(tuple(round(c, 3) for c in v.co))
-        if r:
+    data = me.skin_vertices[0].data
+    if len(me.vertices) == len(SKELETON):
+        for d, (_, _, r, _) in zip(data, SKELETON):
+            d.radius = (r, r * 0.85)
+        return
+    for v, d in zip(me.vertices, data):
+        _, co, r, _ = min(SKELETON, key=lambda j: (Vector(j[1]) - v.co).length)
+        if (Vector(co) - v.co).length < 0.12:
             d.radius = (r, r * 0.85)
 
 
-def make_human(s, name="Person", loc=(0, 0, 0), coll=None, apply=False):
+def make_human(s, name="Person", loc=(0, 0, 0), coll=None, pose="T", rot_z=0.0, arm_angle=75.0, material=None):
     """A complete skin-modifier human (used by later lessons and projects)."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
-    human_skeleton_bm(bm)
+    human_skeleton_bm(bm, pose=pose, arm_angle=arm_angle)
     bm.to_mesh(me)
     bm.free()
     o = bpy.data.objects.new(name, me)
     o.location = loc
+    o.rotation_euler.z = rot_z
     (coll or s.scene.collection).objects.link(o)
     m = o.modifiers.new("Mirror", 'MIRROR')
     m.use_clip = True
@@ -600,6 +616,8 @@ def make_human(s, name="Person", loc=(0, 0, 0), coll=None, apply=False):
     sub = o.modifiers.new("Subdivision", 'SUBSURF')
     sub.levels = sub.render_levels = 2
     H.shade_smooth(o)
+    if material:
+        me.materials.append(material)
     return o
 
 
