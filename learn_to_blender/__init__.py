@@ -7,7 +7,7 @@ import bpy
 from bpy.app.handlers import persistent
 from bpy.props import BoolProperty, EnumProperty, FloatProperty, StringProperty
 
-from . import engine, overlay, ui, lessons
+from . import engine, overlay, ui, lessons  # noqa: F401  (lessons: load the curriculum at enable time)
 
 
 class LTB_Preferences(bpy.types.AddonPreferences):

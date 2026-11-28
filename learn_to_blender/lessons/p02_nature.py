@@ -21,45 +21,6 @@ WATER_Z = -1.2
 TREE_SPOT = (40.0, 0.0, 0.0)      # where the tree models are made (off the terrain)
 
 
-def _aim(loc, target):
-    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-
-
-def _node(t, idname, loc, key=None):
-    """Reuse the node tagged `key` (or the only one of that type), else add it."""
-    for n in t.nodes:
-        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
-            return n
-    n = t.nodes.new(idname)
-    n.location = loc
-    if key:
-        n["ltb"] = key
-    return n
-
-
-def _out(n, name=None):
-    return next(o for o in n.outputs if o.enabled and (name is None or o.name == name))
-
-
-def _in(n, name):
-    return next(i for i in n.inputs if i.enabled and i.name == name)
-
-
-def _upstream(socket, depth=14):
-    out = []
-    if depth <= 0:
-        return out
-    for l in socket.links:
-        out.append((l.from_node, l.from_socket))
-        for i in l.from_node.inputs:
-            out += _upstream(i, depth - 1)
-    return out
-
-
-def _up_ids(socket):
-    return {n.bl_idname for n, _ in _upstream(socket)}
-
-
 # ===========================================================================
 # Chapter 1 - Terrain
 # ===========================================================================
@@ -278,7 +239,7 @@ def _mixes(t):
 
 def _fed_by(n, socket_name, out_name):
     """Does input `socket_name` of n get a value from a SeparateXYZ fed by an output called `out_name`?"""
-    for node, _ in _upstream(_in(n, socket_name)):
+    for node, _ in H.upstream(H.sock_in(n, socket_name)):
         if node.bl_idname == 'ShaderNodeSeparateXYZ':
             for l in node.inputs[0].links:
                 if l.from_socket.name == out_name:
@@ -298,7 +259,7 @@ def _base_from(t, node):
     p = H.first(H.nodes_of(t, 'ShaderNodeBsdfPrincipled'))
     if not p or not p.inputs["Base Color"].is_linked:
         return False
-    return node in [n for n, _ in _upstream(p.inputs["Base Color"])]
+    return node in [n for n, _ in H.upstream(p.inputs["Base Color"])]
 
 
 def chk_ground_mat(s):
@@ -322,63 +283,63 @@ def chk_slope(s):
 
 def build_slope(t):
     p = H.first(H.nodes_of(t, 'ShaderNodeBsdfPrincipled'))
-    geo = _node(t, 'ShaderNodeNewGeometry', (-1100, 300), "geo")
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-900, 300), "slope sep")
-    ramp = _node(t, 'ShaderNodeValToRGB', (-700, 300), "slope ramp")
+    geo = H.node(t, 'ShaderNodeNewGeometry', (-1100, 300), "geo")
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-900, 300), "slope sep")
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-700, 300), "slope ramp")
     el = ramp.color_ramp.elements
     el[0].position, el[-1].position = 0.82, 0.9
-    mix = _node(t, 'ShaderNodeMix', (-400, 300), "slope mix")
+    mix = H.node(t, 'ShaderNodeMix', (-400, 300), "slope mix")
     mix.data_type = 'RGBA'
-    _in(mix, "A").default_value = (*ROCK, 1)
-    _in(mix, "B").default_value = (*GRASS, 1)
+    H.sock_in(mix, "A").default_value = (*ROCK, 1)
+    H.sock_in(mix, "B").default_value = (*GRASS, 1)
     t.links.new(geo.outputs["Normal"], sep.inputs[0])
     t.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
-    t.links.new(ramp.outputs["Color"], _in(mix, "Factor"))
+    t.links.new(ramp.outputs["Color"], H.sock_in(mix, "Factor"))
     if not _snow_mix(t):
-        t.links.new(_out(mix), p.inputs["Base Color"])
+        t.links.new(H.sock_out(mix), p.inputs["Base Color"])
 
 
 def chk_variation(s):
     m = _slope_mix(_gtree(s))
-    return bool(m and ('ShaderNodeTexNoise' in _up_ids(_in(m, "B")) or 'ShaderNodeTexNoise' in _up_ids(_in(m, "A"))))
+    return bool(m and ('ShaderNodeTexNoise' in H.upstream_ids(H.sock_in(m, "B")) or 'ShaderNodeTexNoise' in H.upstream_ids(H.sock_in(m, "A"))))
 
 
 def build_variation(t):
     mix = _slope_mix(t)
-    noise = _node(t, 'ShaderNodeTexNoise', (-1000, -50), "grass noise")
+    noise = H.node(t, 'ShaderNodeTexNoise', (-1000, -50), "grass noise")
     noise.inputs["Scale"].default_value = 25.0
     noise.inputs["Detail"].default_value = 6.0
-    ramp = _node(t, 'ShaderNodeValToRGB', (-750, -50), "grass ramp")
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-750, -50), "grass ramp")
     el = ramp.color_ramp.elements
     el[0].color, el[-1].color = (*GRASS, 1), (*GRASS2, 1)
     el[0].position, el[-1].position = 0.4, 0.65
     t.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
-    t.links.new(ramp.outputs["Color"], _in(mix, "B"))
+    t.links.new(ramp.outputs["Color"], H.sock_in(mix, "B"))
 
 
 def chk_snow(s):
     t = _gtree(s)
     sm, sl = _snow_mix(t), _slope_mix(t)
     return bool(sm and sl and sm != sl and _base_from(t, sm)
-                and any(n == sl for n, _ in _upstream(_in(sm, "A"))))
+                and any(n == sl for n, _ in H.upstream(H.sock_in(sm, "A"))))
 
 
 def build_snow(t):
     p = H.first(H.nodes_of(t, 'ShaderNodeBsdfPrincipled'))
     slope = _slope_mix(t)
-    geo = _node(t, 'ShaderNodeNewGeometry', (-1100, 300), "geo")
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-900, 650), "height sep")
-    mr = _node(t, 'ShaderNodeMapRange', (-700, 650), "snow line")
+    geo = H.node(t, 'ShaderNodeNewGeometry', (-1100, 300), "geo")
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-900, 650), "height sep")
+    mr = H.node(t, 'ShaderNodeMapRange', (-700, 650), "snow line")
     mr.inputs["From Min"].default_value = 6.5
     mr.inputs["From Max"].default_value = 8.5
-    mix = _node(t, 'ShaderNodeMix', (-200, 450), "snow mix")
+    mix = H.node(t, 'ShaderNodeMix', (-200, 450), "snow mix")
     mix.data_type = 'RGBA'
-    _in(mix, "B").default_value = (*SNOW, 1)
+    H.sock_in(mix, "B").default_value = (*SNOW, 1)
     t.links.new(geo.outputs["Position"], sep.inputs[0])
     t.links.new(sep.outputs["Z"], mr.inputs["Value"])
-    t.links.new(mr.outputs["Result"], _in(mix, "Factor"))
-    t.links.new(_out(slope), _in(mix, "A"))
-    t.links.new(_out(mix), p.inputs["Base Color"])
+    t.links.new(mr.outputs["Result"], H.sock_in(mix, "Factor"))
+    t.links.new(H.sock_out(slope), H.sock_in(mix, "A"))
+    t.links.new(H.sock_out(mix), p.inputs["Base Color"])
 
 
 def _tsolve(fn):
@@ -492,10 +453,10 @@ def solve_ripples(s):
     m = H.material(_water(s))
     t = m.node_tree
     p = _wp(s)
-    n = _node(t, 'ShaderNodeTexNoise', (-700, -300), "ripples")
+    n = H.node(t, 'ShaderNodeTexNoise', (-700, -300), "ripples")
     n.inputs["Scale"].default_value = 60.0
     n.inputs["Detail"].default_value = 4.0
-    b = _node(t, 'ShaderNodeBump', (-400, -300), "bump")
+    b = H.node(t, 'ShaderNodeBump', (-400, -300), "bump")
     b.inputs["Strength"].default_value = 0.08
     t.links.new(n.outputs["Fac"], b.inputs["Height"])
     t.links.new(b.outputs["Normal"], p.inputs["Normal"])
@@ -662,7 +623,7 @@ def _cinfo(t):
     iop = _iop(t)
     if not iop:
         return None
-    for n, _ in _upstream(iop.inputs["Instance"]):
+    for n, _ in H.upstream(iop.inputs["Instance"]):
         if n.bl_idname == 'GeometryNodeCollectionInfo':
             return n
     return None
@@ -679,22 +640,22 @@ def chk_plant(s):
     coll = ci.inputs["Collection"].default_value
     if not coll or not coll.name.lower().startswith("trees"):
         return False
-    up = _upstream(o.inputs[0])
+    up = H.upstream(o.inputs[0])
     nodes = [n for n, _ in up]
     joined = any(n.bl_idname == 'GeometryNodeJoinGeometry' for n in nodes)
-    return iop in nodes and joined and i in nodes and d in [n for n, _ in _upstream(iop.inputs["Points"])]
+    return iop in nodes and joined and i in nodes and d in [n for n, _ in H.upstream(iop.inputs["Points"])]
 
 
 def build_plant(s):
     solve_gn(s)
     t = _gtn(s)
     i, o = _io(t)
-    d = _node(t, 'GeometryNodeDistributePointsOnFaces', (-500, 100))
-    _in(d, "Density").default_value = 0.03
-    ci = _node(t, 'GeometryNodeCollectionInfo', (-500, -250))
+    d = H.node(t, 'GeometryNodeDistributePointsOnFaces', (-500, 100))
+    H.sock_in(d, "Density").default_value = 0.03
+    ci = H.node(t, 'GeometryNodeCollectionInfo', (-500, -250))
     ci.inputs["Collection"].default_value = _find_coll(s, "Trees")
-    iop = _node(t, 'GeometryNodeInstanceOnPoints', (-150, 100))
-    j = _node(t, 'GeometryNodeJoinGeometry', (400, 0))
+    iop = H.node(t, 'GeometryNodeInstanceOnPoints', (-150, 100))
+    j = H.node(t, 'GeometryNodeJoinGeometry', (400, 0))
     t.links.new(i.outputs[0], d.inputs["Mesh"])
     t.links.new(d.outputs["Points"], iop.inputs["Points"])
     t.links.new(ci.outputs[0], iop.inputs["Instance"])
@@ -722,27 +683,27 @@ def build_species(s):
 
 def chk_variety(s):
     iop = _iop(_gtn(s))
-    return bool(iop and 'FunctionNodeRandomValue' in _up_ids(iop.inputs["Scale"])
-                and 'FunctionNodeRandomValue' in _up_ids(iop.inputs["Rotation"]))
+    return bool(iop and 'FunctionNodeRandomValue' in H.upstream_ids(iop.inputs["Scale"])
+                and 'FunctionNodeRandomValue' in H.upstream_ids(iop.inputs["Rotation"]))
 
 
 def build_variety(s):
     t = _gtn(s)
     iop = _iop(t)
-    r = _node(t, 'FunctionNodeRandomValue', (-450, -500), "scale")
+    r = H.node(t, 'FunctionNodeRandomValue', (-450, -500), "scale")
     r.data_type = 'FLOAT'
-    _in(r, "Min").default_value, _in(r, "Max").default_value = 0.6, 1.4
-    rr = _node(t, 'FunctionNodeRandomValue', (-450, -700), "rot")
+    H.sock_in(r, "Min").default_value, H.sock_in(r, "Max").default_value = 0.6, 1.4
+    rr = H.node(t, 'FunctionNodeRandomValue', (-450, -700), "rot")
     rr.data_type = 'FLOAT_VECTOR'
-    _in(rr, "Min").default_value = (0, 0, 0)
-    _in(rr, "Max").default_value = (0, 0, math.tau)
-    t.links.new(_out(r), iop.inputs["Scale"])
-    t.links.new(_out(rr), iop.inputs["Rotation"])
+    H.sock_in(rr, "Min").default_value = (0, 0, 0)
+    H.sock_in(rr, "Max").default_value = (0, 0, math.tau)
+    t.links.new(H.sock_out(r), iop.inputs["Scale"])
+    t.links.new(H.sock_out(rr), iop.inputs["Rotation"])
 
 
 def _sel_ids(s):
     d = _dist(_gtn(s))
-    return _up_ids(d.inputs["Selection"]) if d else set()
+    return H.upstream_ids(d.inputs["Selection"]) if d else set()
 
 
 def chk_slope_mask(s):
@@ -751,21 +712,21 @@ def chk_slope_mask(s):
 
 
 def _cmp(t, key, loc, b):
-    c = _node(t, 'FunctionNodeCompare', loc, key)
+    c = H.node(t, 'FunctionNodeCompare', loc, key)
     c.data_type = 'FLOAT'
     c.operation = 'GREATER_THAN'
-    _in(c, "B").default_value = b
+    H.sock_in(c, "B").default_value = b
     return c
 
 
 def build_slope_mask(s):
     t = _gtn(s)
     d = _dist(t)
-    nrm = _node(t, 'GeometryNodeInputNormal', (-1300, 400))
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-1100, 400), "normal sep")
+    nrm = H.node(t, 'GeometryNodeInputNormal', (-1300, 400))
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-1100, 400), "normal sep")
     c = _cmp(t, "slope", (-900, 400), 0.85)
     t.links.new(nrm.outputs["Normal"], sep.inputs[0])
-    t.links.new(sep.outputs["Z"], _in(c, "A"))
+    t.links.new(sep.outputs["Z"], H.sock_in(c, "A"))
     if "FunctionNodeBooleanMath" not in _sel_ids(s):
         t.links.new(c.outputs[0], d.inputs["Selection"])
 
@@ -778,13 +739,13 @@ def chk_water_mask(s):
 def build_water_mask(s):
     t = _gtn(s)
     d = _dist(t)
-    pos = _node(t, 'GeometryNodeInputPosition', (-1300, 650))
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-1100, 650), "pos sep")
+    pos = H.node(t, 'GeometryNodeInputPosition', (-1300, 650))
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-1100, 650), "pos sep")
     c = _cmp(t, "dry", (-900, 650), WATER_Z + 0.3)
-    b = _node(t, 'FunctionNodeBooleanMath', (-700, 500))
+    b = H.node(t, 'FunctionNodeBooleanMath', (-700, 500))
     b.operation = 'AND'
     t.links.new(pos.outputs[0], sep.inputs[0])
-    t.links.new(sep.outputs["Z"], _in(c, "A"))
+    t.links.new(sep.outputs["Z"], H.sock_in(c, "A"))
     slope = next(n for n in t.nodes if n.get("ltb") == "slope") if any(n.get("ltb") == "slope" for n in t.nodes) \
         else next(n for n in H.nodes_of(t, 'FunctionNodeCompare') if n != c)
     t.links.new(slope.outputs[0], b.inputs[0])
@@ -796,7 +757,7 @@ def chk_treeline(s):
     d = _dist(_gtn(s))
     if not d:
         return False
-    cmps = [n for n, _ in _upstream(d.inputs["Selection"]) if n.bl_idname == 'FunctionNodeCompare']
+    cmps = [n for n, _ in H.upstream(d.inputs["Selection"]) if n.bl_idname == 'FunctionNodeCompare']
     return len(set(cmps)) >= 3 and any(c.operation == 'LESS_THAN' for c in cmps)
 
 
@@ -808,13 +769,13 @@ def build_treeline(s):
     if pos_sep is None:
         build_water_mask(s)
         pos_sep = next(n for n in t.nodes if n.get("ltb") == "pos sep")
-    c = _node(t, 'FunctionNodeCompare', (-900, 850), "treeline")
+    c = H.node(t, 'FunctionNodeCompare', (-900, 850), "treeline")
     c.data_type = 'FLOAT'
     c.operation = 'LESS_THAN'
-    _in(c, "B").default_value = 6.0
-    t.links.new(pos_sep.outputs["Z"], _in(c, "A"))
+    H.sock_in(c, "B").default_value = 6.0
+    t.links.new(pos_sep.outputs["Z"], H.sock_in(c, "A"))
     prev = d.inputs["Selection"].links[0].from_socket
-    b = _node(t, 'FunctionNodeBooleanMath', (-500, 700), "and2")
+    b = H.node(t, 'FunctionNodeBooleanMath', (-500, 700), "and2")
     b.operation = 'AND'
     t.links.new(prev, b.inputs[0])
     t.links.new(c.outputs[0], b.inputs[1])
@@ -822,19 +783,7 @@ def build_treeline(s):
 
 
 def _trees_lc(s):
-    c = _find_coll(s, "Trees")
-    if not c:
-        return None
-
-    def walk(lc):
-        if lc.collection == c:
-            return lc
-        for ch in lc.children:
-            r = walk(ch)
-            if r:
-                return r
-        return None
-    return walk(s.view_layer.layer_collection)
+    return H.layer_collection(s.view_layer, "Trees")
 
 
 def chk_trees_hidden(s):
@@ -985,7 +934,7 @@ def solve_sky(s):
         pass
     t = w.node_tree
     bg = H.first(H.nodes_of(t, 'ShaderNodeBackground'))
-    sky = _node(t, 'ShaderNodeTexSky', (-300, 300))
+    sky = H.node(t, 'ShaderNodeTexSky', (-300, 300))
     sky.sky_type = 'MULTIPLE_SCATTERING'
     sky.sun_elevation = math.radians(22)
     sky.sun_rotation = math.radians(145)
@@ -1027,15 +976,8 @@ def solve_haze(s):
         o.scale = (35, 35, 12)
         op(s, bpy.ops.object.transform_apply, location=False, rotation=False, scale=True)
         o.display_type = 'BOUNDS'
-        m = bpy.data.materials.new("Haze")
-        try:
-            m.use_nodes = True
-        except AttributeError:
-            pass
+        m = H.empty_material("Haze")
         t = m.node_tree
-        for n in list(t.nodes):
-            if n.bl_idname != 'ShaderNodeOutputMaterial':
-                t.nodes.remove(n)
         out = H.first(H.nodes_of(t, 'ShaderNodeOutputMaterial'))
         v = t.nodes.new('ShaderNodeVolumePrincipled')
         v.location = (-300, 0)
@@ -1126,7 +1068,7 @@ def solve_camera(s):
     if c is None or c.name not in s.scene.objects:
         c = add_camera(s, "Camera")
     c.location = CAM_LOC
-    c.rotation_euler = _aim(CAM_LOC, CAM_TARGET)
+    c.rotation_euler = H.look_at(CAM_LOC, CAM_TARGET)
     c.data.lens = 32
     s.scene.camera = c
 

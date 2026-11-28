@@ -12,7 +12,7 @@ and the reference model, so they always match.
 
 from ._common import *
 from mathutils import Matrix
-from .t03_modifiers import _apply_scale, mod_order
+from .t03_modifiers import _apply_scale
 from .t04_materials import _shading_is, _set_shading
 from .t12_suite import _ctree, _insert, solve_new_comp, chk_glare_type, solve_glare_type, _c_feeds
 
@@ -77,7 +77,6 @@ class LearnerMaker:
 
     def box(self, key, fn=None):
         size, c = SPEC[key]
-        plane = size[2] == 0 or size[1] == 0
         fn = fn or (_plane_xy if size[2] == 0 else H.bm_cube)
         ob = add_mesh(self.s, NAMES[key], fn, loc=c)
         if size[2] == 0:

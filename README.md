@@ -7,20 +7,23 @@
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
   <img alt="72 lessons" src="https://img.shields.io/badge/lessons-72-FF9E28">
   <img alt="694 steps" src="https://img.shields.io/badge/steps-694-FF9E28">
-  <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
+  <img alt="4 projects" src="https://img.shields.io/badge/projects-4-2E8B57">
+  <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
 
 <p align="center">
   <a href="#-features">Features</a> ·
   <a href="#-curriculum">Curriculum</a> ·
+  <a href="#-project-subway-station">Subway</a> ·
+  <a href="#-year-2-making-assets">Year 2</a> ·
+  <a href="#%EF%B8%8F-year-3-project-natural-world">Year 3</a> ·
+  <a href="#-graduate-specialisms">Graduate</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-using-it">Using it</a> ·
-  <a href="#-project-subway-station">Subway project</a> ·
-  <a href="#-roadmap">Roadmap</a> ·
-  <a href="#-lesson-codes">Lesson codes</a> ·
-  <a href="#-writing-lessons">Writing lessons</a> ·
-  <a href="#-development">Development</a>
+  <a href="#%EF%B8%8F-lesson-codes">Lesson codes</a> ·
+  <a href="#%EF%B8%8F-writing-lessons">Writing lessons</a> ·
+  <a href="#%EF%B8%8F-development">Development</a>
 </p>
 
 ---
@@ -28,7 +31,8 @@
 Tutorials like the famous donut are great, but you keep pausing a video, switching windows and squinting
 at someone else's screen. **Learn to Blender** puts the tutor inside Blender. The current instruction sits in
 your viewport, the tutor checks your scene and moves on when you've done the step, and a reference model
-shows what you're aiming for.
+shows what you're aiming for. 72 lessons take you from your first orbit around the viewport, through
+four full projects, to graduate topics and a capstone scene of your own.
 
 <p align="center">
   <img src="assets/screenshot-beside.png" alt="A lesson in progress: instructions in the viewport, the Learn panel in the sidebar, and the reference house beside the learner's" width="100%">
@@ -46,6 +50,8 @@ shows what you're aiming for.
 | ⚠️ **Live warnings** | If a step needs Object Mode and you're in Edit Mode, the tutor says so and offers a one-click fix. |
 | 🛟 **Safe by design** | Every lesson runs in its own new scene. Your other work is never touched. |
 | 💾 **Progress** | Completed lessons get a tick and you can resume a lesson partway through. A lesson in progress is saved with your `.blend`. |
+| 🧱 **Projects with checkpoints** | Four multi-chapter projects build one scene each. Start any chapter and the tutor rebuilds the earlier chapters for you. Open-ended challenges end with a checklist. |
+| 📋 **Copy buttons** | Steps that need a file path or a block of code put it on your clipboard with one click. |
 | 🏷️ **Lesson codes** | Every step has a short code such as **L2S4**, handy for notes and bug reports. |
 
 <p align="center">
@@ -228,7 +234,8 @@ cd learn-to-blend
 
 </details>
 
-Restart Blender after installing or updating.
+Restart Blender after installing or updating. Lessons **L66–L67** switch on Blender's bundled **Rigify**
+add-on (it ships with Blender but starts switched off).
 
 ## 🎓 Using it
 
@@ -298,32 +305,79 @@ Step("Extrude the walls up",
   paste into a file browser).
 - `Lesson(..., project="Name", chapter=n)` makes a multi-chapter project. Chapters share one scene, and
   starting a chapter cold rebuilds a checkpoint by replaying earlier chapters' Show Me steps.
+- Reference models are built by `ref=` functions that receive a `RefBuilder` (`R.mesh`, `R.bm`, `R.paint`,
+  `R.hide`). Lessons without any `ref=` simply have no reference.
+
+Shared building blocks live in [`helpers.py`](learn_to_blender/helpers.py) (imported as `H` by every lesson):
+
+| Helper | Use |
+|---|---|
+| `H.user_objects`, `H.bounds`, `H.counts`, `H.read_bm`, `H.edit_bm` | Read or edit the learner's meshes, live in Edit Mode too |
+| `H.node(tree, idname, loc, key)` | Find-or-add a node, so running Show Me twice never duplicates nodes |
+| `H.upstream(socket)`, `H.upstream_ids(socket)` | What feeds a socket: the core of every node-tree check |
+| `H.sock_in`, `H.sock_out` | Enabled sockets by name (Mix and Random Value hide sockets per data type) |
+| `H.output_node`, `H.empty_material`, `H.new_material`, `H.principled` | Material set-up and checks |
+| `H.gn_get`, `H.gn_set` | Geometry Nodes modifier inputs (Blender 5 keeps them on `mod.properties.inputs`) |
+| `H.look_at`, `H.layer_collection`, `H.fcurves`, `H.keyed_frames` | Cameras and lights, view-layer flags, animation |
+
+Tips for checks that hold up:
+
+- A check must **fail before** Show Me and **pass after** it. The test enforces both, so a check that's
+  already true at the start of a step is reported as `WEAK`.
+- The headless test runs every lesson in one scene, one after another. Don't rely on defaults: unlink old
+  world nodes, set every value you check, and give materials unique names.
+- Check what the learner can see (positions, sizes, links), not how they got there, so any reasonable method
+  passes.
 
 ## 🛠️ Development
 
 ```text
 learn_to_blender/
 ├── blender_manifest.toml   extension manifest
-├── engine.py               lessons, sessions, checking, reference builder
+├── __init__.py             preferences, registration, file-load handlers
+├── engine.py               Step / Lesson / Session, checking timer, reference builder, project checkpoints
 ├── overlay.py              instructions drawn in the viewport
 ├── ui.py                   sidebar panels and operators
-├── helpers.py              scene queries, bmesh and node helpers
-└── lessons/                t01_foundations.py … t12_suite.py, p01_subway.py (project)
+├── helpers.py              scene, bmesh, node, material and animation helpers
+└── lessons/
+    ├── __init__.py         track list and lesson registry (order = lesson codes)
+    ├── _common.py          imports and scene set-up shared by lesson modules
+    ├── t01_…t12_*.py       core tracks (L1–L32)
+    ├── p01_subway.py       Subway Station project (L33–L40)
+    ├── y2_assets.py        Year 2: Making Assets (L41–L47)
+    ├── p02_nature.py       Natural World (L48–L53)
+    ├── p03_city.py         City Block (L54–L59)
+    ├── p04_stylised.py     Stylised World (L60–L64)
+    └── g_graduate.py       Graduate: Specialisms (L65–L72)
 tests/
 ├── run.sh                  headless curriculum test
+├── run_curriculum.py       the test itself (also prints the lesson list)
 └── gui_smoke.py            opens Blender, plays lessons, takes screenshots
 ```
 
 ```bash
 tests/run.sh                 # every lesson: each check must fail before Show Me and pass after it
-tests/run.sh L11 -v          # one lesson, verbose
+tests/run.sh L51 -v          # one lesson (by code or id), verbose
 tests/run.sh --list          # print every lesson/step code
-./build.sh install           # rebuild, regenerate LESSONS.md, reinstall
+./build.sh install           # regenerate LESSONS.md, build the zip, reinstall
+ruff check learn_to_blender tests --select F --ignore F403,F405   # lint
 ```
 
-The headless test plays all 32 lessons and checks the reference model at every step. Steps that need a real
-mouse or viewport (orbiting, switching workspaces, rendering) are marked `interactive=True` and skipped
-there. `tests/gui_smoke.py` covers them with screenshots of a live session.
+The headless test plays all 72 lessons (550 checked steps, a few minutes) and rebuilds the reference model
+at every step. Steps that need a real mouse or viewport (orbiting, switching workspaces, rendering) are
+marked `interactive=True` and skipped there. `tests/gui_smoke.py` covers them with screenshots of a live
+session:
+
+```bash
+blender --factory-startup --python tests/gui_smoke.py -- nature_4_forest:9   # lesson id : step
+# LTB_FRAME=<distance>  frame the work and reference   LTB_SHADING=MATERIAL|RENDERED
+# LTB_CAMVIEW=1         look through the camera        LTB_WAIT=<seconds> before the shot
+```
+
+With the Flatpak build, pass **absolute** paths to `--python` and `.blend` files, and keep files Blender must
+read inside the project folder: the Flatpak sandbox has its own `/tmp`.
+
+See **[CHANGELOG.md](CHANGELOG.md)** for what changed in each version.
 
 ## 📄 License & credits
 

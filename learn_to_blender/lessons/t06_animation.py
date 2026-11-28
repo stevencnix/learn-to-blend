@@ -11,7 +11,7 @@ def _ball(s):
 
 def _setup_ball(s):
     default_scene(s, cube=False)
-    floor = add_mesh(s, "Floor", H.bm_plane, size=20, select=False)
+    add_mesh(s, "Floor", H.bm_plane, size=20, select=False)
     ball = add_mesh(s, "Ball", H.bm_uvsphere, loc=(0, 0, 3), radius=0.5)
     H.shade_smooth(ball)
     H.assign_material(ball, H.new_material("Ball", (0.9, 0.2, 0.1), 0.3))

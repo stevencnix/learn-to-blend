@@ -29,42 +29,11 @@ COLOURS = {"cap": (0.25, 0.65, 0.2), "rock": (0.45, 0.38, 0.32), "walls": (0.95,
            "roof": (0.75, 0.2, 0.15)}
 
 
-def _aim(loc, target):
-    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-
-
-def _node(t, idname, loc, key=None):
-    for n in t.nodes:
-        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
-            return n
-    n = t.nodes.new(idname)
-    n.location = loc
-    if key:
-        n["ltb"] = key
-    return n
-
-
-def _upstream(socket, depth=14):
-    out = []
-    if depth <= 0:
-        return out
-    for l in socket.links:
-        out.append((l.from_node, l.from_socket))
-        for i in l.from_node.inputs:
-            out += _upstream(i, depth - 1)
-    return out
-
-
-def _output(t):
-    return next((n for n in t.nodes if n.bl_idname == 'ShaderNodeOutputMaterial' and n.is_active_output), None) \
-        or H.first(H.nodes_of(t, 'ShaderNodeOutputMaterial'))
-
-
 def _surface_nodes(m):
     if not m or not m.node_tree:
         return []
-    out = _output(m.node_tree)
-    return [n for n, _ in _upstream(out.inputs["Surface"])] if out else []
+    out = H.output_node(m.node_tree)
+    return [n for n, _ in H.upstream(out.inputs["Surface"])] if out else []
 
 
 def _find(s, key, tol=0.12, pos=0.4):
@@ -277,24 +246,11 @@ def chk_toon_ramp(s):
     return _is_toon_chain(_mat(s, "cap"))
 
 
-def _fresh_material(name):
-    m = bpy.data.materials.new(name)
-    try:
-        m.use_nodes = True
-    except AttributeError:
-        pass
-    t = m.node_tree
-    for n in list(t.nodes):
-        if n.bl_idname != 'ShaderNodeOutputMaterial':
-            t.nodes.remove(n)
-    return m
-
-
 def build_chain(t, out_socket, colour=None):
     """Diffuse -> Shader to RGB -> constant Color Ramp (-> Multiply colour) -> out_socket."""
-    d = _node(t, 'ShaderNodeBsdfDiffuse', (-800, 0), "diffuse")
-    s2r = _node(t, 'ShaderNodeShaderToRGB', (-600, 0), "s2r")
-    ramp = _node(t, 'ShaderNodeValToRGB', (-400, 0), "toon ramp")
+    d = H.node(t, 'ShaderNodeBsdfDiffuse', (-800, 0), "diffuse")
+    s2r = H.node(t, 'ShaderNodeShaderToRGB', (-600, 0), "s2r")
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-400, 0), "toon ramp")
     ramp.color_ramp.interpolation = 'CONSTANT'
     el = ramp.color_ramp.elements
     el[0].color = (0.35, 0.35, 0.4, 1)
@@ -304,7 +260,7 @@ def build_chain(t, out_socket, colour=None):
     if colour is None:
         t.links.new(ramp.outputs["Color"], out_socket)
         return ramp
-    mix = _node(t, 'ShaderNodeMix', (-150, 0), "tint")
+    mix = H.node(t, 'ShaderNodeMix', (-150, 0), "tint")
     mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
     fac = next(i for i in mix.inputs if i.enabled and i.name == "Factor")
@@ -324,13 +280,13 @@ def solve_toon_ramp(s):
     o = _obj(s, "cap")
     m = _mat(s, "cap")
     if m is None or not m.node_tree:
-        m = _fresh_material("Toon Grass")
+        m = H.empty_material("Toon Grass")
         H.assign_material(o, m)
     t = m.node_tree
     for n in list(t.nodes):
         if n.bl_idname == 'ShaderNodeBsdfPrincipled':
             t.nodes.remove(n)
-    build_chain(t, _output(t).inputs["Surface"])
+    build_chain(t, H.output_node(t).inputs["Surface"])
 
 
 def _tint(m):
@@ -353,7 +309,7 @@ def chk_tint(s):
 def solve_tint(s):
     m = _mat(s, "cap")
     t = m.node_tree
-    out = _output(t).inputs["Surface"]
+    out = H.output_node(t).inputs["Surface"]
     for l in list(out.links):
         t.links.remove(l)
     build_chain(t, out, COLOURS["cap"])
@@ -398,12 +354,12 @@ def make_toon_group():
 def toon_material(name, colour):
     m = bpy.data.materials.get(name)
     if m is None or not _group_node(m):
-        m = _fresh_material(name)
+        m = H.empty_material(name)
         t = m.node_tree
         gn = t.nodes.new('ShaderNodeGroup')
         gn.node_tree = make_toon_group()
         gn.location = (-200, 0)
-        t.links.new(gn.outputs[0], _output(t).inputs["Surface"])
+        t.links.new(gn.outputs[0], H.output_node(t).inputs["Surface"])
     _group_node(m).inputs["Color"].default_value = (*colour, 1)
     return m
 
@@ -492,11 +448,11 @@ def chk_outline_mat(s):
 
 
 def solve_outline_mat(s):
-    m = _fresh_material("Outline")
+    m = H.empty_material("Outline")
     t = m.node_tree
     em = t.nodes.new('ShaderNodeEmission')
     em.inputs["Color"].default_value = (0.01, 0.01, 0.015, 1)
-    t.links.new(em.outputs[0], _output(t).inputs["Surface"])
+    t.links.new(em.outputs[0], H.output_node(t).inputs["Surface"])
     m.use_backface_culling = True
     if hasattr(m, "use_backface_culling_shadow"):
         m.use_backface_culling_shadow = True
@@ -595,7 +551,7 @@ def chk_sky(s):
     bg = H.first(H.nodes_of(w.node_tree, 'ShaderNodeBackground')) if w and w.node_tree else None
     if not bg or not bg.inputs["Color"].is_linked:
         return False
-    ids = {n.bl_idname for n, _ in _upstream(bg.inputs["Color"])}
+    ids = {n.bl_idname for n, _ in H.upstream(bg.inputs["Color"])}
     return {'ShaderNodeValToRGB', 'ShaderNodeSeparateXYZ'} <= ids
 
 
@@ -603,9 +559,9 @@ def solve_sky(s):
     w = s.scene.world
     t = w.node_tree
     bg = H.first(H.nodes_of(t, 'ShaderNodeBackground'))
-    tc = _node(t, 'ShaderNodeTexCoord', (-800, 300))
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-600, 300))
-    ramp = _node(t, 'ShaderNodeValToRGB', (-400, 300), "sky")
+    tc = H.node(t, 'ShaderNodeTexCoord', (-800, 300))
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-600, 300))
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-400, 300), "sky")
     el = ramp.color_ramp.elements
     el[0].color, el[-1].color = (0.75, 0.88, 0.95, 1), (0.2, 0.45, 0.85, 1)
     el[0].position, el[-1].position = 0.0, 0.6
@@ -644,7 +600,7 @@ def chk_sea_toon(s):
     gn = _group_node(m)
     if not gn or not gn.inputs["Color"].is_linked:
         return False
-    return 'ShaderNodeTexWave' in {n.bl_idname for n, _ in _upstream(gn.inputs["Color"])}
+    return 'ShaderNodeTexWave' in {n.bl_idname for n, _ in H.upstream(gn.inputs["Color"])}
 
 
 def solve_sea_toon(s):
@@ -652,11 +608,11 @@ def solve_sea_toon(s):
     m = toon_material("Toon Sea", (0.15, 0.5, 0.8))
     t = m.node_tree
     gn = _group_node(m)
-    wave = _node(t, 'ShaderNodeTexWave', (-800, 200))
+    wave = H.node(t, 'ShaderNodeTexWave', (-800, 200))
     wave.wave_type = 'RINGS'
     wave.inputs["Scale"].default_value = 3.0
     wave.inputs["Distortion"].default_value = 2.0
-    ramp = _node(t, 'ShaderNodeValToRGB', (-550, 200), "bands")
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-550, 200), "bands")
     ramp.color_ramp.interpolation = 'CONSTANT'
     el = ramp.color_ramp.elements
     el[0].color, el[-1].color = (0.12, 0.45, 0.78, 1), (0.35, 0.7, 0.9, 1)
@@ -767,7 +723,7 @@ def solve_ortho(s):
     if c is None or c.name not in s.scene.objects:
         c = add_camera(s, "Camera")
     c.location = CAM_LOC
-    c.rotation_euler = _aim(CAM_LOC, CAM_TARGET)
+    c.rotation_euler = H.look_at(CAM_LOC, CAM_TARGET)
     c.data.type = 'ORTHO'
     c.data.ortho_scale = 17
     c.data.clip_end = 200

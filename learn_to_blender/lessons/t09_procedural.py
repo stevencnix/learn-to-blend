@@ -1,8 +1,8 @@
 """Track 9 - Curves & Procedural: Screw modifier, text & curves, Geometry Nodes."""
 
 from ._common import *
-from .t02_modeling import chk_subsurf, solve_subsurf, chk_smooth, solve_smooth
-from .t03_modifiers import chk_mod, solve_mod, ref_mod, mod_order
+from .t02_modeling import chk_subsurf, solve_subsurf
+from .t03_modifiers import solve_mod, ref_mod, mod_order
 
 TRACK = "Curves & Procedural"
 

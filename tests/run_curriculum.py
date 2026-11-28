@@ -42,6 +42,33 @@ if "--list" in argv:
         for i, st in enumerate(les.steps):
             print(f"      {lessons.code(les, i):<8} {st.title}")
     raise SystemExit
+
+if "--list-md" in argv:
+    # Markdown for LESSONS.md, grouped by track. Lines are prefixed so build.sh can
+    # separate them from Blender's own console output.
+    def md(line=""):
+        print("LTBMD:" + line)
+    by_track = {}
+    for les in lessons.ALL:
+        by_track.setdefault(les.track, []).append(les)
+    for tr in lessons.TRACKS:
+        group = by_track.get(tr.name, [])
+        if not group:
+            continue
+        first, last = group[0].number, group[-1].number
+        span = f"L{first}" if first == last else f"L{first}–L{last}"
+        md(f"## {tr.number} · {tr.name} ({span})")
+        md()
+        md(tr.blurb)
+        md()
+        md("```text")
+        for les in group:
+            md(f"L{les.number:<3} {les.title}")
+            for i, st in enumerate(les.steps):
+                md(f"      {lessons.code(les, i):<8} {st.title}")
+        md("```")
+        md()
+    raise SystemExit
 verbose = "-v" in argv
 
 

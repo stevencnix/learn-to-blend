@@ -512,8 +512,6 @@ def chk_subdiv(s):
 
 
 def t_hill(bm):
-    import random
-    rnd = random.Random(3)
     for cx, cy, h, r in ((1.5, 1.0, 1.6, 2.5), (-2.5, -1.5, 0.9, 2.0)):
         for v in bm.verts:
             d = math.hypot(v.co.x - cx, v.co.y - cy)

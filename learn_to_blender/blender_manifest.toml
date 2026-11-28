@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "learn_to_blender"
-version = "1.0.0"
+version = "1.1.0"
 name = "Learn to Blender"
 tagline = "Interactive step-by-step Blender lessons, inside Blender"
 maintainer = "Steven Nix"

@@ -14,15 +14,11 @@ from .. import engine
 TRACK = "Year 2: Making Assets"
 
 
-def _aim(loc, target):
-    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-
-
 def _setup_stage(s, cam, target, floor=6.0, light=(2, -2, 3), energy=300, cycles=False):
     ensure_world(s, (0.05, 0.05, 0.06))
     set_engine(s, 'CYCLES' if cycles else 'BLENDER_EEVEE')
-    add_light(s, "Key", 'AREA', energy, loc=light, rot=_aim(light, target))
-    add_camera(s, loc=cam, rot=_aim(cam, target))
+    add_light(s, "Key", 'AREA', energy, loc=light, rot=H.look_at(light, target))
+    add_camera(s, loc=cam, rot=H.look_at(cam, target))
     if floor:
         f = add_mesh(s, "Floor", H.bm_plane, size=floor, select=False)
         H.assign_material(f, H.new_material("Floor", (0.3, 0.3, 0.32), 0.7))
@@ -31,41 +27,6 @@ def _setup_stage(s, cam, target, floor=6.0, light=(2, -2, 3), energy=300, cycles
 def _world_extent(ob):
     mn, mx = H.bounds(ob)
     return mn, mx, mx - mn
-
-
-def _tree(ob, slot=0):
-    m = H.material(ob, slot)
-    return m.node_tree if m and m.node_tree else None
-
-
-def _upstream(socket, depth=10):
-    """Every node feeding `socket`, recursively."""
-    out = []
-    if depth <= 0:
-        return out
-    for l in socket.links:
-        n = l.from_node
-        out.append(n)
-        for i in n.inputs:
-            out += _upstream(i, depth - 1)
-    return out
-
-
-def _output(tree):
-    return next((n for n in tree.nodes if n.bl_idname == 'ShaderNodeOutputMaterial' and n.is_active_output),
-                None) or H.first(H.nodes_of(tree, 'ShaderNodeOutputMaterial'))
-
-
-def _get_or_new(tree, idname, loc, key=None):
-    """Reuse the node labelled `key` (or the only one of that type) or add one."""
-    for n in tree.nodes:
-        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
-            return n
-    n = tree.nodes.new(idname)
-    n.location = loc
-    if key:
-        n["ltb"] = key
-    return n
 
 
 # ===========================================================================
@@ -358,7 +319,7 @@ def _setup_barrel(s):
 
 
 def _btree(s):
-    return _tree(s.obj("barrel"))
+    return H.material_tree(s.obj("barrel"))
 
 
 def _bsdfs(tree):
@@ -379,7 +340,7 @@ def _paint(tree):
 
 
 def _mix(tree):
-    out = _output(tree) if tree else None
+    out = H.output_node(tree) if tree else None
     if out is None or not out.inputs["Surface"].is_linked:
         return None
     n = out.inputs["Surface"].links[0].from_node
@@ -410,8 +371,8 @@ def chk_mix(s):
 
 
 def build_mix(t):
-    out = _output(t)
-    m = _get_or_new(t, 'ShaderNodeMixShader', (150, 200))
+    out = H.output_node(t)
+    m = H.node(t, 'ShaderNodeMixShader', (150, 200))
     t.links.new(_paint(t).outputs[0], m.inputs[1])
     t.links.new(_rust(t).outputs[0], m.inputs[2])
     t.links.new(m.outputs[0], out.inputs["Surface"])
@@ -420,7 +381,7 @@ def build_mix(t):
 
 def _fac_nodes(t):
     m = _mix(t)
-    return [n.bl_idname for n in _upstream(m.inputs[0])] if m else []
+    return [n.bl_idname for n in H.upstream_nodes(m.inputs[0])] if m else []
 
 
 def chk_noise(s):
@@ -429,10 +390,10 @@ def chk_noise(s):
 
 
 def build_noise(t):
-    noise = _get_or_new(t, 'ShaderNodeTexNoise', (-700, 500), key="noise")
+    noise = H.node(t, 'ShaderNodeTexNoise', (-700, 500), key="noise")
     noise.inputs["Scale"].default_value = 4.0
     noise.inputs["Detail"].default_value = 8.0
-    ramp = _get_or_new(t, 'ShaderNodeValToRGB', (-480, 500), key="ramp")
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-480, 500), key="ramp")
     t.links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
     t.links.new(ramp.outputs["Color"], _mix(t).inputs[0])
 
@@ -441,8 +402,8 @@ def _noise_ramp(t):
     m = _mix(t)
     if not m:
         return None
-    for n in _upstream(m.inputs[0]):
-        if n.bl_idname == 'ShaderNodeValToRGB' and 'ShaderNodeTexNoise' in [u.bl_idname for u in _upstream(n.inputs[0])]:
+    for n in H.upstream_nodes(m.inputs[0]):
+        if n.bl_idname == 'ShaderNodeValToRGB' and 'ShaderNodeTexNoise' in [u.bl_idname for u in H.upstream_nodes(n.inputs[0])]:
             return n
     return None
 
@@ -476,7 +437,7 @@ def chk_edges(s):
     m = _mix(t)
     if not m:
         return False
-    up = _upstream(m.inputs[0])
+    up = H.upstream_nodes(m.inputs[0])
     ids = [n.bl_idname for n in up]
     if 'ShaderNodeTexNoise' not in ids:
         return False
@@ -489,11 +450,11 @@ def chk_edges(s):
 def build_edges(t):
     m = _mix(t)
     ramp1 = _noise_ramp(t)
-    geo = _get_or_new(t, 'ShaderNodeNewGeometry', (-700, 150), key="geo")
-    ramp2 = _get_or_new(t, 'ShaderNodeValToRGB', (-480, 200), key="edge ramp")
+    geo = H.node(t, 'ShaderNodeNewGeometry', (-700, 150), key="geo")
+    ramp2 = H.node(t, 'ShaderNodeValToRGB', (-480, 200), key="edge ramp")
     el = ramp2.color_ramp.elements
     el[0].position, el[-1].position = 0.52, 0.56
-    mx = _get_or_new(t, 'ShaderNodeMath', (-180, 380), key="max")
+    mx = H.node(t, 'ShaderNodeMath', (-180, 380), key="max")
     mx.operation = 'MAXIMUM'
     t.links.new(geo.outputs["Pointiness"], ramp2.inputs["Fac"])
     t.links.new(ramp1.outputs["Color"], mx.inputs[0])
@@ -514,8 +475,8 @@ def chk_bump(s):
 
 def build_bump(t):
     ramp1 = _noise_ramp(t)
-    noise = next(u for u in _upstream(ramp1.inputs[0]) if u.bl_idname == 'ShaderNodeTexNoise')
-    b = _get_or_new(t, 'ShaderNodeBump', (-300, -200), key="bump")
+    noise = next(u for u in H.upstream_nodes(ramp1.inputs[0]) if u.bl_idname == 'ShaderNodeTexNoise')
+    b = H.node(t, 'ShaderNodeBump', (-300, -200), key="bump")
     b.inputs["Strength"].default_value = 0.4
     t.links.new(noise.outputs["Fac"], b.inputs["Height"])
     t.links.new(b.outputs["Normal"], _rust(t).inputs["Normal"])
@@ -687,7 +648,7 @@ def _image_material(name, image, alpha=False, rough=0.5):
     m = bpy.data.materials.get(name) or H.new_material(name, rough=rough)
     t = m.node_tree
     p = H.principled(m)
-    n = _get_or_new(t, 'ShaderNodeTexImage', (-400, 250))
+    n = H.node(t, 'ShaderNodeTexImage', (-400, 250))
     n.image = image
     t.links.new(n.outputs["Color"], p.inputs["Base Color"])
     p.inputs["Roughness"].default_value = rough
@@ -1041,14 +1002,14 @@ def solve_low_uv(s):
 
 
 def _bake_node(s):
-    t = _tree(_low(s))
+    t = H.material_tree(_low(s))
     if not t:
         return None
     return next((n for n in H.nodes_of(t, 'ShaderNodeTexImage') if n.image), None)
 
 
 def chk_bake_image(s):
-    t = _tree(_low(s))
+    t = H.material_tree(_low(s))
     n = _bake_node(s)
     return bool(n and t.nodes.active == n and n.image.colorspace_settings.name == 'Non-Color'
                 and n.image.size[0] >= 512)
@@ -1058,7 +1019,7 @@ def solve_bake_image(s):
     lo = _low(s)
     if H.material(lo) is None:
         H.assign_material(lo, H.new_material("Panel Low", (0.5, 0.5, 0.52), 0.4, 0.8))
-    t = _tree(lo)
+    t = H.material_tree(lo)
     n = _bake_node(s) or t.nodes.new('ShaderNodeTexImage')
     n.location = (-600, 200)
     img = bpy.data.images.get(BAKE_IMG)
@@ -1112,7 +1073,7 @@ def solve_bake(s):
 
 
 def chk_normal_map(s):
-    t = _tree(_low(s))
+    t = H.material_tree(_low(s))
     if not t:
         return False
     nm = H.first(H.nodes_of(t, 'ShaderNodeNormalMap'))
@@ -1125,9 +1086,9 @@ def chk_normal_map(s):
 
 
 def solve_normal_map(s):
-    t = _tree(_low(s))
+    t = H.material_tree(_low(s))
     img = _bake_node(s)
-    nm = _get_or_new(t, 'ShaderNodeNormalMap', (-300, 0))
+    nm = H.node(t, 'ShaderNodeNormalMap', (-300, 0))
     t.links.new(img.outputs["Color"], nm.inputs["Color"])
     t.links.new(nm.outputs["Normal"], H.principled(H.material(_low(s))).inputs["Normal"])
 
@@ -1333,7 +1294,7 @@ def chk_driver(s):
 
 
 def solve_driver(s):
-    ob, ctl, k = _blob(s), s.obj("ctl"), _squash(_blob(s))
+    ctl, k = s.obj("ctl"), _squash(_blob(s))
     fc = k.driver_add("value")
     d = fc.driver
     d.type = 'AVERAGE'
@@ -1491,26 +1452,6 @@ def _gn(ob, name):
             and m.node_group.name.startswith(name)]
 
 
-def _gn_input(m, name):
-    for it in m.node_group.interface.items_tree:
-        if getattr(it, "in_out", "") == 'INPUT' and it.name == name:
-            return it.identifier
-    return None
-
-
-def _gn_get(m, name):
-    idn = _gn_input(m, name)
-    sock = getattr(m.properties.inputs, idn, None) if idn else None
-    return sock.value if sock is not None else None
-
-
-def _gn_set(m, name, value):
-    idn = _gn_input(m, name)
-    sock = getattr(m.properties.inputs, idn, None) if idn else None
-    if sock is not None:
-        sock.value = value
-
-
 def chk_generate(s):
     return bool(_gn(_hair(s), "Generate Hair Curves"))
 
@@ -1526,14 +1467,14 @@ def chk_tune(s):
     if not ms:
         return False
     m = ms[0]
-    d, l = _gn_get(m, "Density"), _gn_get(m, "Hair Length")
+    d, l = H.gn_get(m, "Density"), H.gn_get(m, "Hair Length")
     return d is not None and l is not None and d >= 200 and l <= 0.3
 
 
 def solve_tune(s):
     m = _gn(_hair(s), "Generate Hair Curves")[0]
-    _gn_set(m, "Density", 1500.0)
-    _gn_set(m, "Hair Length", 0.15)
+    H.gn_set(m, "Density", 1500.0)
+    H.gn_set(m, "Hair Length", 0.15)
     _hair(s).update_tag()
 
 
@@ -1549,29 +1490,22 @@ def chk_frizz(s):
 def solve_frizz(s):
     m = _hair(s).modifiers.new("Frizz Hair Curves", 'NODES')
     m.node_group = _hair_group("Frizz Hair Curves")
-    _gn_set(m, "Distance", 0.02)
+    H.gn_set(m, "Distance", 0.02)
 
 
 def chk_hair_mat(s):
-    t = _tree(_hair(s))
+    t = H.material_tree(_hair(s))
     if not t:
         return False
-    out = _output(t)
+    out = H.output_node(t)
     return bool(out and out.inputs["Surface"].is_linked
                 and out.inputs["Surface"].links[0].from_node.bl_idname == 'ShaderNodeBsdfHairPrincipled')
 
 
 def solve_hair_mat(s):
     h = _hair(s)
-    m = bpy.data.materials.new("Fur")
-    try:
-        m.use_nodes = True
-    except AttributeError:
-        pass
+    m = H.empty_material("Fur")
     t = m.node_tree
-    for n in list(t.nodes):
-        if n.bl_idname != 'ShaderNodeOutputMaterial':
-            t.nodes.remove(n)
     hb = t.nodes.new('ShaderNodeBsdfHairPrincipled')
     hb.location = (-300, 200)
     try:
@@ -1579,12 +1513,12 @@ def solve_hair_mat(s):
         hb.inputs["Color"].default_value = (0.8, 0.3, 0.45, 1)
     except (TypeError, KeyError):
         pass
-    t.links.new(hb.outputs[0], _output(t).inputs["Surface"])
+    t.links.new(hb.outputs[0], H.output_node(t).inputs["Surface"])
     h.data.materials.clear()
     h.data.materials.append(m)
     gen = _gn(h, "Generate Hair Curves")
     if gen:
-        _gn_set(gen[0], "Hair Material", m)
+        H.gn_set(gen[0], "Hair Material", m)
 
 
 def chk_sculpt(s):

@@ -4,6 +4,7 @@ reference-model builder."""
 import json
 import math
 import os
+import re
 import time
 import traceback
 from contextlib import contextmanager, nullcontext
@@ -19,9 +20,8 @@ LEVEL_ICONS = {1: 'STRIP_COLOR_04', 2: 'STRIP_COLOR_03', 3: 'STRIP_COLOR_02',
                4: 'STRIP_COLOR_01', 5: 'STRIP_COLOR_06'}
 REF_COLL = "LTB Reference"
 
-import re as _re
 # "Shift A" used in the 3D viewport (not node-editor categories)
-_VIEWPORT_ADD = _re.compile(
+_VIEWPORT_ADD = re.compile(
     r"Shift A(?!\s*>\s*(Texture|Converter|Vector|Input|Filter|Color|Output|Point|Instances|Geometry|Utilities))")
 MODE_NAMES = {'OBJECT': "Object Mode", 'EDIT': "Edit Mode", 'SCULPT': "Sculpt Mode", 'POSE': "Pose Mode",
               'WEIGHT_PAINT': "Weight Paint Mode", 'VERTEX_PAINT': "Vertex Paint Mode",
@@ -837,7 +837,7 @@ def prefs():
 _INTERACTIVE_PREFIXES = (
     "TRANSFORM_OT", "MESH_OT", "OBJECT_OT", "VIEW3D_OT", "SCULPT_OT", "PAINT_OT", "ARMATURE_OT",
     "POSE_OT", "CURVE_OT", "NODE_OT", "UV_OT", "IMAGE_OT", "SEQUENCER_OT", "GRAPH_OT", "ACTION_OT",
-    "GREASE_PENCIL_OT", "GPENCIL_OT", "FONT_OT", "SCREEN_OT_animation_play", "ANIM_OT",
+    "GREASE_PENCIL_OT", "GPENCIL_OT", "FONT_OT", "ANIM_OT",
 )
 
 
@@ -854,7 +854,7 @@ def user_is_busy():
         except AttributeError:
             return False
         for op in ops:
-            if op.bl_idname.startswith(_INTERACTIVE_PREFIXES) and op.bl_idname != "SCREEN_OT_animation_play":
+            if op.bl_idname.startswith(_INTERACTIVE_PREFIXES):
                 return True
     return False
 

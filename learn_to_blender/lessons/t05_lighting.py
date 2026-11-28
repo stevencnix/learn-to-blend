@@ -69,11 +69,6 @@ def solve_key_placed(s):
     _aim(o)
 
 
-def _brightest(s, exclude=()):
-    ls = [o for o in _lights(s) if o not in exclude]
-    return max(ls, key=lambda o: o.data.energy) if ls else None
-
-
 def chk_fill(s):
     k = _key(s)
     for o in _lights(s):

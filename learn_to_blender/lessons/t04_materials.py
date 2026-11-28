@@ -1,7 +1,6 @@
 """Track 4 - Materials & Texturing."""
 
 from ._common import *
-from .t02_modeling import on_learner, chk_subsurf, solve_subsurf, solve_smooth
 
 TRACK = "Materials & Texturing"
 

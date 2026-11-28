@@ -9,9 +9,8 @@ Layout (metres): road 60 x 7 m centred on the origin, 15 cm kerbs with 3 m pavem
 """
 
 from ._common import *
-from .p01_subway import ensure_coll, chk_coll_active, solve_coll, in_coll, _find_coll
+from .p01_subway import ensure_coll, chk_coll_active, solve_coll, in_coll
 from .t12_suite import solve_new_comp, chk_glare_type, solve_glare_type
-from .y2_assets import _gn_get, _gn_set, _gn_input
 
 TRACK = "Year 3: Project · City Block"
 PROJECT = "City Block"
@@ -30,36 +29,6 @@ NAMES = {"road": "Road", "walk_n": "Pavement North", "walk_s": "Pavement South",
          "module": "Floor Module", "roof": "Roof Module"}
 PLOTS = [(-22, 10.5, 5), (-11, 10.5, 8), (0, 10.5, 4), (11, 10.5, 11), (22, 10.5, 6),
          (-16.5, -10.5, 7), (-5.5, -10.5, 3), (5.5, -10.5, 9), (16.5, -10.5, 5)]
-
-
-def _aim(loc, target):
-    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
-
-
-def _node(t, idname, loc, key=None):
-    for n in t.nodes:
-        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
-            return n
-    n = t.nodes.new(idname)
-    n.location = loc
-    if key:
-        n["ltb"] = key
-    return n
-
-
-def _upstream(socket, depth=14):
-    out = []
-    if depth <= 0:
-        return out
-    for l in socket.links:
-        out.append((l.from_node, l.from_socket))
-        for i in l.from_node.inputs:
-            out += _upstream(i, depth - 1)
-    return out
-
-
-def _up_ids(socket):
-    return {n.bl_idname for n, _ in _upstream(socket)}
 
 
 def _find(s, key, tol=0.15, pos=0.6, exclude=()):
@@ -188,7 +157,7 @@ def chk_module(s):
 
 
 def solve_module(s):
-    o = make_box(s, "module", "Kit")
+    make_box(s, "module", "Kit")
     s.scene.cursor.location = (0, 40, 0)
     op(s, bpy.ops.object.origin_set, type='ORIGIN_CURSOR')
     s.scene.cursor.location = (0, 0, 0)
@@ -380,13 +349,13 @@ def build_floors(s):
     t = _bgroup(s)
     _floors_socket(t)
     i, _ = _io(t)
-    ln = _node(t, 'GeometryNodeMeshLine', (-500, 200))
+    ln = H.node(t, 'GeometryNodeMeshLine', (-500, 200))
     ln.mode = 'OFFSET'
     ln.inputs["Offset"].default_value = (0, 0, FLOOR_H)
     t.links.new(i.outputs["Floors"], ln.inputs["Count"])
     for m in [m for o in s.scene.objects for m in o.modifiers if m.type == 'NODES' and m.node_group == t]:
-        if (_gn_get(m, "Floors") or 0) < 2:
-            _gn_set(m, "Floors", 5)
+        if (H.gn_get(m, "Floors") or 0) < 2:
+            H.gn_set(m, "Floors", 5)
 
 
 def _iop(t):
@@ -399,9 +368,9 @@ def chk_stack(s):
     _, out = _io(t) if t else (None, None)
     if not (iop and ln and out):
         return False
-    pts = [n for n, _ in _upstream(iop.inputs["Points"])]
-    infos = [n for n, _ in _upstream(iop.inputs["Instance"]) if n.bl_idname == 'GeometryNodeObjectInfo']
-    feeds = iop in [n for n, _ in _upstream(out.inputs[0])]
+    pts = [n for n, _ in H.upstream(iop.inputs["Points"])]
+    infos = [n for n, _ in H.upstream(iop.inputs["Instance"]) if n.bl_idname == 'GeometryNodeObjectInfo']
+    feeds = iop in [n for n, _ in H.upstream(out.inputs[0])]
     return ln in pts and feeds and any(n.inputs["Object"].default_value == _module(s) for n in infos)
 
 
@@ -409,10 +378,10 @@ def build_stack(s):
     t = _bgroup(s)
     _, out = _io(t)
     ln = _line(t)
-    info = _node(t, 'GeometryNodeObjectInfo', (-500, -100), "floor")
+    info = H.node(t, 'GeometryNodeObjectInfo', (-500, -100), "floor")
     info.inputs["Object"].default_value = _module(s)
     info.inputs["As Instance"].default_value = True
-    iop = _node(t, 'GeometryNodeInstanceOnPoints', (-200, 150))
+    iop = H.node(t, 'GeometryNodeInstanceOnPoints', (-200, 150))
     t.links.new(ln.outputs[0], iop.inputs["Points"])
     t.links.new(info.outputs["Geometry"], iop.inputs["Instance"])
     if not H.nodes_of(t, 'GeometryNodeJoinGeometry'):
@@ -424,13 +393,13 @@ def chk_roof_on_top(s):
     if not t:
         return False
     _, out = _io(t)
-    up = _upstream(out.inputs[0])
+    up = H.upstream(out.inputs[0])
     nodes = [n for n, _ in up]
     tr = next((n for n in nodes if n.bl_idname == 'GeometryNodeTransform'), None)
     if not tr or not tr.inputs["Translation"].is_linked:
         return False
-    ids = _up_ids(tr.inputs["Translation"])
-    roof_info = [n for n, _ in _upstream(tr.inputs["Geometry"]) if n.bl_idname == 'GeometryNodeObjectInfo'
+    ids = H.upstream_ids(tr.inputs["Translation"])
+    roof_info = [n for n, _ in H.upstream(tr.inputs["Geometry"]) if n.bl_idname == 'GeometryNodeObjectInfo'
                  and n.inputs["Object"].default_value == s.obj("roof")]
     return bool(roof_info) and 'ShaderNodeMath' in ids and _iop(t) in nodes and \
         any(n.bl_idname == 'GeometryNodeJoinGeometry' for n in nodes)
@@ -440,15 +409,15 @@ def build_roof_on_top(s):
     t = _bgroup(s)
     i, out = _io(t)
     iop = _iop(t)
-    info = _node(t, 'GeometryNodeObjectInfo', (-500, -450), "roof")
+    info = H.node(t, 'GeometryNodeObjectInfo', (-500, -450), "roof")
     info.inputs["Object"].default_value = s.obj("roof")
     info.inputs["As Instance"].default_value = True
-    mul = _node(t, 'ShaderNodeMath', (-500, -700), "height")
+    mul = H.node(t, 'ShaderNodeMath', (-500, -700), "height")
     mul.operation = 'MULTIPLY'
     mul.inputs[1].default_value = FLOOR_H
-    comb = _node(t, 'ShaderNodeCombineXYZ', (-300, -700))
-    tr = _node(t, 'GeometryNodeTransform', (-100, -450))
-    join = _node(t, 'GeometryNodeJoinGeometry', (300, 0))
+    comb = H.node(t, 'ShaderNodeCombineXYZ', (-300, -700))
+    tr = H.node(t, 'GeometryNodeTransform', (-100, -450))
+    join = H.node(t, 'GeometryNodeJoinGeometry', (300, 0))
     t.links.new(i.outputs["Floors"], mul.inputs[0])
     t.links.new(mul.outputs[0], comb.inputs["Z"])
     t.links.new(comb.outputs[0], tr.inputs["Translation"])
@@ -468,7 +437,7 @@ def _buildings(s):
     for o in H.user_objects(s, 'MESH'):
         for m in o.modifiers:
             if m.type == 'NODES' and m.node_group == t:
-                out.append((o, _gn_get(m, "Floors")))
+                out.append((o, H.gn_get(m, "Floors")))
     return out
 
 
@@ -491,23 +460,11 @@ def solve_street(s):
             o = src.copy()
             coll.objects.link(o)
             o.location = (x, y, KERB)
-        _gn_set(H.mod(o, 'NODES'), "Floors", floors)
+        H.gn_set(H.mod(o, 'NODES'), "Floors", floors)
 
 
 def _kit_lc(s):
-    c = _find_coll(s, "Kit")
-    if not c:
-        return None
-
-    def walk(lc):
-        if lc.collection == c:
-            return lc
-        for ch in lc.children:
-            r = walk(ch)
-            if r:
-                return r
-        return None
-    return walk(s.view_layer.layer_collection)
+    return H.layer_collection(s.view_layer, "Kit")
 
 
 def chk_kit_hidden(s):
@@ -782,7 +739,6 @@ def solve_moon(s):
 
 
 def chk_lamp_glow(s):
-    m = bpy.data.materials.get("Lamp Light")
     for o in H.user_objects(s, 'MESH'):
         if _lamp_ok(o, 1) or _lamp_ok(o, -1):
             for sl in o.material_slots:
@@ -812,7 +768,7 @@ def chk_windows_lit(s):
     if not p or not p.inputs["Emission Strength"].is_linked:
         return False
     c = p.inputs["Emission Color"].default_value
-    return 'ShaderNodeObjectInfo' in _up_ids(p.inputs["Emission Strength"]) and c[0] > c[2]
+    return 'ShaderNodeObjectInfo' in H.upstream_ids(p.inputs["Emission Strength"]) and c[0] > c[2]
 
 
 def solve_windows_lit(s):
@@ -820,11 +776,11 @@ def solve_windows_lit(s):
     t = m.node_tree
     p = H.principled(m)
     p.inputs["Emission Color"].default_value = (1.0, 0.7, 0.4, 1)
-    info = _node(t, 'ShaderNodeObjectInfo', (-800, -200))
-    ramp = _node(t, 'ShaderNodeValToRGB', (-600, -200))
+    info = H.node(t, 'ShaderNodeObjectInfo', (-800, -200))
+    ramp = H.node(t, 'ShaderNodeValToRGB', (-600, -200))
     ramp.color_ramp.interpolation = 'CONSTANT'
     ramp.color_ramp.elements[-1].position = 0.55
-    mul = _node(t, 'ShaderNodeMath', (-300, -200))
+    mul = H.node(t, 'ShaderNodeMath', (-300, -200))
     mul.operation = 'MULTIPLY'
     mul.inputs[1].default_value = 1.2
     t.links.new(info.outputs["Random"], ramp.inputs["Fac"])
@@ -858,7 +814,7 @@ def chk_wet(s):
     if not p or not p.inputs["Roughness"].is_linked:
         return False
     r, g, b = p.inputs["Base Color"].default_value[:3]
-    return 'ShaderNodeTexNoise' in _up_ids(p.inputs["Roughness"]) and max(r, g, b) < 0.15
+    return 'ShaderNodeTexNoise' in H.upstream_ids(p.inputs["Roughness"]) and max(r, g, b) < 0.15
 
 
 def solve_wet(s):
@@ -869,10 +825,10 @@ def solve_wet(s):
     t = m.node_tree
     p = H.principled(m)
     p.inputs["Base Color"].default_value = (0.03, 0.03, 0.032, 1)
-    n = _node(t, 'ShaderNodeTexNoise', (-800, 0), "puddles")
+    n = H.node(t, 'ShaderNodeTexNoise', (-800, 0), "puddles")
     n.inputs["Scale"].default_value = 10.0
     n.inputs["Detail"].default_value = 4.0
-    r = _node(t, 'ShaderNodeValToRGB', (-550, 0), "puddle ramp")
+    r = H.node(t, 'ShaderNodeValToRGB', (-550, 0), "puddle ramp")
     el = r.color_ramp.elements
     el[0].position, el[-1].position = 0.45, 0.55
     el[0].color, el[-1].color = (0.05, 0.05, 0.05, 1), (0.55, 0.55, 0.55, 1)
@@ -948,7 +904,7 @@ def solve_camera(s):
     if c is None or c.name not in s.scene.objects:
         c = add_camera(s, "Camera")
     c.location = CAM_LOC
-    c.rotation_euler = _aim(CAM_LOC, CAM_TARGET)
+    c.rotation_euler = H.look_at(CAM_LOC, CAM_TARGET)
     c.data.lens = 24
     s.scene.camera = c
 

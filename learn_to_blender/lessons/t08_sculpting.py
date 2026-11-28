@@ -92,7 +92,6 @@ def chk_mask(s):
 
 def solve_mask(s):
     h = _head(s)
-    mode = h.mode
     H.set_mode(s, h, 'OBJECT')
     a = h.data.attributes.get(".sculpt_mask") or h.data.attributes.new(".sculpt_mask", 'FLOAT', 'POINT')
     vals = [1.0 if v.co.z < -0.3 else 0.0 for v in h.data.vertices]

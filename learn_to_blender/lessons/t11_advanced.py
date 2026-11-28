@@ -236,7 +236,7 @@ def b_crease_top(bm):
 
 def b_support_loop(bm):
     edges = [e for e in bm.edges if abs((e.verts[1].co - e.verts[0].co).normalized().z) > 0.99]
-    res = bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
+    bmesh.ops.subdivide_edges(bm, edges=edges, cuts=1, use_grid_fill=True)
     for v in bm.verts:
         if -0.95 < v.co.z < 0.95:
             v.co.z = -0.85

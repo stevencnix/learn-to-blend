@@ -16,10 +16,6 @@ from mathutils import Vector, Matrix
 # Generic
 # ---------------------------------------------------------------------------
 
-def approx(a, b, tol=1e-3):
-    return abs(a - b) <= tol
-
-
 def is_ref(ob):
     """True for objects owned by the reference model / tutor."""
     try:
@@ -147,16 +143,6 @@ def counts(ob):
     return (len(m.vertices), len(m.edges), len(m.polygons))
 
 
-def sel_counts(ob):
-    """Selected (verts, edges, faces) in Edit Mode."""
-    if ob is None or ob.mode != 'EDIT':
-        return (0, 0, 0)
-    bm = bmesh.from_edit_mesh(ob.data)
-    return (sum(v.select for v in bm.verts),
-            sum(e.select for e in bm.edges),
-            sum(f.select for f in bm.faces))
-
-
 def select_mode(s):
     ts = s.scene.tool_settings
     v, e, f = ts.mesh_select_mode
@@ -193,11 +179,6 @@ def geo_hash(ob):
 
 def top_face(bm):
     return max(bm.faces, key=lambda f: (f.calc_center_median().z, f.normal.z))
-
-
-def faces_facing(bm, axis, sign=1, thr=0.9):
-    i = "xyz".index(axis)
-    return [f for f in bm.faces if f.normal[i] * sign > thr]
 
 
 def extrude_faces(bm, faces, vec):
@@ -372,11 +353,6 @@ def principled(mat):
     return first(nodes_of(mat.node_tree, 'ShaderNodeBsdfPrincipled'))
 
 
-def input_value(node, name):
-    s = node.inputs.get(name)
-    return None if s is None else s.default_value
-
-
 def is_linked(tree, from_idname, to_idname=None, to_socket=None):
     """True if some link goes from a node of type from_idname to to_idname[socket]."""
     if tree is None:
@@ -403,6 +379,76 @@ def upstream_has(tree, node, idname, depth=8):
     return False
 
 
+def upstream(socket, depth=16):
+    """Every (node, output socket) feeding `socket`, recursively, nearest first."""
+    out = []
+    if depth <= 0:
+        return out
+    for l in socket.links:
+        out.append((l.from_node, l.from_socket))
+        for i in l.from_node.inputs:
+            out += upstream(i, depth - 1)
+    return out
+
+
+def upstream_nodes(socket, depth=16):
+    return [n for n, _ in upstream(socket, depth)]
+
+
+def upstream_ids(socket, depth=16):
+    return {n.bl_idname for n, _ in upstream(socket, depth)}
+
+
+def node(tree, idname, loc=(0, 0), key=None):
+    """Reuse the node tagged `key` (or, without a key, the first of that type), else add one.
+
+    Show Me solutions use this so running a solve twice doesn't pile up duplicate nodes."""
+    for n in tree.nodes:
+        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
+            return n
+    n = tree.nodes.new(idname)
+    n.location = loc
+    if key:
+        n["ltb"] = key
+    return n
+
+
+def sock_in(node, name):
+    """The enabled input called `name` (nodes like Mix hide sockets of other data types)."""
+    return next(i for i in node.inputs if i.enabled and i.name == name)
+
+
+def sock_out(node, name=None):
+    return next(o for o in node.outputs if o.enabled and (name is None or o.name == name))
+
+
+def output_node(tree):
+    """The active Material Output node."""
+    if tree is None:
+        return None
+    return next((n for n in tree.nodes if n.bl_idname == 'ShaderNodeOutputMaterial' and n.is_active_output),
+                None) or first(nodes_of(tree, 'ShaderNodeOutputMaterial'))
+
+
+def material_tree(ob, slot=0):
+    m = material(ob, slot)
+    return m.node_tree if m and m.node_tree else None
+
+
+def empty_material(name):
+    """A node material with only a Material Output (for emission, volume and custom shaders)."""
+    m = bpy.data.materials.new(name)
+    try:
+        m.use_nodes = True
+    except AttributeError:
+        pass
+    t = m.node_tree
+    for n in list(t.nodes):
+        if n.bl_idname != 'ShaderNodeOutputMaterial':
+            t.nodes.remove(n)
+    return m
+
+
 def new_material(name, color=(0.8, 0.8, 0.8), rough=0.5, metal=0.0):
     m = bpy.data.materials.new(name)
     try:
@@ -423,10 +469,6 @@ def assign_material(ob, mat):
         ob.data.materials[0] = mat
     else:
         ob.data.materials.append(mat)
-
-
-def color_distance(c, target):
-    return math.sqrt(sum((c[i] - target[i]) ** 2 for i in range(3)))
 
 
 def base_color(mat):
@@ -527,6 +569,50 @@ def view_axis_is(s, axis):
     want = {'FRONT': (0, 1, 0), 'BACK': (0, -1, 0), 'RIGHT': (-1, 0, 0),
             'LEFT': (1, 0, 0), 'TOP': (0, 0, -1), 'BOTTOM': (0, 0, 1)}[axis]
     return d.dot(Vector(want)) > 0.995
+
+
+def gn_input_id(mod, name):
+    """Identifier of a Geometry Nodes modifier input, looked up by its display name."""
+    for it in mod.node_group.interface.items_tree:
+        if getattr(it, "in_out", "") == 'INPUT' and it.name == name:
+            return it.identifier
+    return None
+
+
+def gn_get(mod, name):
+    """Value of a Geometry Nodes modifier input (Blender 5 stores these on mod.properties.inputs)."""
+    idn = gn_input_id(mod, name)
+    sock = getattr(mod.properties.inputs, idn, None) if idn else None
+    return sock.value if sock is not None else None
+
+
+def gn_set(mod, name, value):
+    idn = gn_input_id(mod, name)
+    sock = getattr(mod.properties.inputs, idn, None) if idn else None
+    if sock is not None:
+        sock.value = value
+
+
+def look_at(loc, target):
+    """Euler rotation that points a camera or light at `loc` towards `target`."""
+    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+
+
+def layer_collection(view_layer, name):
+    """The LayerCollection (exclude/holdout/hide flags) of the first collection whose name starts with `name`."""
+    def walk(lc):
+        if lc.collection.name.lower().startswith(name.lower()):
+            return lc
+        for ch in lc.children:
+            r = walk(ch)
+            if r:
+                return r
+        return None
+    for ch in view_layer.layer_collection.children:
+        r = walk(ch)
+        if r:
+            return r
+    return None
 
 
 def any_area(ui_type=None, type=None):

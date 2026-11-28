@@ -12,57 +12,19 @@ import time
 from ._common import *
 from mathutils import Matrix
 from .. import engine
-from .p01_subway import ensure_coll, in_coll
+from .p01_subway import ensure_coll
 
 TRACK = "Graduate: Specialisms"
-
-
-def _aim(loc, target):
-    return (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
 
 
 def _stage(s, cam, target, floor=12.0, energy=3.0, engine_name='BLENDER_EEVEE'):
     ensure_world(s, (0.05, 0.05, 0.06), 1.0)
     set_engine(s, engine_name)
     add_light(s, "Sun", 'SUN', energy, loc=(0, 0, 10), rot=(math.radians(45), 0, math.radians(30)))
-    add_camera(s, loc=cam, rot=_aim(cam, target))
+    add_camera(s, loc=cam, rot=H.look_at(cam, target))
     if floor:
         f = add_mesh(s, "Floor", H.bm_plane, size=floor, select=False)
         H.assign_material(f, bpy.data.materials.get("Grad Floor") or H.new_material("Grad Floor", (0.3, 0.3, 0.32), 0.7))
-
-
-def _node(t, idname, loc, key=None):
-    for n in t.nodes:
-        if n.bl_idname == idname and (key is None or n.get("ltb") == key):
-            return n
-    n = t.nodes.new(idname)
-    n.location = loc
-    if key:
-        n["ltb"] = key
-    return n
-
-
-def _upstream(socket, depth=16):
-    out = []
-    if depth <= 0:
-        return out
-    for l in socket.links:
-        out.append((l.from_node, l.from_socket))
-        for i in l.from_node.inputs:
-            out += _upstream(i, depth - 1)
-    return out
-
-
-def _up_ids(socket):
-    return {n.bl_idname for n, _ in _upstream(socket)}
-
-
-def _in(n, name):
-    return next(i for i in n.inputs if i.enabled and i.name == name)
-
-
-def _out(n, name=None):
-    return next(o for o in n.outputs if o.enabled and (name is None or o.name == name))
 
 
 def _user_dir(*parts):
@@ -126,15 +88,15 @@ def chk_zone(s):
         return False
     _, go = _gio(t)
     sin = next((i for i in si.inputs if i.name == "Geometry"), None)
-    return bool(sin and 'GeometryNodeDistributePointsOnFaces' in _up_ids(sin)
-                and so in [n for n, _ in _upstream(go.inputs[0])])
+    return bool(sin and 'GeometryNodeDistributePointsOnFaces' in H.upstream_ids(sin)
+                and so in [n for n, _ in H.upstream(go.inputs[0])])
 
 
 def build_zone(s):
     t = _sgroup(s)
     gi, go = _gio(t)
-    d = _node(t, 'GeometryNodeDistributePointsOnFaces', (-800, 0))
-    _in(d, "Density").default_value = 3.0
+    d = H.node(t, 'GeometryNodeDistributePointsOnFaces', (-800, 0))
+    H.sock_in(d, "Density").default_value = 3.0
     si, so = _sim(t)
     if not si:
         si = t.nodes.new('GeometryNodeSimulationInput')
@@ -151,7 +113,7 @@ def _setpos(t):
     si, so = _sim(t)
     if not so:
         return None
-    for n, _ in _upstream(so.inputs["Geometry"]):
+    for n, _ in H.upstream(so.inputs["Geometry"]):
         if n.bl_idname == 'GeometryNodeSetPosition':
             return n
     return None
@@ -162,18 +124,18 @@ def chk_fall(s):
     sp = _setpos(t)
     if not sp or not sp.inputs["Offset"].is_linked:
         return False
-    return any(sock.name == "Delta Time" for _, sock in _upstream(sp.inputs["Offset"]))
+    return any(sock.name == "Delta Time" for _, sock in H.upstream(sp.inputs["Offset"]))
 
 
 def build_fall(s):
     t = _sgroup(s)
     si, so = _sim(t)
-    sp = _node(t, 'GeometryNodeSetPosition', (100, 0))
-    comb = _node(t, 'ShaderNodeCombineXYZ', (-300, -300), "gravity")
+    sp = H.node(t, 'GeometryNodeSetPosition', (100, 0))
+    comb = H.node(t, 'ShaderNodeCombineXYZ', (-300, -300), "gravity")
     comb.inputs["Z"].default_value = -1.5
-    add = _node(t, 'ShaderNodeVectorMath', (-100, -300), "wind")
+    add = H.node(t, 'ShaderNodeVectorMath', (-100, -300), "wind")
     add.operation = 'ADD'
-    sc = _node(t, 'ShaderNodeVectorMath', (-100, -500), "dt")
+    sc = H.node(t, 'ShaderNodeVectorMath', (-100, -500), "dt")
     sc.operation = 'SCALE'
     t.links.new(si.outputs["Geometry"], sp.inputs["Geometry"])
     t.links.new(sp.outputs["Geometry"], so.inputs["Geometry"])
@@ -185,16 +147,16 @@ def build_fall(s):
 
 def chk_drift(s):
     sp = _setpos(_sgroup(s))
-    return bool(sp and 'ShaderNodeTexNoise' in _up_ids(sp.inputs["Offset"]))
+    return bool(sp and 'ShaderNodeTexNoise' in H.upstream_ids(sp.inputs["Offset"]))
 
 
 def build_drift(s):
     t = _sgroup(s)
     add = next(n for n in t.nodes if n.get("ltb") == "wind")
-    pos = _node(t, 'GeometryNodeInputPosition', (-900, -700))
-    noise = _node(t, 'ShaderNodeTexNoise', (-700, -700))
+    pos = H.node(t, 'GeometryNodeInputPosition', (-900, -700))
+    noise = H.node(t, 'ShaderNodeTexNoise', (-700, -700))
     noise.inputs["Scale"].default_value = 0.4
-    sub = _node(t, 'ShaderNodeVectorMath', (-500, -700), "centre")
+    sub = H.node(t, 'ShaderNodeVectorMath', (-500, -700), "centre")
     sub.operation = 'SUBTRACT'
     sub.inputs[1].default_value = (0.5, 0.5, 0.5)
     t.links.new(pos.outputs[0], noise.inputs["Vector"])
@@ -204,20 +166,20 @@ def build_drift(s):
 
 def chk_ground(s):
     sp = _setpos(_sgroup(s))
-    return bool(sp and sp.inputs["Selection"].is_linked and 'FunctionNodeCompare' in _up_ids(sp.inputs["Selection"]))
+    return bool(sp and sp.inputs["Selection"].is_linked and 'FunctionNodeCompare' in H.upstream_ids(sp.inputs["Selection"]))
 
 
 def build_ground(s):
     t = _sgroup(s)
     sp = _setpos(t)
-    pos = _node(t, 'GeometryNodeInputPosition', (-900, -700))
-    sep = _node(t, 'ShaderNodeSeparateXYZ', (-500, 300), "z")
-    cmp = _node(t, 'FunctionNodeCompare', (-300, 300), "above")
+    pos = H.node(t, 'GeometryNodeInputPosition', (-900, -700))
+    sep = H.node(t, 'ShaderNodeSeparateXYZ', (-500, 300), "z")
+    cmp = H.node(t, 'FunctionNodeCompare', (-300, 300), "above")
     cmp.data_type = 'FLOAT'
     cmp.operation = 'GREATER_THAN'
-    _in(cmp, "B").default_value = 0.03
+    H.sock_in(cmp, "B").default_value = 0.03
     t.links.new(pos.outputs[0], sep.inputs[0])
-    t.links.new(sep.outputs["Z"], _in(cmp, "A"))
+    t.links.new(sep.outputs["Z"], H.sock_in(cmp, "A"))
     t.links.new(cmp.outputs[0], sp.inputs["Selection"])
 
 
@@ -226,9 +188,9 @@ def chk_flakes(s):
     if not t:
         return False
     _, go = _gio(t)
-    for n, _ in _upstream(go.inputs[0]):
+    for n, _ in H.upstream(go.inputs[0]):
         if n.bl_idname == 'GeometryNodeInstanceOnPoints' and \
-                'GeometryNodeMeshIcoSphere' in _up_ids(n.inputs["Instance"]):
+                'GeometryNodeMeshIcoSphere' in H.upstream_ids(n.inputs["Instance"]):
             return True
     return False
 
@@ -237,11 +199,11 @@ def build_flakes(s):
     t = _sgroup(s)
     _, go = _gio(t)
     si, so = _sim(t)
-    ico = _node(t, 'GeometryNodeMeshIcoSphere', (500, -300))
+    ico = H.node(t, 'GeometryNodeMeshIcoSphere', (500, -300))
     ico.inputs["Radius"].default_value = 0.04
     ico.inputs["Subdivisions"].default_value = 1
-    iop = _node(t, 'GeometryNodeInstanceOnPoints', (700, 0))
-    sm = _node(t, 'GeometryNodeSetMaterial', (850, 0))
+    iop = H.node(t, 'GeometryNodeInstanceOnPoints', (700, 0))
+    sm = H.node(t, 'GeometryNodeSetMaterial', (850, 0))
     mat = bpy.data.materials.get("Snow") or H.new_material("Snow", (0.95, 0.97, 1.0), 0.6)
     sm.inputs["Material"].default_value = mat
     t.links.new(so.outputs["Geometry"], iop.inputs["Points"])
@@ -357,7 +319,7 @@ def hero_bm(bm):
     _box(bm, (0, 0.0, 1.62), (0.12, 0.12, 0.1), cuts=1)           # neck
     _box(bm, (0, -0.02, 1.82), (0.22, 0.24, 0.28), cuts=2)        # head
     for sx in (1, -1):
-        for name, (h, tl, r) in BONES_L.items():
+        for h, tl, r in BONES_L.values():
             _limb(bm, (h[0] * sx, h[1], h[2]), (tl[0] * sx, tl[1], tl[2]), r)
         _box(bm, (0.098 * sx, -0.05, 0.05), (0.12, 0.26, 0.1), cuts=1)  # foot
     bm.normal_update()
@@ -766,15 +728,8 @@ def solve_flame_shader(s):
     d = _domains(s, 'GAS')[0]
     v = _volume(d)
     if v is None:
-        m = bpy.data.materials.new("Smoke Domain Material")
-        try:
-            m.use_nodes = True
-        except AttributeError:
-            pass
+        m = H.empty_material("Smoke Domain Material")
         t = m.node_tree
-        for n in list(t.nodes):
-            if n.bl_idname != 'ShaderNodeOutputMaterial':
-                t.nodes.remove(n)
         v = t.nodes.new('ShaderNodeVolumePrincipled')
         out = H.first(H.nodes_of(t, 'ShaderNodeOutputMaterial'))
         t.links.new(v.outputs[0], out.inputs["Volume"])
@@ -862,8 +817,8 @@ def _setup_passes(s):
         for uc in list(o.users_collection):
             uc.objects.unlink(o)
         c.objects.link(o)
-    key = add_light(s, "Key Light", 'AREA', 300, loc=(-2.5, -2.5, 3), rot=_aim((-2.5, -2.5, 3), (0, 0, 1)))
-    rim = add_light(s, "Rim Light", 'SPOT', 500, loc=(1.8, 2.2, 2.6), rot=_aim((1.8, 2.2, 2.6), (0, 0, 1.2)))
+    add_light(s, "Key Light", 'AREA', 300, loc=(-2.5, -2.5, 3), rot=H.look_at((-2.5, -2.5, 3), (0, 0, 1)))
+    rim = add_light(s, "Rim Light", 'SPOT', 500, loc=(1.8, 2.2, 2.6), rot=H.look_at((1.8, 2.2, 2.6), (0, 0, 1.2)))
     s.bind("orb", orb)
     s.bind("pedestal", ped)
     s.bind("rim", rim)
@@ -920,23 +875,11 @@ def solve_exr(s):
         im.file_format = 'OPEN_EXR_MULTILAYER'
 
 
-def _layer_coll(vl, name):
-    def walk(lc):
-        if lc.collection.name.lower().startswith(name.lower()):
-            return lc
-        for ch in lc.children:
-            r = walk(ch)
-            if r:
-                return r
-        return None
-    return walk(vl.layer_collection)
-
-
 def chk_view_layer(s):
     for vl in s.scene.view_layers:
         if vl == s.scene.view_layers[0]:
             continue
-        lc = _layer_coll(vl, "Hero")
+        lc = H.layer_collection(vl, "Hero")
         if lc and lc.holdout:
             return True
     return False
@@ -945,7 +888,7 @@ def chk_view_layer(s):
 def solve_view_layer(s):
     vl = next((v for v in s.scene.view_layers if v.name.startswith("Background")), None) or \
         s.scene.view_layers.new("Background")
-    _layer_coll(vl, "Hero").holdout = True
+    H.layer_collection(vl, "Hero").holdout = True
 
 
 def _ctree(s):
@@ -969,12 +912,12 @@ def solve_mist_comp(s):
     t = _ctree(s)
     rl = H.first(H.nodes_of(t, 'CompositorNodeRLayers'))
     out = H.first(H.nodes_of(t, 'NodeGroupOutput'))
-    mix = _node(t, 'ShaderNodeMix', (100, 0), "fog")
+    mix = H.node(t, 'ShaderNodeMix', (100, 0), "fog")
     mix.data_type = 'RGBA'
-    _in(mix, "B").default_value = (0.55, 0.62, 0.75, 1)
-    t.links.new(rl.outputs["Mist"], _in(mix, "Factor"))
-    t.links.new(rl.outputs["Image"], _in(mix, "A"))
-    t.links.new(_out(mix), out.inputs[0])
+    H.sock_in(mix, "B").default_value = (0.55, 0.62, 0.75, 1)
+    t.links.new(rl.outputs["Mist"], H.sock_in(mix, "Factor"))
+    t.links.new(rl.outputs["Image"], H.sock_in(mix, "A"))
+    t.links.new(H.sock_out(mix), out.inputs[0])
 
 
 L_PASSES = Lesson(
@@ -1350,7 +1293,7 @@ def solve_capstone(s):
     b.keyframe_insert("location", frame=24)
     r = s.scene.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1920, 1080, 100
-    for idx, (label, fn) in enumerate(s.step.checklist):
+    for idx, (_label, fn) in enumerate(s.step.checklist):
         if fn is None:
             s.tick(idx, True)
 

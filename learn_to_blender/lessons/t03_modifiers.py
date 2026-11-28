@@ -1,8 +1,8 @@
 """Track 3 - Modifiers: non-destructive modeling."""
 
 from ._common import *
-from .t02_modeling import (on_learner, on_ref, in_edit, in_object, chk_subsurf, solve_subsurf,
-                           chk_smooth, solve_smooth, _tab)
+from .t02_modeling import (on_learner, on_ref, chk_subsurf, solve_subsurf,
+                           solve_smooth)
 from mathutils import Matrix
 
 TRACK = "Modifiers"
@@ -435,7 +435,7 @@ def solve_cutter_coll(s):
 
 
 def _ref_die(R):
-    d = R.mesh("die", H.bm_cube, loc=(0, 0, 1))
+    R.mesh("die", H.bm_cube, loc=(0, 0, 1))
     R.paint("die", R.mat("die", (0.92, 0.9, 0.86), 0.3))
 
 
@@ -451,7 +451,6 @@ def _ref_bool(R):
 
 
 def _ref_more(R):
-    p = R.obj("pip")
     coll = bpy.data.collections.get("REF Cutters") or bpy.data.collections.new("REF Cutters")
     if coll.name not in R.coll.children:
         R.coll.children.link(coll)

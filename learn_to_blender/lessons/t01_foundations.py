@@ -273,10 +273,6 @@ for a minute before moving on.""", keys="Ctrl Z  ·  Ctrl Shift Z"),
 # 1.3 Add, duplicate, parent, organise - a tiny solar system
 # ---------------------------------------------------------------------------
 
-def _uvs(s):
-    return lambda bm: H.bm_uvsphere(bm)
-
-
 def _add_sphere(s):
     op(s, bpy.ops.mesh.primitive_uv_sphere_add, location=s.scene.cursor.location)
     return H.active(s)
@@ -350,17 +346,17 @@ def _solve_hide(s):
 
 
 def _ref_sun(R):
-    o = R.mesh("sun", H.bm_uvsphere, radius=2)
+    R.mesh("sun", H.bm_uvsphere, radius=2)
     R.paint("sun", R.mat("sun", (1.0, 0.55, 0.05), 0.4))
 
 
 def _ref_planet(R):
-    o = R.mesh("planet", H.bm_uvsphere, loc=(5, 0, 0), radius=0.4)
+    R.mesh("planet", H.bm_uvsphere, loc=(5, 0, 0), radius=0.4)
     R.paint("planet", R.mat("planet", (0.1, 0.35, 0.9)))
 
 
 def _ref_moon(R):
-    o = R.mesh("moon", H.bm_uvsphere, loc=(5.8, 0, 0), radius=0.16)
+    R.mesh("moon", H.bm_uvsphere, loc=(5.8, 0, 0), radius=0.16)
     R.paint("moon", R.mat("moon", (0.7, 0.7, 0.7)))
 
 
