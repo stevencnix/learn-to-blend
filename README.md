@@ -26,6 +26,10 @@ Interactive, step-by-step Blender lessons that run **inside Blender**. You don't
 | 11 | Advanced & Expert Modeling | Hard-surface workflow · Creases & support loops · Retopology |
 | 12 | The Full Suite | Compositing · Video Sequencer · Grease Pencil · Python scripting |
 
+## Lesson codes
+
+Every lesson and step has a short code, e.g. **L2S4** = lesson 2, step 4. It is shown in the viewport overlay, the Learn panel and the lesson catalog. See [LESSONS.md](LESSONS.md) for the full list (`tests/run.sh --list` prints it; `tests/run.sh L2` tests one lesson).
+
 ## Install
 
 Clone https://github.com/stevencnix/learn-to-blend, then:

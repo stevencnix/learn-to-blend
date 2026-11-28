@@ -378,7 +378,7 @@ def draw_catalog(layout, context):
             complete = l.id in prog["completed"]
             reached = prog["reached"].get(l.id, 0)
             icon = 'CHECKBOX_HLT' if complete else engine.LEVEL_ICONS.get(l.level, 'DOT')
-            op = r.operator("ltb.start", text=l.title, icon=icon)
+            op = r.operator("ltb.start", text=f"L{l.number}  {l.title}", icon=icon)
             op.lesson_id = l.id
             op.resume = False
             if not complete and 1 < reached < len(l.steps) - 1:
@@ -406,7 +406,7 @@ def draw_step(layout, context, compact=False):
     row.label(text=lesson.title, icon=engine.LEVEL_ICONS.get(lesson.level, 'DOT'))
     row.operator("ltb.exit", text="", icon='X', emboss=False)
     col.progress(factor=s.index / max(1, s.total - 1), type='BAR',
-                 text=f"Step {s.index + 1} of {s.total}")
+                 text=f"{s.code}  ·  Step {s.index + 1} of {s.total}")
 
     box = layout.box()
     head = box.row()
@@ -499,7 +499,7 @@ def draw_outline(layout, context):
             icon = 'CHECKMARK'
         else:
             icon = 'DOT'
-        op = col.operator("ltb.goto", text=f"{i + 1}. {st.title}", icon=icon, emboss=i == s.index,
+        op = col.operator("ltb.goto", text=f"S{i + 1}. {st.title}", icon=icon, emboss=i == s.index,
                           depress=i == s.index)
         op.index = i
 

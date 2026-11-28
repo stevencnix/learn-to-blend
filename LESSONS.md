@@ -1,0 +1,372 @@
+# Lesson & step codes
+
+Report problems by code, e.g. **L2S4** = lesson 2, step 4 (shown in the viewport overlay and Learn panel).
+
+```
+L1   found_navigation       Navigate the Viewport
+      L1S1     About this lesson
+      L1S2     Orbit around
+      L1S3     Zoom in and out
+      L1S4     Pan the view
+      L1S5     Front view
+      L1S6     Top view
+      L1S7     Right view
+      L1S8     Perspective / Orthographic
+      L1S9     Frame the selection
+      L1S10    Viewport shading
+      L1S11    Search anything with F3
+      L1S12    Lesson complete!
+L2   found_transform        Select, Move, Rotate, Scale
+      L2S1     About this lesson
+      L2S2     Select the cube
+      L2S3     Grab (move) it
+      L2S4     Move along one axis
+      L2S5     Rotate 45 degrees
+      L2S6     Scale it up
+      L2S7     Exact values in the Sidebar
+      L2S8     Reset rotation and scale
+      L2S9     Use a transform tool
+      L2S10    Back to the select tool
+      L2S11    Undo & redo
+      L2S12    Lesson complete!
+L3   found_objects          Add, Duplicate & Organise
+      L3S1     About this lesson
+      L3S2     Add a sphere
+      L3S3     Make it big (Adjust Last Operation)
+      L3S4     Rename it 'Sun'
+      L3S5     Add a planet
+      L3S6     Rename it 'Planet'
+      L3S7     Duplicate it as a moon
+      L3S8     Parent the moon to the planet
+      L3S9     Parent the planet to the sun
+      L3S10    Spin the system
+      L3S11    Put them in a collection
+      L3S12    Hide and reveal
+      L3S13    Delete and join (reference)
+      L3S14    Lesson complete!
+L4   found_cursor           3D Cursor, Origins & Snapping
+      L4S1     About this lesson
+      L4S2     Place the 3D cursor
+      L4S3     Reset the cursor
+      L4S4     Add the body
+      L4S5     Add the middle
+      L4S6     Turn on snapping
+      L4S7     Add the head
+      L4S8     Snapping off again
+      L4S9     Pivot point: 3D cursor
+      L4S10    Pivot back to Median
+      L4S11    Join into one snowman
+      L4S12    Origin to geometry
+      L4S13    Lesson complete!
+L5   model_house            Edit Mode: Build a Little House
+      L5S1     About this lesson
+      L5S2     Enter Edit Mode
+      L5S3     Face select mode
+      L5S4     Select the top face
+      L5S5     Extrude the walls up
+      L5S6     Pinch it into a roof
+      L5S7     Merge the doubled vertices
+      L5S8     Inset a window
+      L5S9     Push the window in
+      L5S10    Add a chimney
+      L5S11    Back to Object Mode
+      L5S12    Lesson complete!
+L6   model_mug              Model a Coffee Mug
+      L6S1     About this lesson
+      L6S2     Delete the cube
+      L6S3     Add a cylinder
+      L6S4     Select the top face
+      L6S5     Inset the rim
+      L6S6     Hollow it out
+      L6S7     Make it smooth
+      L6S8     Shade Smooth
+      L6S9     Loop cuts hold the shape
+      L6S10    Add a handle
+      L6S11    Smooth the handle
+      L6S12    Join them
+      L6S13    Lesson complete!
+L7   model_terrain          Selections & Proportional Editing
+      L7S1     About this lesson
+      L7S2     Add a plane
+      L7S3     Scale it in Object Mode
+      L7S4     Apply the scale
+      L7S5     Subdivide
+      L7S6     Vertex select mode
+      L7S7     Turn on Proportional Editing
+      L7S8     Raise some hills
+      L7S9     Select an edge loop
+      L7S10    Carve a river valley
+      L7S11    Try the Knife
+      L7S12    Shade and finish
+      L7S13    Lesson complete!
+L8   mod_stack              The Modifier Stack
+      L8S1     About this lesson
+      L8S2     Flatten the cube
+      L8S3     Apply scale
+      L8S4     Add a Bevel modifier
+      L8S5     Add Subdivision Surface
+      L8S6     Swap the order
+      L8S7     Add a sphere for the bowl
+      L8S8     Cut off the top half
+      L8S9     Solidify gives it thickness
+      L8S10    Smooth the bowl
+      L8S11    Apply or keep live
+      L8S12    Lesson complete!
+L9   mod_mirror_array       Mirror & Array: Table and Stairs
+      L9S1     About this lesson
+      L9S2     Add a cube for a leg
+      L9S3     Shape the leg
+      L9S4     Move it to a corner - in Edit Mode
+      L9S5     Mirror on X and Y
+      L9S6     Start a staircase
+      L9S7     Array it into stairs
+      L9S8     Toggle modifiers
+      L9S9     Lesson complete!
+L10  mod_boolean            Booleans: Carve a Die
+      L10S1    About this lesson
+      L10S2    Make a pip cutter
+      L10S3    Boolean Difference
+      L10S4    Show the cutter as wire
+      L10S5    Duplicate cutters for another face
+      L10S6    Cut with a whole collection
+      L10S7    Bevel after the boolean
+      L10S8    Shade Auto Smooth
+      L10S9    Finish the die
+      L10S10   Lesson complete!
+L11  mod_donut              Project: The Interactive Donut
+      L11S1    About this lesson
+      L11S2    Swap the cube for a torus
+      L11S3    Plump enough?
+      L11S4    Subdivide and smooth
+      L11S5    Make it lumpy
+      L11S6    Select the top half
+      L11S7    Separate the icing
+      L11S8    Thicken the icing
+      L11S9    Colour it in
+      L11S10   What next?
+      L11S11   Lesson complete!
+L12  mat_principled         Materials & the Principled BSDF
+      L12S1    About this lesson
+      L12S2    Material Preview
+      L12S3    Create a material
+      L12S4    Name it
+      L12S5    Base Color
+      L12S6    Roughness
+      L12S7    A gold floor
+      L12S8    Something that glows
+      L12S9    Two materials on one object
+      L12S10   Explore
+      L12S11   Lesson complete!
+L13  mat_nodes              Shader Nodes & Procedural Textures
+      L13S1    About this lesson
+      L13S2    Open the Shading workspace
+      L13S3    Add a Noise Texture
+      L13S4    Connect it
+      L13S5    Insert a Color Ramp
+      L13S6    Pick ramp colours
+      L13S7    Change the scale
+      L13S8    Add bump
+      L13S9    Texture coordinates
+      L13S10   Node essentials
+      L13S11   Lesson complete!
+L14  mat_uv                 UV Unwrapping & Image Textures
+      L14S1    About this lesson
+      L14S2    Open UV Editing
+      L14S3    Mark seams
+      L14S4    Unwrap
+      L14S5    Create a test grid
+      L14S6    Use it in a material
+      L14S7    Check for stretching
+      L14S8    Lesson complete!
+L15  render_lights          Three-Point Lighting
+      L15S1    About this lesson
+      L15S2    Rendered view
+      L15S3    Add an area light
+      L15S4    Place the key light
+      L15S5    Key light power
+      L15S6    Add a fill light
+      L15S7    Add a rim light
+      L15S8    Cool the fill
+      L15S9    World light
+      L15S10   Light types recap
+      L15S11   Lesson complete!
+L16  render_camera          Camera & Rendering
+      L16S1    About this lesson
+      L16S2    Look through the camera
+      L16S3    Frame your shot
+      L16S4    Focal length
+      L16S5    Depth of field
+      L16S6    Image size
+      L16S7    Switch to Cycles
+      L16S8    Samples & denoising
+      L16S9    Render!
+      L16S10   Lesson complete!
+L17  anim_bounce            Keyframes: A Bouncing Ball
+      L17S1    About this lesson
+      L17S2    The Timeline
+      L17S3    First keyframe
+      L17S4    Key the bounce
+      L17S5    Play it
+      L17S6    Open the Graph Editor
+      L17S7    Sharpen the impact
+      L17S8    Squash & stretch
+      L17S9    Loop it forever
+      L17S10   Travel across
+      L17S11   Lesson complete!
+L18  anim_constraints       Constraints: A Camera Fly-Around
+      L18S1    About this lesson
+      L18S2    Add a target Empty
+      L18S3    Track To constraint
+      L18S4    Move the target
+      L18S5    Add a path
+      L18S6    Follow Path
+      L18S7    Clear the camera's location
+      L18S8    Animate Path
+      L18S9    More constraints to know
+      L18S10   Lesson complete!
+L19  rig_tube               Armatures: Rig a Bendy Tube
+      L19S1    About this lesson
+      L19S2    Add an armature
+      L19S3    Build a bone chain
+      L19S4    Bones in front
+      L19S5    Bind with automatic weights
+      L19S6    Enter Pose Mode
+      L19S7    Pose it
+      L19S8    Add Inverse Kinematics
+      L19S9    See the weights
+      L19S10   Rigging essentials
+      L19S11   Lesson complete!
+L20  sculpt_basics          Sculpting Basics
+      L20S1    About this lesson
+      L20S2    Start with a sphereBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L20S3    Enter Sculpt Mode
+      L20S4    Give it resolution: Voxel Remesh
+      L20S5    Turn on X symmetry
+      L20S6    Draw brow ridges
+      L20S7    Pull out a snout with Grab
+      L20S8    Smooth it
+      L20S9    Mask an area
+      L20S10   Multiresolution for detail
+      L20S11   Brushes to explore
+      L20S12   Lesson complete!
+L21  proc_text_curves       Text & Curves
+      L21S1    About this lesson
+      L21S2    Add text
+      L21S3    Type your own text
+      L21S4    Make it 3D
+      L21S5    Centre it
+      L21S6    A pipe from a curve
+      L21S7    Shape the curve
+      L21S8    Convert text to mesh
+      L21S9    Lesson complete!
+L22  proc_screw             Lathe a Wine Glass (Screw)
+      L22S1    About this lesson
+      L22S2    Add a plane
+      L22S3    Collapse to one vertex
+      L22S4    Draw the profile
+      L22S5    Screw modifier
+      L22S6    Clean it up
+      L22S7    Give it thickness
+      L22S8    Smooth it
+      L22S9    Make it glass
+      L22S10   Edit the profile live
+      L22S11   Lesson complete!
+L23  proc_geonodes          Geometry Nodes: Scatter Rocks
+      L23S1    About this lesson
+      L23S2    Open Geometry Nodes
+      L23S3    New node tree
+      L23S4    Distribute points
+      L23S5    Instance rocks on the points
+      L23S6    Bring the ground back
+      L23S7    Random sizes
+      L23S8    Random rotation
+      L23S9    Tune the density
+      L23S10   Expose it as a tool
+      L23S11   Lesson complete!
+L24  phys_rigid             Rigid Bodies: Topple a Tower
+      L24S1    About this lesson
+      L24S2    Build a tower
+      L24S3    Make them Active rigid bodies
+      L24S4    Make the ground Passive
+      L24S5    A heavy ball
+      L24S6    Play the simulation
+      L24S7    Bake and keep
+      L24S8    Lesson complete!
+L25  phys_cloth             Cloth: Drape a Tablecloth
+      L25S1    About this lesson
+      L25S2    Give the cloth resolution
+      L25S3    Add Cloth physics
+      L25S4    Make the table solid
+      L25S5    Self collision
+      L25S6    Drop it
+      L25S7    Thickness and smoothness
+      L25S8    Pinning and baking
+      L25S9    Lesson complete!
+L26  adv_hardsurface        Hard-Surface Workflow
+      L26S1    About this lesson
+      L26S2    Block the base
+      L26S3    Slot cutter
+      L26S4    Cut the slot
+      L26S5    A round hole
+      L26S6    Bevel everything - by angle
+      L26S7    Auto Smooth
+      L26S8    Weighted Normals
+      L26S9    Iterate freely
+      L26S10   Lesson complete!
+L27  adv_subd_control       Subdivision Control: Creases & Support Loops
+      L27S1    About this lesson
+      L27S2    Subdivide the cube
+      L27S3    Crease the top edges
+      L27S4    Support loop at the bottom
+      L27S5    Turn on statistics
+      L27S6    Creases vs loops
+      L27S7    Topology habits
+      L27S8    Lesson complete!
+L28  adv_retopo             Retopology Basics
+      L28S1    About this lesson
+      L28S2    A starting plane
+      L28S3    See it through the sculpt
+      L28S4    Snap to the surface
+      L28S5    Mirror with clipping
+      L28S6    Shrinkwrap
+      L28S7    Grow the patch
+      L28S8    The Poly Build tool
+      L28S9    Lesson complete!
+L29  suite_compositing      Compositing: Post-Processing
+      L29S1    About this lesson
+      L29S2    Open Compositing
+      L29S3    New compositor tree
+      L29S4    Add Glare
+      L29S5    Make it bloom
+      L29S6    Colour grade
+      L29S7    Preview with a Viewer
+      L29S8    Lesson complete!
+L30  suite_vse              Video Editing: The Sequencer
+      L30S1    About this lesson
+      L30S2    Open a Sequencer
+      L30S3    Add a colour background
+      L30S4    Add a title
+      L30S5    Trim to length
+      L30S6    Fade the title in and out
+      L30S7    Edit and render
+      L30S8    Lesson complete!
+L31  suite_grease_pencil    Grease Pencil: Draw in 3D
+      L31S1    About this lesson
+      L31S2    Add a Grease Pencil object
+      L31S3    Enter Draw Mode
+      L31S4    Draw!
+      L31S5    A new colour
+      L31S6    Use layers
+      L31S7    Frame-by-frame animation
+      L31S8    Going further
+      L31S9    Lesson complete!
+L32  suite_python           Python Scripting
+      L32S1    About this lesson
+      L32S2    Open Scripting
+      L32S3    Run a command
+      L32S4    Change data directly
+      L32S5    Write a script
+      L32S6    Python tooltips
+      L32S7    Where to go next
+      L32S8    Lesson complete!
+```

@@ -29,7 +29,19 @@ ltb.register()
 from learn_to_blender import engine, lessons  # noqa: E402
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-only = set(a for a in argv if not a.startswith("-"))
+only = set()
+for a in argv:
+    if a.startswith("-"):
+        continue
+    les, _ = lessons.by_code(a)
+    only.add(les.id if les else a)
+
+if "--list" in argv:
+    for les in lessons.ALL:
+        print(f"L{les.number:<3} {les.id:<22} {les.title}")
+        for i, st in enumerate(les.steps):
+            print(f"      {lessons.code(les, i):<8} {st.title}")
+    raise SystemExit
 verbose = "-v" in argv
 
 

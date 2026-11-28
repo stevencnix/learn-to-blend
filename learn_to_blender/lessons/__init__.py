@@ -1,6 +1,7 @@
 """Curriculum registry. Tracks are ordered from beginner to expert."""
 
 import importlib
+import re
 
 
 class Track:
@@ -43,7 +44,31 @@ for _m in _MODULES:
         _l.track = _l.track or mod.TRACK
         ALL.append(_l)
 
+for _i, _l in enumerate(ALL):
+    _l.number = _i + 1          # L<number> in lesson codes like L2S4
+
 _BY_ID = {l.id: l for l in ALL}
+
+
+def code(lesson, step_index=None):
+    """Short reference code: 'L2' for a lesson, 'L2S4' for its 4th step (as displayed)."""
+    c = f"L{lesson.number}"
+    return c if step_index is None else f"{c}S{step_index + 1}"
+
+
+def by_code(text):
+    """Parse 'l2s4' / 'L2 S4' / 'L2' -> (lesson, step_index or None); (None, None) if invalid."""
+    m = re.fullmatch(r"\s*l\s*(\d+)\s*(?:s\s*(\d+))?\s*", text, re.I)
+    if not m:
+        return None, None
+    n = int(m.group(1))
+    if not 1 <= n <= len(ALL):
+        return None, None
+    lesson = ALL[n - 1]
+    if m.group(2) is None:
+        return lesson, None
+    i = int(m.group(2)) - 1
+    return (lesson, i) if 0 <= i < len(lesson.steps) else (None, None)
 
 
 def by_id(lesson_id):

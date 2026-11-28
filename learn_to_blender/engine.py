@@ -97,6 +97,7 @@ class Lesson:
         self.ref_offset = Vector(ref_offset)
         self.ref_label_z = ref_label_z
         self.workspace = workspace
+        self.number = 0           # set by the lessons registry
         intro = Step(
             "About this lesson",
             self.summary + ("\n\nYou will learn:\n" + "\n".join("• " + g for g in self.goals) if self.goals else ""),
@@ -388,6 +389,10 @@ class Session:
             if w.scene.name == self.scene_name:
                 return w
         return wm.windows[0] if len(wm.windows) else None
+
+    @property
+    def code(self):
+        return f"L{self.lesson.number}S{self.index + 1}"
 
     @property
     def step(self):

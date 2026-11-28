@@ -127,7 +127,7 @@ def draw():
         _rect(x, y0, int(4 * scale), h, ACCENT)
 
     y = y0 + h - pad - fs_small
-    _text(x + pad, y, f"{s.lesson.title.upper()}   ·   STEP {s.index + 1} / {s.total}", fs_small, ACCENT)
+    _text(x + pad, y, f"{s.code}   ·   {s.lesson.title.upper()}   ·   STEP {s.index + 1} / {s.total}", fs_small, ACCENT)
     y -= int(fs_title * 1.6)
     _text(x + pad, y, st.title, fs_title, TEXT)
     y -= int(fs_body * 0.4)
