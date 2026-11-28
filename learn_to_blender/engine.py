@@ -26,7 +26,8 @@ _VIEWPORT_ADD = _re.compile(
 MODE_NAMES = {'OBJECT': "Object Mode", 'EDIT': "Edit Mode", 'SCULPT': "Sculpt Mode", 'POSE': "Pose Mode",
               'WEIGHT_PAINT': "Weight Paint Mode", 'VERTEX_PAINT': "Vertex Paint Mode",
               'TEXTURE_PAINT': "Texture Paint Mode", 'PAINT_GREASE_PENCIL': "Draw Mode",
-              'EDIT_GPENCIL': "Edit Mode", 'SCULPT_GREASE_PENCIL': "Sculpt Mode"}
+              'EDIT_GPENCIL': "Edit Mode", 'SCULPT_GREASE_PENCIL': "Sculpt Mode",
+              'SCULPT_CURVES': "Sculpt Mode"}
 SESSION_KEY = "ltb_session"
 PROJECT_KEY = "ltb_project"          # scene: which project it belongs to
 PROJECT_DONE = "ltb_chapter_done"    # scene: highest finished chapter
@@ -68,6 +69,7 @@ class Step:
     solve   fn(session) used by "Show Me" to perform the step
     ref     fn(RefBuilder) adds/changes the reference model for this step
     tip     a short "pro tip" shown under the instructions
+    copy    (label, fn(session) -> str): a panel button that copies text (e.g. a file path)
     interactive  True if the step can only be satisfied by a human in the UI
                  (viewport navigation, etc.) - tests skip its check
     checklist    [(label, fn or None)] for open-ended "challenge" steps: fn items
@@ -77,7 +79,8 @@ class Step:
 
     def __init__(self, title, text, check=None, *, keys="", menu="", hint="",
                  enter=None, solve=None, ref=None, tip="", interactive=False, mode=None,
-                 checklist=None):
+                 checklist=None, copy=None):
+        self.copy = copy          # (button label, fn(session) -> text) puts text on the clipboard
         self.mode = mode          # required object mode, e.g. 'OBJECT' (warns if not)
         self.checklist = list(checklist or [])
         if self.checklist and check is None:
@@ -344,7 +347,7 @@ class RefBuilder:
         cu = bpy.data.curves.new("REF Label", 'FONT')
         cu.body = text
         cu.align_x = 'CENTER'
-        cu.size = 0.35
+        cu.size = min(0.35, max(0.02, z * 0.15))   # small props get a small label
         ob = self.add("__label__", cu, loc=(0, 0, z), rot=(math.radians(90), 0, 0))
         ob.hide_render = True
         ob.color = (1.0, 0.6, 0.1, 1.0)

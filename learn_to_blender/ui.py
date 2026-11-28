@@ -224,6 +224,19 @@ class LTB_OT_toggle_hint(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class LTB_OT_copy_text(bpy.types.Operator):
+    """Copy this to the clipboard (paste it with Ctrl V)"""
+    bl_idname = "ltb.copy_text"
+    bl_label = "Copy"
+
+    text: bpy.props.StringProperty()
+
+    def execute(self, context):
+        context.window_manager.clipboard = self.text
+        self.report({'INFO'}, f"Copied: {self.text}")
+        return {'FINISHED'}
+
+
 class LTB_OT_ref(bpy.types.Operator):
     """Change how the reference model is shown"""
     bl_idname = "ltb.ref"
@@ -450,6 +463,14 @@ def draw_step(layout, context, compact=False):
             else:
                 row.label(text=label, icon='CHECKMARK' if done else 'RADIOBUT_OFF')
         cb.label(text="Ticked boxes are yours to judge; the others are checked for you.", icon='INFO')
+    if st.copy:
+        label, fn = st.copy
+        try:
+            text = fn(s)
+        except Exception:
+            text = ""
+        if text:
+            box.operator("ltb.copy_text", text=label, icon='COPYDOWN').text = text
     if st.tip:
         tb = box.box()
         wrap(tb, "Pro tip: " + st.tip, context, icon='LIGHT', scale=0.95)
@@ -601,7 +622,7 @@ def _make_panels(space, full):
 classes = [
     LTB_OT_start, LTB_OT_next, LTB_OT_prev, LTB_OT_skip, LTB_OT_show_me, LTB_OT_restart_step, LTB_OT_fix_mode, LTB_OT_tick,
     LTB_OT_goto, LTB_OT_exit, LTB_OT_next_lesson, LTB_OT_toggle_hint, LTB_OT_ref, LTB_OT_frame,
-    LTB_OT_switch_workspace, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
+    LTB_OT_switch_workspace, LTB_OT_copy_text, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
 ]
 classes += _make_panels('VIEW_3D', True)
 for _sp in ('NODE_EDITOR', 'IMAGE_EDITOR', 'SEQUENCE_EDITOR', 'TEXT_EDITOR', 'GRAPH_EDITOR',

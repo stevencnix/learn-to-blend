@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="40 lessons" src="https://img.shields.io/badge/lessons-40-FF9E28">
-  <img alt="423 steps" src="https://img.shields.io/badge/steps-423-FF9E28">
+  <img alt="47 lessons" src="https://img.shields.io/badge/lessons-47-FF9E28">
+  <img alt="495 steps" src="https://img.shields.io/badge/steps-495-FF9E28">
   <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -55,8 +55,8 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-40 lessons in 13 tracks: 32 core lessons from your first orbit around the viewport to retopology and
-Python, plus an 8-chapter environment project.
+47 lessons in 14 tracks: 32 core lessons from your first orbit around the viewport to retopology and
+Python, an 8-chapter environment project, and Year 2's production asset skills.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -74,6 +74,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **11 · Advanced & Expert Modeling** | `L26` 🟠 Hard-Surface Workflow · `L27` 🟠 Creases & Support Loops · `L28` 🔴 Retopology Basics |
 | **12 · The Full Suite** | `L29` 🟣 Compositing · `L30` 🔵 Video Sequencer · `L31` 🔵 Grease Pencil · `L32` 🟠 Python Scripting |
 | **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
+| **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -102,13 +103,33 @@ the ⟳ button next to it in the catalog), the tutor builds a **checkpoint** fir
 earlier chapters done. Open-ended **challenge steps** end with a checklist. Some items are checked
 automatically and others are yours to judge.
 
+## 🧰 Year 2: Making Assets
+
+<p align="center">
+  <img src="assets/year2-assets.jpg" alt="Six finished Year 2 assets rendered in Cycles: a coffee mug and saucer, a rusty blue barrel, a utility crate with hazard-stripe trim and a warning decal, a detailed panel beside its baked low-poly copy, a green slime and a fluffy pink creature" width="100%">
+  <br><sub>What you make in <b>L41–L46</b>, rendered in Cycles.</sub>
+</p>
+
+Seven standalone lessons, each one a professional technique applied to a real asset:
+
+| Lesson | You make | You learn |
+|---|---|---|
+| `L41` Real-World Scale | An 8 × 10 cm mug and a saucer | Units, typed sizes (`4cm`, `5mm`), Apply Scale, bevels sized to the object, reference sizes |
+| `L42` Weathered Materials | A rusty oil barrel | Mixing BSDFs, noise masks, sharpened Color Ramps, Pointiness edge wear, bump |
+| `L43` Trim Sheets & Decals | A utility crate from one texture | Follow Active Quads, fitting UVs to trim strips, face-snapped decals, z-fighting |
+| `L44` Baking | A 12-vertex box that shades like a detailed panel | Smart UV Project, Non-Color images, Selected to Active, cage extrusion, Normal Map |
+| `L45` Shape Keys & Drivers | A squishy slime with a control | Basis and shape keys, Copy as New Driver, animating a control |
+| `L46` Hair & Fur | A fluffy creature | Empty Hair, Generate / Frizz Hair Curves, Principled Hair BSDF, Curves Sculpt Mode |
+| `L47` Link, Append & Overrides | A street lamp and traffic cone from a library file | Linking, library overrides, appending, asset library folders |
+
 ## 🗺️ Roadmap
 
-The goal is a complete Blender education, from first steps to graduate-level specialisms. Planned next:
+The goal is a complete Blender education, from first steps to graduate-level specialisms.
 
-| Stage | Planned lessons and projects |
+| Stage | Lessons and projects |
 |---|---|
-| **Year 2: Making assets** | Real-world scale & reference images · modular kits · weathered procedural materials · trim sheets & decals · texture baking (high → low poly) · asset libraries & linking · hair & fur · shape keys & drivers |
+| ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
+| ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
 | **Year 3: Scenes & worlds** | Blockout & composition · **Natural World** (terrain, Geometry Nodes forest, water, sky, atmosphere) · **City Block** (procedural buildings) · **Stylised World** (toon shading, outlines) · water & weather |
 | **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
 
@@ -199,6 +220,8 @@ Step("Extrude the walls up",
 - Steps that use `Shift A` in the viewport automatically warn when the learner isn't in Object Mode.
 - `checklist=[(label, fn_or_None), ...]` makes a challenge step: `fn` items are checked automatically, `None`
   items are ticked by the learner.
+- `copy=("Copy path", fn)` adds a panel button that puts `fn(session)` on the clipboard (e.g. a file path to
+  paste into a file browser).
 - `Lesson(..., project="Name", chapter=n)` makes a multi-chapter project. Chapters share one scene, and
   starting a chapter cold rebuilds a checkpoint by replaying earlier chapters' Show Me steps.
 

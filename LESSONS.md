@@ -238,7 +238,7 @@ L19  rig_tube               Armatures: Rig a Bendy Tube
       L19S11   Lesson complete!
 L20  sculpt_basics          Sculpting Basics
       L20S1    About this lesson
-      L20S2    Start with a sphereBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L20S2    Start with a sphere
       L20S3    Enter Sculpt Mode
       L20S4    Give it resolution: Voxel Remesh
       L20S5    Turn on X symmetry
@@ -466,4 +466,83 @@ L40  subway_8_render        Subway 8 · The Hero Shot
       L40S8    Lens fringing
       L40S9    Render it
       L40S10   Lesson complete!
+L41  y2_scale               Real-World Scale: A Coffee Mug
+      L41S1    About this lesson
+      L41S2    Show lengths in centimetres
+      L41S3    The mug body
+      L41S4    Zoom in on something small
+      L41S5    Hollow it out
+      L41S6    A handle
+      L41S7    Join the handle
+      L41S8    Fix the saucer's scale
+      L41S9    A bevel at real scale
+      L41S10   Working from referencesBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L41S11   Lesson complete!
+L42  y2_rust                Weathered Materials: A Rusty Barrel
+      L42S1    About this lesson
+      L42S2    Open the Shading workspace
+      L42S3    A rust layer
+      L42S4    Mix paint and rust
+      L42S5    Patches of rust
+      L42S6    Sharpen the mask
+      L42S7    Switch to Cycles
+      L42S8    Wear on the edges
+      L42S9    Rough, bumpy rust
+      L42S10   The weathering recipe
+      L42S11   Lesson complete!
+L43  y2_trim                Trim Sheets & Decals: A Utility Crate
+      L43S1    About this lesson
+      L43S2    Open UV Editing
+      L43S3    Hazard stripes along the bottom
+      L43S4    Metal panels in the middle
+      L43S5    Painted rim and lid
+      L43S6    Add a decal
+      L43S7    Lift it off the surface
+      L43S8    Why studios do this
+      L43S9    Lesson complete!
+L44  y2_bake                Baking: High Poly to Low Poly
+      L44S1    About this lesson
+      L44S2    Make the low-poly version
+      L44S3    Unwrap the low poly
+      L44S4    An image to bake into
+      L44S5    Switch to Cycles
+      L44S6    Select high, then low
+      L44S7    Bake the normals
+      L44S8    Use the normal map
+      L44S9    Hide the high poly
+      L44S10   Save the bake
+      L44S11   Other things you can bake
+      L44S12   Lesson complete!
+L45  y2_shapekeys           Shape Keys & Drivers: A Squishy Slime
+      L45S1    About this lesson
+      L45S2    Add the Basis
+      L45S3    Add a Squash key
+      L45S4    Shape the squash
+      L45S5    Try the slider
+      L45S6    A control object
+      L45S7    Drive the squash with it
+      L45S8    Squash it
+      L45S9    Animate a bounce
+      L45S10   Where this is used
+      L45S11   Lesson complete!
+L46  y2_hair                Hair & Fur: A Fluffy Creature
+      L46S1    About this lesson
+      L46S2    Add hair to the creature
+      L46S3    Generate fur
+      L46S4    Thicker and shorter
+      L46S5    Frizz it
+      L46S6    A hair shader
+      L46S7    Grooming by hand
+      L46S8    Hair tips
+      L46S9    Lesson complete!
+L47  y2_linking             Link, Append & Library Overrides
+      L47S1    About this lesson
+      L47S2    Link the street lamp
+      L47S3    Linked means read-only
+      L47S4    Make a library override
+      L47S5    Customise this copy
+      L47S6    Append the traffic cone
+      L47S7    Make it an asset library
+      L47S8    Keeping links healthy
+      L47S9    Lesson complete!
 ```

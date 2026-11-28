@@ -26,6 +26,8 @@ TRACKS = [
     Track(12, "The Full Suite", "Compositing, video editing, Grease Pencil and Python scripting."),
     Track(13, "Project: Subway Station", "An eight-chapter environment build: blockout, modular kit, track, "
           "props as assets, materials, lighting, set dressing and the final render - all in one scene."),
+    Track(14, "Year 2: Making Assets", "Production asset skills: real-world scale, layered weathering, "
+          "trim sheets & decals, baking, shape keys & drivers, hair, and linking from libraries."),
 ]
 
 _MODULES = [
@@ -33,6 +35,7 @@ _MODULES = [
     "t06_animation", "t07_rigging", "t08_sculpting", "t09_procedural", "t10_physics",
     "t11_advanced", "t12_suite",
     "p01_subway",
+    "y2_assets",
 ]
 
 ALL = []
