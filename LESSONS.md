@@ -476,7 +476,7 @@ L41  y2_scale               Real-World Scale: A Coffee Mug
       L41S7    Join the handle
       L41S8    Fix the saucer's scale
       L41S9    A bevel at real scale
-      L41S10   Working from referencesBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L41S10   Working from references
       L41S11   Lesson complete!
 L42  y2_rust                Weathered Materials: A Rusty Barrel
       L42S1    About this lesson
@@ -697,4 +697,76 @@ L64  toon_5_diorama         Stylised 5 · The Diorama Shot
       L64S5    Render it
       L64S6    Where to go next
       L64S7    Lesson complete!
+L65  grad_simnodes          Simulation Nodes: Falling Snow
+      L65S1    About this lesson
+      L65S2    Geometry Nodes on the cloud
+      L65S3    A Simulation Zone
+      L65S4    Gravity
+      L65S5    A breeze
+      L65S6    Settle on the ground
+      L65S7    Show the flakes
+      L65S8    Bake it
+      L65S9    Lesson complete!
+L66  grad_rigify            Character Rig with Rigify
+      L66S1    About this lesson
+      L66S2    Turn on Rigify
+      L66S3    Add the meta-rig
+      L66S4    Fit the bones
+      L66S5    Generate the rigBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L66S6    Bind the hero
+      L66S7    Hide the meta-rig
+      L66S8    Pose: a crouch
+      L66S9    Rig controls
+      L66S10   Lesson complete!
+L67  grad_walk              A Walk Cycle
+      L67S1    About this lesson
+      L67S2    Contact pose (frame 1)
+      L67S3    The other contact (frame 13)
+      L67S4    Close the loop (frame 25)
+      L67S5    Passing poses (frames 7 and 19)
+      L67S6    Bob the body
+      L67S7    Loop it forever
+      L67S8    Polish
+      L67S9    Lesson complete!
+L68  grad_fluids            Fire, Smoke & Liquid (Mantaflow)
+      L68S1    About this lesson
+      L68S2    Quick Smoke
+      L68S3    Make it fire
+      L68S4    More detail
+      L68S5    Glowing flames
+      L68S6    A splash of water
+      L68S7    Liquid detail
+      L68S8    Bake before you render
+      L68S9    Lesson complete!
+L69  grad_passes            Render Passes, View Layers & Light Linking
+      L69S1    About this lesson
+      L69S2    Turn on passes
+      L69S3    Set the mist range
+      L69S4    Light linking
+      L69S5    Multilayer EXR
+      L69S6    A background view layer
+      L69S7    Fog from the mist pass
+      L69S8    Lesson complete!
+L70  grad_export            Game Export: glTF & USD
+      L70S1    About this lesson
+      L70S2    Apply transforms
+      L70S3    Name it properly
+      L70S4    Export glTF
+      L70S5    Export USD
+      L70S6    Export checklist
+      L70S7    Lesson complete!
+L71  grad_addon             Write Your Own Add-on
+      L71S1    About this lesson
+      L71S2    Open the Scripting workspace
+      L71S3    Write the operator
+      L71S4    Run it
+      L71S5    Use your tool
+      L71S6    Make it an extension
+      L71S7    Where to learn more
+      L71S8    Lesson complete!
+L72  grad_capstone          Capstone: Your Own Scene
+      L72S1    About this lesson
+      L72S2    The brief
+      L72S3    Build your scene
+      L72S4    Lesson complete!
 ```

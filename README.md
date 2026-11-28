@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="64 lessons" src="https://img.shields.io/badge/lessons-64-FF9E28">
-  <img alt="630 steps" src="https://img.shields.io/badge/steps-630-FF9E28">
+  <img alt="72 lessons" src="https://img.shields.io/badge/lessons-72-FF9E28">
+  <img alt="694 steps" src="https://img.shields.io/badge/steps-694-FF9E28">
   <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -55,8 +55,9 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-64 lessons in 17 tracks: 32 core lessons from your first orbit around the viewport to retopology and
-Python, an 8-chapter environment project, Year 2's production asset skills, and Year 3's three worlds.
+72 lessons in 18 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
+lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, and
+the Graduate specialisms.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -78,6 +79,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot |
 | **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot |
 | **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
+| **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -174,16 +176,36 @@ A six-chapter world build in one scene, with checkpoints so you can start at any
 | `L63` Sky, Sea & Clouds | A gradient sky, banded toon sea, a metaball cloud | World gradients, Wave Texture bands, metaballs |
 | `L64` The Diorama Shot | A square orthographic render | Standard vs AgX, orthographic cameras, Ortho Scale |
 
+## 🎓 Graduate: Specialisms
+
+<p align="center">
+  <img src="assets/graduate.jpg" alt="Three renders: a Rigify-rigged blocky hero crouching with feet planted, the same hero at the passing pose of a walk cycle, and snowflakes from a Simulation Zone drifting down onto the ground" width="100%">
+  <br><sub>A Rigify crouch (<b>L66</b>), the passing pose of the walk cycle (<b>L67</b>) and simulation-node snow (<b>L65</b>).</sub>
+</p>
+
+| Lesson | You learn |
+|---|---|
+| `L65` Simulation Nodes | Simulation Zones, Delta Time, noise wind, selections, instancing, baking |
+| `L66` Rigify | Bundled add-ons, meta-rigs, Generate Rig, binding to DEF bones, rig controls |
+| `L67` A Walk Cycle | Contact and passing poses, flipped pose paste, body bob, cyclic F-curves |
+| `L68` Fire, Smoke & Liquid | Mantaflow domains and flows, Quick Effects, resolution, blackbody flames, baking |
+| `L69` Passes & Light Linking | Mist and Cryptomatte, light linking, multi-layer EXR, view layers and holdouts, compositing |
+| `L70` Game Export | Applying transforms, naming, glTF (.glb) and USD export |
+| `L71` Write Your Own Add-on | Operators, properties, registration, menus, extension manifests |
+| `L72` Capstone | Your own scene, judged by a checklist of technical and artistic goals |
+
 ## 🗺️ Roadmap
 
-The goal is a complete Blender education, from first steps to graduate-level specialisms.
+The goal was a complete Blender education, from first steps to graduate-level specialisms. Every stage
+below is now built.
 
 | Stage | Lessons and projects |
 |---|---|
 | ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
 | ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
 | ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`) · **City Block** (`L54`–`L59`) · **Stylised World** (`L60`–`L64`) |
-| **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
+| ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, **Capstone** |
+| 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.
 

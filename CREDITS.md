@@ -21,6 +21,8 @@ Lesson **L46** uses the hair node groups (*Generate Hair Curves*, *Frizz Hair Cu
 in its Essentials asset library. They are not copied into this repository: the lesson links them at
 run time from the learner's own Blender install, as the Add Modifier menu does. They are part of Blender,
 by the [Blender Foundation](https://www.blender.org/) and contributors, under Blender's own license.
+The same applies to the **Rigify** add-on (lessons **L66–L67**) and the **glTF** and **USD** exporters
+(**L70**): they ship with Blender, and the lessons only switch them on and use them.
 
 ## Inspiration
 

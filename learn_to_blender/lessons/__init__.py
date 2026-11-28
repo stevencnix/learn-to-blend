@@ -34,6 +34,8 @@ TRACKS = [
           "building kit, a Geometry Nodes building generator, street details, night lighting and the shot."),
     Track(17, "Year 3: Project · Stylised World", "A five-chapter toon island diorama: chunky modelling, "
           "cel shading with Shader to RGB, inverted-hull outlines, a stylised sky and sea, an orthographic shot."),
+    Track(18, "Graduate: Specialisms", "Advanced, standalone topics: simulation nodes, Rigify characters, a walk "
+          "cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and a capstone."),
 ]
 
 _MODULES = [
@@ -45,6 +47,7 @@ _MODULES = [
     "p02_nature",
     "p03_city",
     "p04_stylised",
+    "g_graduate",
 ]
 
 ALL = []
