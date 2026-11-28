@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="47 lessons" src="https://img.shields.io/badge/lessons-47-FF9E28">
-  <img alt="495 steps" src="https://img.shields.io/badge/steps-495-FF9E28">
+  <img alt="53 lessons" src="https://img.shields.io/badge/lessons-53-FF9E28">
+  <img alt="546 steps" src="https://img.shields.io/badge/steps-546-FF9E28">
   <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -55,8 +55,8 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-47 lessons in 14 tracks: 32 core lessons from your first orbit around the viewport to retopology and
-Python, an 8-chapter environment project, and Year 2's production asset skills.
+53 lessons in 15 tracks: 32 core lessons from your first orbit around the viewport to retopology and
+Python, an 8-chapter environment project, Year 2's production asset skills, and Year 3's first world.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -75,6 +75,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **12 · The Full Suite** | `L29` 🟣 Compositing · `L30` 🔵 Video Sequencer · `L31` 🔵 Grease Pencil · `L32` 🟠 Python Scripting |
 | **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
 | **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
+| **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -122,6 +123,24 @@ Seven standalone lessons, each one a professional technique applied to a real as
 | `L46` Hair & Fur | A fluffy creature | Empty Hair, Generate / Frizz Hair Curves, Principled Hair BSDF, Curves Sculpt Mode |
 | `L47` Link, Append & Overrides | A street lamp and traffic cone from a library file | Linking, library overrides, appending, asset library folders |
 
+## 🏔️ Year 3 Project: Natural World
+
+<p align="center">
+  <img src="assets/nature-render.jpg" alt="Cycles render of the finished mountain lake valley: a still lake in the foreground reflecting low-poly pine and broadleaf trees, green hills, and snow-capped peaks fading into haze" width="100%">
+  <br><sub>The finished valley (<b>L53</b>), rendered in Cycles. Every tree is placed by Geometry Nodes.</sub>
+</p>
+
+A six-chapter world build in one scene, with checkpoints so you can start at any chapter:
+
+| Chapter | You build | You learn |
+|---|---|---|
+| `L48` Terrain | A 60 m valley: hills, a mountain ridge with peaks, a lake basin | Displace + Clouds texture, proportional editing, big shapes first |
+| `L49` Grass, Rock & Snow | One ground material driven by the terrain's shape | Slope masks from Normal, Mix Color, noise variation, a snow line from Position |
+| `L50` The Lake | Clear, rippled water | Transmission and IOR, bump ripples, EEVEE raytracing |
+| `L51` A Geometry Nodes Forest | Two tree models scattered over the valley | Collection Info, Pick Instance, random scale and rotation, masks from slope, water and tree line |
+| `L52` Sky & Atmosphere | A low sun, a physical sky, haze | Sun lamps, Sky Texture, Principled Volume |
+| `L53` The Landscape Shot | The final render | Eye-level framing, thirds, adaptive sampling, denoising, exposure |
+
 ## 🗺️ Roadmap
 
 The goal is a complete Blender education, from first steps to graduate-level specialisms.
@@ -130,7 +149,7 @@ The goal is a complete Blender education, from first steps to graduate-level spe
 |---|---|
 | ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
 | ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
-| **Year 3: Scenes & worlds** | Blockout & composition · **Natural World** (terrain, Geometry Nodes forest, water, sky, atmosphere) · **City Block** (procedural buildings) · **Stylised World** (toon shading, outlines) · water & weather |
+| 🚧 **Year 3: Scenes & worlds** | ✅ **Natural World** (`L48`–`L53`) · next: **City Block** (procedural buildings) · **Stylised World** (toon shading, outlines) · water & weather |
 | **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
 
 New lessons are always added at the end, so existing lesson codes never change.

@@ -39,8 +39,8 @@ by the [Blender Foundation](https://www.blender.org/) and contributors, under Bl
 
 ## Facts and real-world data
 
-The Subway Station project uses public, general real-world measurements to set its scale: standard-gauge
-track (1,435 mm), typical platform height (about 1 m) and eye height (about 1.6 m). These are common
+The Subway Station and Natural World projects use public, general real-world measurements to set their scale: standard-gauge
+track (1,435 mm), typical platform height (about 1 m), eye height (about 1.6 m) and the index of refraction of water (1.33). These are common
 engineering facts, not anyone's copyrighted work.
 
 ## Adding third-party content (rules for contributors)

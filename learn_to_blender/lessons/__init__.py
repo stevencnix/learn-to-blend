@@ -28,6 +28,8 @@ TRACKS = [
           "props as assets, materials, lighting, set dressing and the final render - all in one scene."),
     Track(14, "Year 2: Making Assets", "Production asset skills: real-world scale, layered weathering, "
           "trim sheets & decals, baking, shape keys & drivers, hair, and linking from libraries."),
+    Track(15, "Year 3: Project · Natural World", "A six-chapter mountain lake valley: terrain, slope and "
+          "height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot."),
 ]
 
 _MODULES = [
@@ -36,6 +38,7 @@ _MODULES = [
     "t11_advanced", "t12_suite",
     "p01_subway",
     "y2_assets",
+    "p02_nature",
 ]
 
 ALL = []

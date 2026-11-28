@@ -545,4 +545,61 @@ L47  y2_linking             Link, Append & Library Overrides
       L47S7    Make it an asset library
       L47S8    Keeping links healthy
       L47S9    Lesson complete!
+L48  nature_1_terrain       Nature 1 · Terrain
+      L48S1    About this lesson
+      L48S2    The plan
+      L48S3    A Landscape collection
+      L48S4    A 60 m grid
+      L48S5    Rolling hills
+      L48S6    Mountains at the back
+      L48S7    Peaks
+      L48S8    Dig the lake
+      L48S9    Smooth it
+      L48S10   Save the project
+      L48S11   Lesson complete!
+L49  nature_2_ground        Nature 2 · Grass, Rock & Snow
+      L49S1    About this lesson
+      L49S2    A ground material
+      L49S3    Grass on the flat, rock on the steep
+      L49S4    Natural variation
+      L49S5    A snow line
+      L49S6    Lesson complete!
+L50  nature_3_lake          Nature 3 · The Lake
+      L50S1    About this lesson
+      L50S2    Fill the lake
+      L50S3    Clear water
+      L50S4    Ripples
+      L50S5    See through it in EEVEE
+      L50S6    Lesson complete!
+L51  nature_4_forest        Nature 4 · A Geometry Nodes Forest
+      L51S1    About this lesson
+      L51S2    A Trees collection
+      L51S3    A pine tree
+      L51S4    A broadleaf tree
+      L51S5    Geometry Nodes on the terrain
+      L51S6    Plant the forest
+      L51S7    Mix the species
+      L51S8    Natural variety
+      L51S9    No trees on cliffs
+      L51S10   No trees in the lake
+      L51S11   A tree line
+      L51S12   Hide the originals
+      L51S13   Lesson complete!
+L52  nature_5_sky           Nature 5 · Sky & Atmosphere
+      L52S1    About this lesson
+      L52S2    A low sun
+      L52S3    A physical sky
+      L52S4    Switch to Cycles
+      L52S5    A box of air
+      L52S6    Thin it out
+      L52S7    Lesson complete!
+L53  nature_6_shot          Nature 6 · The Landscape Shot
+      L53S1    About this lesson
+      L53S2    Find the shot
+      L53S3    Compose with thirds
+      L53S4    Render settings
+      L53S5    Expose it
+      L53S6    Render it
+      L53S7    Where to go next
+      L53S8    Lesson complete!
 ```
