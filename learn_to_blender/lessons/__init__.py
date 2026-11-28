@@ -36,6 +36,8 @@ TRACKS = [
           "cel shading with Shader to RGB, inverted-hull outlines, a stylised sky and sea, an orthographic shot."),
     Track(18, "Graduate: Specialisms", "Advanced, standalone topics: simulation nodes, Rigify characters, a walk "
           "cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and a capstone."),
+    Track(19, "Detail Modeling", "Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, "
+          "a human base mesh, a vehicle from blueprints, and cables & pipes."),
 ]
 
 _MODULES = [
@@ -48,6 +50,7 @@ _MODULES = [
     "p03_city",
     "p04_stylised",
     "g_graduate",
+    "d_detail",
 ]
 
 ALL = []

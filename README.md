@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="72 lessons" src="https://img.shields.io/badge/lessons-72-FF9E28">
-  <img alt="694 steps" src="https://img.shields.io/badge/steps-694-FF9E28">
+  <img alt="77 lessons" src="https://img.shields.io/badge/lessons-77-FF9E28">
+  <img alt="740 steps" src="https://img.shields.io/badge/steps-740-FF9E28">
   <img alt="4 projects" src="https://img.shields.io/badge/projects-4-2E8B57">
   <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
@@ -19,6 +19,7 @@
   <a href="#-year-2-making-assets">Year 2</a> ·
   <a href="#%EF%B8%8F-year-3-project-natural-world">Year 3</a> ·
   <a href="#-graduate-specialisms">Graduate</a> ·
+  <a href="#-detail-modeling">Detail</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-using-it">Using it</a> ·
   <a href="#%EF%B8%8F-lesson-codes">Lesson codes</a> ·
@@ -61,9 +62,9 @@ four full projects, to graduate topics and a capstone scene of your own.
 
 ## 📚 Curriculum
 
-72 lessons in 18 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
-lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, and
-the Graduate specialisms.
+77 lessons in 19 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
+lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, the
+Graduate specialisms, and Detail Modeling.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -86,6 +87,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot |
 | **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
 | **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
+| **19 · Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -200,6 +202,24 @@ A six-chapter world build in one scene, with checkpoints so you can start at any
 | `L71` Write Your Own Add-on | Operators, properties, registration, menus, extension manifests |
 | `L72` Capstone | Your own scene, judged by a checklist of technical and artistic goals |
 
+## 🔩 Detail Modeling
+
+<p align="center">
+  <img src="assets/detail-modeling.jpg" alt="Five renders: a sci-fi hull panel with seams, an orange hatch and bolts; a wall covered in scattered greebles; a smooth human mannequin beside a height guide; a red hover car with a glass cabin, glowing headlights and hover pods; and a bundle of sagging cables over a pipe with clamp rings" width="100%">
+  <br><sub>What you make in <b>L73–L77</b>, rendered in Cycles.</sub>
+</p>
+
+The techniques behind realistic, detailed models. The builders from these lessons also furnish the
+upcoming Sci-Fi Hangar project.
+
+| Lesson | You make | You learn |
+|---|---|---|
+| `L73` Hard-Surface Detail | A sci-fi hull panel | Big/medium/small detail, panel seams, hatches, mirrored bolts, Bevel + Weighted Normal |
+| `L74` Greebles & Kitbashing | A wall covered in mechanical detail | A reusable kit, Poisson scattering, aligning instances to the surface |
+| `L75` Human Base Mesh | A 1.75 m mannequin | 8-head proportions, vertex skeletons, Mirror, the Skin modifier, skin radii |
+| `L76` Vehicle from Blueprints | A hover car | Reference blueprints, stations, profile and belt line, mirror modelling, material zones |
+| `L77` Cables, Pipes & Hoses | Cable bundles and a clamped pipe | Bezier curves, Bevel Depth, sag, Array (Fit Curve) + Curve modifier |
+
 ## 🗺️ Roadmap
 
 The goal was a complete Blender education, from first steps to graduate-level specialisms. Every stage
@@ -211,6 +231,8 @@ below is now built.
 | ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
 | ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`) · **City Block** (`L54`–`L59`) · **Stylised World** (`L60`–`L64`) |
 | ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, **Capstone** |
+| ✅ **Detail Modeling** | `L73`–`L77`: hard-surface panels, greebles, human base mesh, vehicle from blueprints, cables |
+| 🚧 **Next** | **Project: Sci-Fi Hangar** (detailed world with a vehicle, people, cables and lights) · bonus detail chapters for Natural World and City Block |
 | 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.

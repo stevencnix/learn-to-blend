@@ -896,3 +896,61 @@ L72  Capstone: Your Own Scene
       L72S4    Lesson complete!
 ```
 
+## 19 · Detail Modeling (L73–L77)
+
+Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, a human base mesh, a vehicle from blueprints, and cables & pipes.
+
+```text
+L73  Hard-Surface Detail: A Sci-Fi Hull Panel
+      L73S1    About this lesson
+      L73S2    Cut it into panels
+      L73S3    Panel seams
+      L73S4    A hatch
+      L73S5    Bolts in every corner
+      L73S6    Catch the light
+      L73S7    Clean shading
+      L73S8    Two-tone paint
+      L73S9    Hard-surface rules
+      L73S10   Lesson complete!
+L74  Greebles & Kitbashing
+      L74S1    About this lesson
+      L74S2    A Greebles collection
+      L74S3    Model three greebles
+      L74S4    Scatter them
+      L74S5    Lie flat on every face
+      L74S6    Hide the kit
+      L74S7    Kitbashing well
+      L74S8    Lesson complete!
+L75  A Human Base Mesh with the Skin Modifier
+      L75S1    About this lesson
+      L75S2    A single vertex
+      L75S3    The spine
+      L75S4    Mirror it
+      L75S5    Arms and legs
+      L75S6    Skin it
+      L75S7    Shape the body
+      L75S8    Smooth it
+      L75S9    Where it goes next
+      L75S10   Lesson complete!
+L76  A Vehicle from Blueprints: Hover Car
+      L76S1    About this lesson
+      L76S2    Read the blueprints
+      L76S3    Block it out
+      L76S4    Shape the profile
+      L76S5    Mirror it
+      L76S6    Paint and glass
+      L76S7    Hover pods
+      L76S8    Smooth bodywork
+      L76S9    Headlights
+      L76S10   Polish ideas
+      L76S11   Lesson complete!
+L77  Cables, Pipes & Hoses
+      L77S1    About this lesson
+      L77S2    Hang a cable
+      L77S3    Give it thickness
+      L77S4    A bundle
+      L77S5    A pipe with clamps
+      L77S6    More cable tricks
+      L77S7    Lesson complete!
+```
+

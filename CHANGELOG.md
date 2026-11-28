@@ -2,6 +2,13 @@
 
 Lesson codes are stable: new lessons are only ever added at the end of the curriculum.
 
+## Unreleased
+
+### Added
+
+- **Detail Modeling** (`L73`–`L77`): hard-surface panelling, greebles & kitbashing, a human base mesh with the
+  Skin modifier, a hover car from code-drawn blueprints, and cables & pipes.
+
 ## 1.1.0 (2026-11-28)
 
 The full curriculum: 72 lessons in 18 tracks.
