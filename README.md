@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="59 lessons" src="https://img.shields.io/badge/lessons-59-FF9E28">
-  <img alt="594 steps" src="https://img.shields.io/badge/steps-594-FF9E28">
+  <img alt="64 lessons" src="https://img.shields.io/badge/lessons-64-FF9E28">
+  <img alt="630 steps" src="https://img.shields.io/badge/steps-630-FF9E28">
   <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
@@ -55,8 +55,8 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-59 lessons in 16 tracks: 32 core lessons from your first orbit around the viewport to retopology and
-Python, an 8-chapter environment project, Year 2's production asset skills, and two Year 3 world projects.
+64 lessons in 17 tracks: 32 core lessons from your first orbit around the viewport to retopology and
+Python, an 8-chapter environment project, Year 2's production asset skills, and Year 3's three worlds.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -77,6 +77,7 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
 | **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot |
 | **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot |
+| **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -158,6 +159,21 @@ A six-chapter world build in one scene, with checkpoints so you can start at any
 | `L58` Night Lighting | Night sky, moonlight, glowing lamps, randomly lit windows, wet asphalt | Emission as light (light tree), Object Info > Random, roughness masks |
 | `L59` The Street Shot | The final render | Low wide cameras, leading lines, Bloom glare |
 
+## 🏝️ Year 3 Project: Stylised World
+
+<p align="center">
+  <img src="assets/stylised-render.jpg" alt="EEVEE render of the toon island diorama: a low-poly green island with a cream cottage and red gable roof, flat cel shading with black ink outlines, banded cartoon sea and a puffy white cloud, seen from an orthographic camera" width="70%">
+  <br><sub>The finished diorama (<b>L64</b>), rendered in EEVEE with an orthographic camera.</sub>
+</p>
+
+| Chapter | You build | You learn |
+|---|---|---|
+| `L60` Island & Cottage | A chunky island, a cottage with a gable roof | Low-poly primitives, Randomize, soft bevels, Copy Modifiers |
+| `L61` Toon Shading | A reusable "Toon" node group on every object | Shader to RGB, Constant Color Ramps, Multiply tints, Ctrl G groups |
+| `L62` Ink Outlines | Black outlines around every shape | The inverted hull: Solidify, Flip, Material Offset, backface culling |
+| `L63` Sky, Sea & Clouds | A gradient sky, banded toon sea, a metaball cloud | World gradients, Wave Texture bands, metaballs |
+| `L64` The Diorama Shot | A square orthographic render | Standard vs AgX, orthographic cameras, Ortho Scale |
+
 ## 🗺️ Roadmap
 
 The goal is a complete Blender education, from first steps to graduate-level specialisms.
@@ -166,7 +182,7 @@ The goal is a complete Blender education, from first steps to graduate-level spe
 |---|---|
 | ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
 | ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
-| 🚧 **Year 3: Scenes & worlds** | ✅ **Natural World** (`L48`–`L53`) · ✅ **City Block** (`L54`–`L59`) · next: **Stylised World** (toon shading, outlines) · water & weather |
+| ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`) · **City Block** (`L54`–`L59`) · **Stylised World** (`L60`–`L64`) |
 | **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
 
 New lessons are always added at the end, so existing lesson codes never change.

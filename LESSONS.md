@@ -656,4 +656,45 @@ L59  city_6_shot            City 6 · The Street Shot
       L59S5    Render it
       L59S6    Where to go next
       L59S7    Lesson complete!
+L60  toon_1_island          Stylised 1 · Island & Cottage
+      L60S1    About this lesson
+      L60S2    An Island collection
+      L60S3    The rock
+      L60S4    Rough it up
+      L60S5    A grass cap
+      L60S6    Cottage walls
+      L60S7    A gable roof
+      L60S8    Soft edges
+      L60S9    Save the project
+      L60S10   Lesson complete!
+L61  toon_2_shading         Stylised 2 · Toon Shading
+      L61S1    About this lesson
+      L61S2    Lighting as a colour
+      L61S3    Tint it green
+      L61S4    Make it reusable
+      L61S5    Toon everything
+      L61S6    Lesson complete!
+L62  toon_3_outlines        Stylised 3 · Ink Outlines
+      L62S1    About this lesson
+      L62S2    An outline material
+      L62S3    Outline the grass cap
+      L62S4    Outline everything
+      L62S5    Other ways to draw lines
+      L62S6    Lesson complete!
+L63  toon_4_skysea          Stylised 4 · Sky, Sea & Clouds
+      L63S1    About this lesson
+      L63S2    A gradient sky
+      L63S3    A sea
+      L63S4    Cartoon waves
+      L63S5    Metaball clouds
+      L63S6    Toon clouds
+      L63S7    Lesson complete!
+L64  toon_5_diorama         Stylised 5 · The Diorama Shot
+      L64S1    About this lesson
+      L64S2    True colours
+      L64S3    An orthographic camera
+      L64S4    A square frame
+      L64S5    Render it
+      L64S6    Where to go next
+      L64S7    Lesson complete!
 ```

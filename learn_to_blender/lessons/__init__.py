@@ -32,6 +32,8 @@ TRACKS = [
           "height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot."),
     Track(16, "Year 3: Project · City Block", "A six-chapter night street: real street dimensions, a modular "
           "building kit, a Geometry Nodes building generator, street details, night lighting and the shot."),
+    Track(17, "Year 3: Project · Stylised World", "A five-chapter toon island diorama: chunky modelling, "
+          "cel shading with Shader to RGB, inverted-hull outlines, a stylised sky and sea, an orthographic shot."),
 ]
 
 _MODULES = [
@@ -42,6 +44,7 @@ _MODULES = [
     "y2_assets",
     "p02_nature",
     "p03_city",
+    "p04_stylised",
 ]
 
 ALL = []
