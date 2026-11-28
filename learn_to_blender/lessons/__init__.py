@@ -24,12 +24,15 @@ TRACKS = [
     Track(10, "Physics & Simulation", "Rigid bodies and cloth."),
     Track(11, "Advanced & Expert Modeling", "Hard-surface workflows, topology control and retopology."),
     Track(12, "The Full Suite", "Compositing, video editing, Grease Pencil and Python scripting."),
+    Track(13, "Project: Subway Station", "An eight-chapter environment build: blockout, modular kit, track, "
+          "props as assets, materials, lighting, set dressing and the final render - all in one scene."),
 ]
 
 _MODULES = [
     "t01_foundations", "t02_modeling", "t03_modifiers", "t04_materials", "t05_lighting",
     "t06_animation", "t07_rigging", "t08_sculpting", "t09_procedural", "t10_physics",
     "t11_advanced", "t12_suite",
+    "p01_subway",
 ]
 
 ALL = []

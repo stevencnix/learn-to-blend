@@ -20,6 +20,7 @@ class LTB_OT_start(bpy.types.Operator):
 
     lesson_id: StringProperty()
     resume: BoolProperty(default=False)
+    fresh: BoolProperty(default=False, description="Start this project chapter from a fresh checkpoint scene")
 
     def execute(self, context):
         lesson = lessons.by_id(self.lesson_id)
@@ -31,13 +32,13 @@ class LTB_OT_start(bpy.types.Operator):
             idx = min(engine.progress()["reached"].get(lesson.id, 0), len(lesson.steps) - 1)
             # replay setup-dependent steps from the start of the lesson if they need roles
             idx = 0 if idx < 2 else idx
-        engine.start(lesson, context, new_scene=True, resume_index=0)
+        engine.start(lesson, context, new_scene=True, resume_index=0, fresh=self.fresh)
         if idx:
             s = engine.get()
             for i in range(1, idx):
                 s.index = i
                 st = s.step
-                if st.solve:
+                if st.solve and not st.interactive:
                     try:
                         s.enter()
                         s.solve()
@@ -115,6 +116,20 @@ Ctrl+Z undoes it if you want to try yourself"""
             traceback.print_exc()
             self.report({'WARNING'}, f"Show Me failed: {e}")
             return {'CANCELLED'}
+        engine.tag_redraw()
+        return {'FINISHED'}
+
+
+class LTB_OT_tick(bpy.types.Operator):
+    """Tick this item when you're happy with it"""
+    bl_idname = "ltb.tick"
+    bl_label = "Tick"
+    index: IntProperty()
+
+    def execute(self, context):
+        s = engine.get()
+        if s:
+            s.tick(self.index)
         engine.tag_redraw()
         return {'FINISHED'}
 
@@ -385,10 +400,16 @@ def draw_catalog(layout, context):
                 op2 = r.operator("ltb.start", text="", icon='PLAY')
                 op2.lesson_id = l.id
                 op2.resume = True
+            if l.project and l.chapter > 1:
+                op3 = r.operator("ltb.start", text="", icon='FILE_REFRESH')
+                op3.lesson_id = l.id
+                op3.fresh = True
             sub = box.row()
             sub.scale_y = 0.7
             sub.label(text=f"     {engine.LEVELS[l.level]} · ~{l.minutes} min · {len(l.steps) - 2} steps")
     layout.separator()
+    layout.label(text="Project chapters continue in your project scene;", icon='FILE_REFRESH')
+    layout.label(text="the refresh button starts one from a fresh checkpoint.")
     layout.label(text="Level colours:", icon='INFO')
     grid = layout.grid_flow(columns=2, align=True)
     for lv, name in engine.LEVELS.items():
@@ -418,6 +439,17 @@ def draw_step(layout, context, compact=False):
             wrap(kb, st.keys, context, icon='KEYINGSET')
         if st.menu:
             wrap(kb, st.menu, context, icon='COLLAPSEMENU')
+    if st.checklist:
+        cb = box.box()
+        cb.label(text="Checklist", icon='CHECKBOX_HLT')
+        for i, (label, done, manual) in enumerate(s.checklist_state()):
+            row = cb.row()
+            if manual:
+                row.operator("ltb.tick", text=label, icon='CHECKBOX_HLT' if done else 'CHECKBOX_DEHLT',
+                             emboss=False).index = i
+            else:
+                row.label(text=label, icon='CHECKMARK' if done else 'RADIOBUT_OFF')
+        cb.label(text="Ticked boxes are yours to judge; the others are checked for you.", icon='INFO')
     if st.tip:
         tb = box.box()
         wrap(tb, "Pro tip: " + st.tip, context, icon='LIGHT', scale=0.95)
@@ -567,7 +599,7 @@ def _make_panels(space, full):
 
 
 classes = [
-    LTB_OT_start, LTB_OT_next, LTB_OT_prev, LTB_OT_skip, LTB_OT_show_me, LTB_OT_restart_step, LTB_OT_fix_mode,
+    LTB_OT_start, LTB_OT_next, LTB_OT_prev, LTB_OT_skip, LTB_OT_show_me, LTB_OT_restart_step, LTB_OT_fix_mode, LTB_OT_tick,
     LTB_OT_goto, LTB_OT_exit, LTB_OT_next_lesson, LTB_OT_toggle_hint, LTB_OT_ref, LTB_OT_frame,
     LTB_OT_switch_workspace, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
 ]

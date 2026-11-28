@@ -1,6 +1,7 @@
 """GUI smoke test: opens Blender, starts lessons, screenshots the UI, quits.
 
-Pass a .blend before --python to skip the splash screen; LTB_FRAME=<distance> frames work + reference.
+Pass a .blend before --python to skip the splash screen; LTB_FRAME=<distance> frames work + reference;
+LTB_CAMVIEW=1 looks through the camera, LTB_SHADING=MATERIAL|RENDERED sets shading, LTB_WAIT=<s> delays the shot.
 
     flatpak run org.blender.Blender --factory-startup --python tests/gui_smoke.py -- lesson_id [lesson_id...]
 """
@@ -76,7 +77,15 @@ def run():
             if os.environ.get("LTB_GHOST"):
                 bpy.ops.ltb.ref(action='GHOST')
                 bpy.ops.ltb.frame(target='WORK')
-    bpy.app.timers.register(lambda: shot(lid, st), first_interval=1.5)
+    sp = area.spaces.active
+    if os.environ.get("LTB_SHADING"):
+        sp.shading.type = os.environ["LTB_SHADING"]
+    if os.environ.get("LTB_CAMVIEW"):
+        sp.region_3d.view_perspective = 'CAMERA'
+        sp.overlay.show_overlays = True
+        with bpy.context.temp_override(window=win, area=area, region=region):
+            bpy.ops.view3d.view_center_camera()
+    bpy.app.timers.register(lambda: shot(lid, st), first_interval=float(os.environ.get("LTB_WAIT", "1.5")))
     return None
 
 

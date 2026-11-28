@@ -5,8 +5,9 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="32 lessons" src="https://img.shields.io/badge/lessons-32-FF9E28">
-  <img alt="334 steps" src="https://img.shields.io/badge/steps-334-FF9E28">
+  <img alt="40 lessons" src="https://img.shields.io/badge/lessons-40-FF9E28">
+  <img alt="423 steps" src="https://img.shields.io/badge/steps-423-FF9E28">
+  <img alt="Project: Subway Station" src="https://img.shields.io/badge/project-Subway%20Station-2E8B57">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
 </p>
 
@@ -15,6 +16,8 @@
   <a href="#-curriculum">Curriculum</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-using-it">Using it</a> ·
+  <a href="#-project-subway-station">Subway project</a> ·
+  <a href="#-roadmap">Roadmap</a> ·
   <a href="#-lesson-codes">Lesson codes</a> ·
   <a href="#-writing-lessons">Writing lessons</a> ·
   <a href="#-development">Development</a>
@@ -52,7 +55,8 @@ shows what you're aiming for.
 
 ## 📚 Curriculum
 
-32 lessons in 12 tracks, from your first orbit around the viewport to retopology and Python.
+40 lessons in 13 tracks: 32 core lessons from your first orbit around the viewport to retopology and
+Python, plus an 8-chapter environment project.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -69,8 +73,46 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **10 · Physics & Simulation** | `L24` 🔵 Rigid Bodies: Topple a Tower · `L25` 🟣 Cloth: Drape a Tablecloth |
 | **11 · Advanced & Expert Modeling** | `L26` 🟠 Hard-Surface Workflow · `L27` 🟠 Creases & Support Loops · `L28` 🔴 Retopology Basics |
 | **12 · The Full Suite** | `L29` 🟣 Compositing · `L30` 🔵 Video Sequencer · `L31` 🔵 Grease Pencil · `L32` 🟠 Python Scripting |
+| **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
+
+## 🚇 Project: Subway Station
+
+<p align="center">
+  <img src="assets/subway-render.jpg" alt="Cycles render of the finished subway station: tiled wall, green columns, benches, a fluorescent light and a red signal glowing in the tunnel mouth" width="100%">
+  <br><sub>The finished station (<b>L40</b>), rendered in Cycles. Everything in it is built in the lessons.</sub>
+</p>
+
+An eight-chapter environment build that takes you through a real production pipeline, all in one scene:
+
+| Chapter | You build | You learn |
+|---|---|---|
+| `L33` Blockout & Scale | Platform, track bed, walls, ceiling, a person for scale, an eye-level camera | Planning in real metres, collections, typed transforms |
+| `L34` Modular Tile Kit | A 2 × 3 m tiled wall panel, columns, the yellow safety strip | Modular design, individual insets, corner origins, arrays |
+| `L35` Track & Tunnel | Rails at real gauge, 34 sleepers, tunnel mouths, cables | Long arrays, booleans, mirroring across objects, curves |
+| `L36` Props as Assets | Bench, station sign, light fixture | Apply & join, base origins, text to mesh, **Mark as Asset** |
+| `L37` Surfaces & Grime | Floor tiles, glazed walls, steel, concrete, dirt | Brick textures, link materials, ambient-occlusion grime |
+| `L38` Underground Lighting | Ceiling fixtures, strip light, red signal, haze | Motivated lighting, colour temperature, volumetrics, AgX |
+| `L39` Set Dressing | Benches and signs placed from your library | The Asset Browser, surface snapping, a tidy production file |
+| `L40` The Hero Shot | The final render | Wide lenses, level cameras, thirds, DOF, compositing |
+
+**Jump in anywhere.** Each chapter continues in your own project scene. If you start a chapter cold (or press
+the ⟳ button next to it in the catalog), the tutor builds a **checkpoint** first: a scene with everything from the
+earlier chapters done. Open-ended **challenge steps** end with a checklist. Some items are checked
+automatically and others are yours to judge.
+
+## 🗺️ Roadmap
+
+The goal is a complete Blender education, from first steps to graduate-level specialisms. Planned next:
+
+| Stage | Planned lessons and projects |
+|---|---|
+| **Year 2: Making assets** | Real-world scale & reference images · modular kits · weathered procedural materials · trim sheets & decals · texture baking (high → low poly) · asset libraries & linking · hair & fur · shape keys & drivers |
+| **Year 3: Scenes & worlds** | Blockout & composition · **Natural World** (terrain, Geometry Nodes forest, water, sky, atmosphere) · **City Block** (procedural buildings) · **Stylised World** (toon shading, outlines) · water & weather |
+| **Graduate: Specialisms** | Procedural systems & simulation nodes · character pipeline (model, retopo, UVs, Rigify, facial shape keys, walk cycle) · advanced rendering (passes, view layers, light linking) · smoke, fire & fluids · game-engine export & USD · writing add-ons · **Capstone** scene with a checklist |
+
+New lessons are always added at the end, so existing lesson codes never change.
 
 ## 📦 Install
 
@@ -155,6 +197,10 @@ Step("Extrude the walls up",
 - `enter=` records a starting state when a step begins, so checks can look for changes.
 - A step with no `check` is a reading step: the learner presses **Next**.
 - Steps that use `Shift A` in the viewport automatically warn when the learner isn't in Object Mode.
+- `checklist=[(label, fn_or_None), ...]` makes a challenge step: `fn` items are checked automatically, `None`
+  items are ticked by the learner.
+- `Lesson(..., project="Name", chapter=n)` makes a multi-chapter project. Chapters share one scene, and
+  starting a chapter cold rebuilds a checkpoint by replaying earlier chapters' Show Me steps.
 
 ## 🛠️ Development
 
@@ -165,7 +211,7 @@ learn_to_blender/
 ├── overlay.py              instructions drawn in the viewport
 ├── ui.py                   sidebar panels and operators
 ├── helpers.py              scene queries, bmesh and node helpers
-└── lessons/                t01_foundations.py … t12_suite.py
+└── lessons/                t01_foundations.py … t12_suite.py, p01_subway.py (project)
 tests/
 ├── run.sh                  headless curriculum test
 └── gui_smoke.py            opens Blender, plays lessons, takes screenshots
@@ -182,6 +228,9 @@ The headless test plays all 32 lessons and checks the reference model at every s
 mouse or viewport (orbiting, switching workspaces, rendering) are marked `interactive=True` and skipped
 there. `tests/gui_smoke.py` covers them with screenshots of a live session.
 
-## 📄 License
+## 📄 License & credits
 
 [MIT](LICENSE) © 2026 Steven Nix
+
+All lessons, reference models and images are original. Inspirations, trademarks and the rules for adding
+third-party assets are in **[CREDITS.md](CREDITS.md)**.

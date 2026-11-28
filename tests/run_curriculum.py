@@ -60,6 +60,8 @@ def clean_scene():
     ts.use_proportional_edit = False
     ts.transform_pivot_point = 'MEDIAN_POINT'
     scn.frame_current = 1
+    if hasattr(scn, "compositing_node_group"):
+        scn.compositing_node_group = None
     for ng in list(bpy.data.node_groups):
         if ng.users == 0:
             bpy.data.node_groups.remove(ng)

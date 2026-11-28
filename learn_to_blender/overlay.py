@@ -102,10 +102,13 @@ def draw():
         status = "Waiting for you…  (stuck? Show Me in the Learn panel)"
 
     warn_lines = _wrap(s.warning(), fs_small + int(1 * scale), inner) if s.warning() else []
+    check_lines = [(("\u2713  " if done else "\u25cb  ") + label, done)
+                   for label, done, _ in s.checklist_state()] if st.checklist else []
 
     h = pad * 2 + int(fs_small * 1.6) + int(fs_title * 1.6) + lh_body * len(lines) \
         + int(fs_small * 1.6) * len(key_lines) + int(fs_small * 2.0) \
-        + (int(fs_small * 1.7) * len(warn_lines) + int(fs_small * 0.6) if warn_lines else 0)
+        + (int(fs_small * 1.7) * len(warn_lines) + int(fs_small * 0.6) if warn_lines else 0) \
+        + (int(fs_small * 1.6) * len(check_lines) + int(fs_small * 0.6) if check_lines else 0)
 
     pos = p.hud_position if p else 'BOTTOM_LEFT'
     margin = int(16 * scale)
@@ -139,6 +142,11 @@ def draw():
     for ln in key_lines:
         y -= int(fs_small * 1.6)
         _text(x + pad, y, ln, fs_small + int(1 * scale), KEYS)
+    if check_lines:
+        y -= int(fs_small * 0.6)
+    for ln, done in check_lines:
+        y -= int(fs_small * 1.6)
+        _text(x + pad, y, ln, fs_small + int(1 * scale), GOOD if done else TEXT)
     if warn_lines:
         y -= int(fs_small * 0.6)
     for ln in warn_lines:

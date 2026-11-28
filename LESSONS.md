@@ -369,4 +369,101 @@ L32  suite_python           Python Scripting
       L32S6    Python tooltips
       L32S7    Where to go next
       L32S8    Lesson complete!
+L33  subway_1_blockout      Subway 1 · Blockout & Scale
+      L33S1    About this lesson
+      L33S2    The plan
+      L33S3    A Blockout collection
+      L33S4    Platform
+      L33S5    Track bed
+      L33S6    Back wall
+      L33S7    Tunnel wall
+      L33S8    Ceiling
+      L33S9    A person for scale
+      L33S10   An eye-level camera
+      L33S11   Look through it
+      L33S12   Save the project
+      L33S13   Lesson complete!
+L34  subway_2_kit           Subway 2 · A Modular Tile Kit
+      L34S1    About this lesson
+      L34S2    A Kit collection
+      L34S3    The wall panel
+      L34S4    Cut it into tiles
+      L34S5    Grout lines
+      L34S6    Raise the tiles
+      L34S7    Origin on the corner
+      L34S8    Place it on the wall
+      L34S9    Tile the whole wall
+      L34S10   A column
+      L34S11   A row of columns
+      L34S12   The safety strip
+      L34S13   Lesson complete!
+L35  subway_3_track         Subway 3 · Track & Tunnel
+      L35S1    About this lesson
+      L35S2    A Track collection
+      L35S3    The first rail
+      L35S4    The second rail
+      L35S5    Sleepers
+      L35S6    An end wall
+      L35S7    A tunnel cutter
+      L35S8    Cut the tunnel mouth
+      L35S9    Mirror it to the other end
+      L35S10   Cables on the tunnel wall
+      L35S11   Challenge: finish the track
+      L35S12   Lesson complete!
+L36  subway_4_props         Subway 4 · Props as Assets
+      L36S1    About this lesson
+      L36S2    A Props collection
+      L36S3    A prop workbench
+      L36S4    Bench seat
+      L36S5    One leg, mirrored
+      L36S6    Apply and join
+      L36S7    Origin at the base
+      L36S8    Sign board
+      L36S9    The station name
+      L36S10   Light fixture
+      L36S11   Mark them as assets
+      L36S12   Reset the cursor
+      L36S13   Lesson complete!
+L37  subway_5_materials     Subway 5 · Surfaces & Grime
+      L37S1    About this lesson
+      L37S2    Material Preview
+      L37S3    Floor tiles
+      L37S4    Ceramic wall tiles
+      L37S5    Painted columns
+      L37S6    Safety yellow
+      L37S7    Steel rails
+      L37S8    Concrete everywhere else
+      L37S9    Grime in the corners
+      L37S10   Lesson complete!
+L38  subway_6_lighting      Subway 6 · Underground Lighting
+      L38S1    About this lesson
+      L38S2    A Lighting collection
+      L38S3    Switch to Cycles
+      L38S4    No daylight underground
+      L38S5    Ceiling fixtures
+      L38S6    A strip light for the platform
+      L38S7    Fluorescent colour
+      L38S8    A red signal
+      L38S9    Haze
+      L38S10   Colour management
+      L38S11   Lesson complete!
+L39  subway_7_dressing      Subway 7 · Set Dressing
+      L39S1    About this lesson
+      L39S2    A Dressing collection
+      L39S3    Open the Asset Browser
+      L39S4    Benches between the columns
+      L39S5    Signs on the wall
+      L39S6    Challenge: production-ready
+      L39S7    Lesson complete!
+L40  subway_8_render        Subway 8 · The Hero Shot
+      L40S1    About this lesson
+      L40S2    A wide lens
+      L40S3    Keep it level
+      L40S4    Composition guides
+      L40S5    Focus on a bench
+      L40S6    Output settings
+      L40S7    Glow on the lights
+      L40S8    Lens fringing
+      L40S9    Render it
+      L40S10   Lesson complete!
 ```

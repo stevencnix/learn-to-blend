@@ -28,6 +28,9 @@ MODE_NAMES = {'OBJECT': "Object Mode", 'EDIT': "Edit Mode", 'SCULPT': "Sculpt Mo
               'TEXTURE_PAINT': "Texture Paint Mode", 'PAINT_GREASE_PENCIL': "Draw Mode",
               'EDIT_GPENCIL': "Edit Mode", 'SCULPT_GREASE_PENCIL': "Sculpt Mode"}
 SESSION_KEY = "ltb_session"
+PROJECT_KEY = "ltb_project"          # scene: which project it belongs to
+PROJECT_DONE = "ltb_chapter_done"    # scene: highest finished chapter
+PROJECT_ROLES = "ltb_roles"          # scene: learner object names by role (json)
 
 
 # ---------------------------------------------------------------------------
@@ -48,6 +51,10 @@ def _reflow(text):
     return "\n".join(out)
 
 
+def _checklist_passes(s):
+    return all(done for _, done, _ in s.checklist_state())
+
+
 class Step:
     """One instruction.
 
@@ -63,11 +70,18 @@ class Step:
     tip     a short "pro tip" shown under the instructions
     interactive  True if the step can only be satisfied by a human in the UI
                  (viewport navigation, etc.) - tests skip its check
+    checklist    [(label, fn or None)] for open-ended "challenge" steps: fn items
+                 are checked automatically, None items are ticked by the learner.
+                 The step passes when every item is done.
     """
 
     def __init__(self, title, text, check=None, *, keys="", menu="", hint="",
-                 enter=None, solve=None, ref=None, tip="", interactive=False, mode=None):
+                 enter=None, solve=None, ref=None, tip="", interactive=False, mode=None,
+                 checklist=None):
         self.mode = mode          # required object mode, e.g. 'OBJECT' (warns if not)
+        self.checklist = list(checklist or [])
+        if self.checklist and check is None:
+            check = _checklist_passes
         self.title = title
         self.text = _reflow(text.strip())
         self.check = check
@@ -84,7 +98,9 @@ class Step:
 class Lesson:
     def __init__(self, id, title, level, summary, steps, *, track="", minutes=10,
                  setup=None, goals=(), outro="", ref_offset=(4.0, 0.0, 0.0),
-                 ref_label_z=2.4, workspace=None):
+                 ref_label_z=2.4, workspace=None, project=None, chapter=0):
+        self.project = project    # multi-chapter projects share one scene
+        self.chapter = chapter
         self.id = id
         self.title = title
         self.level = level
@@ -119,7 +135,15 @@ class Lesson:
 
     @property
     def has_reference(self):
+        if self.project:
+            return any(st.ref for ch in project_chapters(self.project) for st in ch.steps)
         return any(st.ref for st in self.steps)
+
+
+def project_chapters(project):
+    """All lessons of a multi-chapter project, in chapter order."""
+    from . import lessons
+    return sorted((l for l in lessons.ALL if l.project == project), key=lambda l: l.chapter)
 
 
 # ---------------------------------------------------------------------------
@@ -367,6 +391,7 @@ class Session:
         self.ref_error = ""
         self.completed_steps = set()
         self.started = time.time()
+        self.replaying = False        # True while rebuilding a project checkpoint
 
     # -- context helpers ---------------------------------------------------
     @property
@@ -419,7 +444,38 @@ class Session:
         if ob is not None:
             self.roles[role] = ob.name
             self.uids[role] = ob.session_uid
+            if self.lesson.project:
+                try:
+                    self.scene[PROJECT_ROLES] = json.dumps(self.roles)
+                except Exception:
+                    pass
         return ob
+
+    # -- challenge checklists ------------------------------------------------
+    def _ticks(self):
+        return self.data.setdefault("ticks", {}).setdefault(str(self.index), [])
+
+    def checklist_state(self):
+        """[(label, done, manual)] for the current step's checklist."""
+        out = []
+        ticks = self._ticks()
+        for i, (label, fn) in enumerate(self.step.checklist):
+            if fn is None:
+                out.append((label, i < len(ticks) and bool(ticks[i]), True))
+            else:
+                try:
+                    ok = bool(fn(self))
+                except Exception:
+                    ok = False
+                out.append((label, ok, False))
+        return out
+
+    def tick(self, i, value=None):
+        ticks = self._ticks()
+        while len(ticks) <= i:
+            ticks.append(False)
+        ticks[i] = (not ticks[i]) if value is None else value
+        self.persist()
 
     def obj(self, role, type=None):
         """The learner's object bound to `role` (survives renames)."""
@@ -448,6 +504,10 @@ class Session:
         self.show_hint = False
         self.last_error = ""
         self.snap = {"objects": {o.name for o in H.user_objects(self)}}
+        if self.replaying:
+            if self.step.enter:
+                self.step.enter(self)
+            return
         try:
             v = H.view_snapshot(self)
             if v:
@@ -471,6 +531,9 @@ class Session:
         self.enter()
         if index == self.total - 1:
             mark_completed(self.lesson.id)
+            if self.lesson.project:
+                done = int(self.scene.get(PROJECT_DONE, 0))
+                self.scene[PROJECT_DONE] = max(done, self.lesson.chapter)
 
     def next(self):
         self.completed_steps.add(self.index)
@@ -515,9 +578,13 @@ class Session:
 
     def solve(self):
         st = self.step
-        if st.solve is None:
+        if st.solve is None and not st.checklist:
             return False
-        st.solve(self)
+        if st.solve:
+            st.solve(self)
+        for i, (_, fn) in enumerate(st.checklist):
+            if fn is None:
+                self.tick(i, True)
         return True
 
     # -- persistence in the .blend ----------------------------------------
@@ -567,7 +634,13 @@ def rebuild_reference(s):
             return
         upto = len(lesson.steps) - 1 if s.ref_final else s.index
         built = False
-        for st in lesson.steps[:upto + 1]:
+        steps = []
+        if lesson.project:   # earlier chapters' results come first
+            for ch in project_chapters(lesson.project):
+                if ch.chapter < lesson.chapter:
+                    steps += ch.steps
+        steps += lesson.steps[:upto + 1]
+        for st in steps:
             if st.ref:
                 st.ref(R)
                 built = True
@@ -600,12 +673,85 @@ def remove_reference(scene=None):
 # Starting / stopping
 # ---------------------------------------------------------------------------
 
-def start(lesson, context=None, new_scene=True, resume_index=0):
-    """Begin `lesson`. Creates a fresh scene so the learner's work is safe."""
+def _project_scene(lesson, context, win, new_scene, fresh):
+    """(scene, continuing) for a project chapter.
+
+    Continue in the learner's existing project scene when it has finished exactly
+    the previous chapters; otherwise make a new scene that gets a checkpoint."""
+    def can_continue(scn):
+        return (scn is not None and not fresh and scn.get(PROJECT_KEY) == lesson.project
+                and int(scn.get(PROJECT_DONE, 0)) == lesson.chapter - 1 and lesson.chapter > 1)
+
+    if not new_scene or win is None:
+        scn = context.scene
+        return scn, can_continue(scn)
+    name = "Project · " + lesson.project
+    existing = [sc for sc in bpy.data.scenes if sc.get(PROJECT_KEY) == lesson.project]
+    for sc in sorted(existing, key=lambda x: -int(x.get(PROJECT_DONE, 0))):
+        if can_continue(sc):
+            win.scene = sc
+            return sc, True
+    scn = bpy.data.scenes.new(name)
+    win.scene = scn
+    return scn, False
+
+
+def _build_checkpoint(s):
+    """Bring a fresh scene to the state at the start of s.lesson's chapter by
+    running the project's base setup and replaying earlier chapters' Show Me steps."""
+    chain = [c for c in project_chapters(s.lesson.project) if c.chapter < s.lesson.chapter]
+    base = chain[0] if chain else s.lesson
+    if base.setup:
+        base.setup(s)
+    for ch in chain:
+        tmp = Session(ch, s.scene)
+        tmp.roles, tmp.uids, tmp.data, tmp.replaying = s.roles, s.uids, s.data, True
+        for i in range(1, len(ch.steps) - 1):
+            if ch.steps[i].interactive:     # e.g. "save your file": needs a person
+                continue
+            tmp.index = i
+            tmp.enter()
+            try:
+                tmp.solve()
+                s.view_layer.update()      # positions/bounds as the next step will see them
+            except Exception:
+                print(f"Learn to Blender: checkpoint replay failed at {ch.id} step {i + 1}")
+                traceback.print_exc()
+        s.scene[PROJECT_DONE] = ch.chapter
+    s.data.pop("ticks", None)
+
+
+def start(lesson, context=None, new_scene=True, resume_index=0, fresh=False):
+    """Begin `lesson`. Creates a fresh scene so the learner's work is safe.
+    Project chapters continue in the learner's project scene when possible."""
     global SESSION
     stop(keep_reference=False)
     context = context or bpy.context
     win = getattr(context, "window", None)
+    if new_scene and win is not None and context.object and context.object.mode != 'OBJECT':
+        try:
+            bpy.ops.object.mode_set(mode='OBJECT')
+        except Exception:
+            pass
+    if lesson.project:
+        scn, continuing = _project_scene(lesson, context, win, new_scene, fresh)
+        scn[PROJECT_KEY] = lesson.project
+        SESSION = Session(lesson, scn)
+        if continuing:
+            try:
+                SESSION.roles = json.loads(scn.get(PROJECT_ROLES, "{}"))
+            except Exception:
+                pass
+        else:
+            scn[PROJECT_DONE] = 0
+            try:
+                _build_checkpoint(SESSION)
+            except Exception:
+                traceback.print_exc()
+        SESSION.goto(resume_index)
+        ensure_timer()
+        tag_redraw()
+        return SESSION
     if new_scene and win is not None:
         if context.object and context.object.mode != 'OBJECT':
             try:
