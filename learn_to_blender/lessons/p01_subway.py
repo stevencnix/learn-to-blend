@@ -1545,15 +1545,17 @@ def chk_wide(s):
 
 
 def chk_level(s):
+    """Level (rotation X 90, Y 0) and reframed with lens shift instead of tilting."""
     c = _cam(s)
     return c is not None and abs(c.rotation_euler.x - math.radians(90)) < math.radians(2) \
-        and abs(c.rotation_euler.y) < math.radians(1)
+        and abs(c.rotation_euler.y) < math.radians(1) and 0.02 <= abs(c.data.shift_y) <= 0.4
 
 
 def solve_level(s):
     c = _cam(s)
     c.rotation_euler.x = math.radians(90)
     c.rotation_euler.y = 0
+    c.data.shift_y = 0.1
 
 
 def chk_dof(s):
@@ -1615,7 +1617,8 @@ compositor with glow and subtle lens fringing.""",
              "wide lenses to show the space.", chk_wide, menu="Camera properties > Lens > Focal Length",
              solve=lambda s: setattr(_cam(s).data, "lens", 24)),
         Step("Keep it level", """Vertical lines should stay vertical. Make sure the camera's Rotation is X 90, Y 0
-(only Z turns it). To reframe up or down use Camera > Shift Y instead of tilting - try 0.1.""",
+(only Z turns it). Then reframe up a little with Camera > Shift Y instead of tilting: set it to 0.1. Shift moves
+the frame without bending the verticals, like an architectural photographer's lens.""",
              chk_level, menu="N > Item > Rotation · Camera > Shift Y", solve=solve_level),
         Step("Composition guides", "Camera properties > Viewport Display > Composition Guides: tick Thirds. In "
              "camera view (Numpad 0), place the vanishing point or a bench near a third line.",

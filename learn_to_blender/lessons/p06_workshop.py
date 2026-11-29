@@ -614,10 +614,14 @@ TOP = 0.925                         # bench top height
 BENCH_PROPS = [("bench_vice_01", (-3.55, 3.3, TOP), 90),
                ("small_oil_can_01", (-3.5, 4.2, TOP), 20), ("lubricant_spray", (-3.75, 4.35, TOP), 0),
                ("measuring_tape_01", (-3.35, 5.0, TOP), 40), ("cleaner_tin_01", (-3.8, 6.5, TOP), 0),
-               ("retro_multimeter", (-3.45, 6.25, TOP), 70), ("can_rusted", (-3.85, 3.7, TOP), 0)]
-PEG_TOOLS = [("adjustable_wrench", (-3.6, PEG_Y, 1.7)), ("combination_wrench", (-3.35, PEG_Y, 1.75)),
-             ("pliers", (-3.05, PEG_Y, 1.6)), ("flathead_screwdriver", (-2.8, PEG_Y, 1.7)),
-             ("ratchet_wrench", (-2.5, PEG_Y, 1.75)), ("cross_pein_hammer", (-2.15, PEG_Y, 1.6))]
+               ("retro_multimeter", (-3.45, 6.25, TOP), 70), ("can_rusted", (-3.85, 3.7, TOP), 0),
+               ("Drill_01", (-3.3, 4.6, TOP), 40), ("garden_gloves_01", (-3.7, 5.0, TOP), -20)]
+PEG_TOOLS = [("adjustable_wrench", (-3.6, PEG_Y, 1.7), (90, 0, 90)), ("combination_wrench", (-3.35, PEG_Y, 1.75), (90, 0, 90)),
+             ("pliers", (-3.05, PEG_Y, 1.6), (90, 0, 0)), ("flathead_screwdriver", (-2.8, PEG_Y, 1.7), (90, 0, 0)),
+             ("ratchet_wrench", (-2.5, PEG_Y, 1.75), (90, 0, 90)), ("cross_pein_hammer", (-2.15, PEG_Y, 1.6), (90, 0, 0)),
+             ("screwdrivers_02", (-3.7, PEG_Y, 1.35), (90, 0, 90)), ("tongue_groove_pliers", (-3.25, PEG_Y, 1.35), (90, 0, 90)),
+             ("pipe_wrench", (-2.25, PEG_Y, 2.0), (0, 0, 0)), ("handsaw_wood", (-2.75, PEG_Y, 2.1), (0, 0, 90))]
+
 ROOM_PROPS = [("steel_frame_shelves_01", (0.6, 9.6, 0), 0), ("metal_tool_chest", (-1.4, 9.55, 0), 0),
               ("old_tyre", (1.9, 9.3, 0), 0), ("old_tyre", (1.9, 9.3, 0.2), 25), ("old_tyre", (2.5, 9.4, 0), 60),
               ("rusted_wheel_rim_01", (-0.5, 9.2, 0), 70), ("tire_pump", (-0.6, 4.2, 0), 30),
@@ -625,14 +629,28 @@ ROOM_PROPS = [("steel_frame_shelves_01", (0.6, 9.6, 0), 0), ("metal_tool_chest",
               ("metal_jerrycan", (-0.9, 9.5, 0), 5), ("wooden_crate_01", (2.6, 8.6, 0), 15),
               ("plastic_crate_01", (0.1, 8.9, 0), -10),
               ("hanging_industrial_lamp", (-3.0, 4.7, ROOM_Z - 0.3), 0), ("hanging_industrial_lamp", (-1.2, 5.2, ROOM_Z - 0.3), 0),
-              ("wall_clock", (-0.5, PEG_Y + 0.05, 2.6), 0), ("wooden_stool_01", (-2.6, 3.9, 0), 20)]
+              ("wall_clock", (-0.5, PEG_Y + 0.05, 2.6), 0), ("wooden_stool_01", (-2.6, 3.9, 0), 20),
+              ("korean_fire_extinguisher_01", (3.6, 9.7, 0), 180), ("wooden_broom", (-1.9, 9.75, 0.12), 10),
+              ("power_box_01", (-0.15, PEG_Y + 0.02, 1.6), 0), ("metal_toolbox", (-0.3, 6.3, 0.05), 20),
+              ("old_tyre", (1.9, 9.85, 2.6), (90, 0, 0))]
+# the steel shelves (at x 0.6, y 9.6) have shelf tops at about 0.13, 0.64, 1.14, 1.65 and 2.13 m
+SHELF_STOCK = [("plastic_crate_02", (0.4, 9.6, 0.13), 0), ("multi_cleaner_5_litre", (0.9, 9.6, 0.13), 10),
+               ("cardboard_box_01", (0.4, 9.6, 0.64), 0, 0.7), ("oil_tin", (0.82, 9.6, 0.64), -15),
+               ("all_purpose_cleaner", (1.0, 9.55, 0.64), 30), ("spray_paint_bottles", (0.22, 9.6, 1.14), 0),
+               ("spray_paint_bottles_02", (0.38, 9.62, 1.14), 40), ("leather_cleaner_can", (0.55, 9.55, 1.14), 0),
+               ("plastic_bottle_gallon", (0.88, 9.6, 1.14), -20), ("cardboard_box_01", (0.45, 9.6, 1.65), 8, 0.6),
+               ("metal_toolbox", (0.9, 9.6, 1.70), -5), ("cardboard_box_01", (0.7, 9.6, 2.13), -6, 0.5)]
 
 
 def _place_props(s, placements, coll):
+    if not A.online_ok() and not all(os.path.isdir(os.path.join(A.cache_dir(), p[0])) for p in placements):
+        raise A.OfflineError("Turn on Edit > Preferences > System > Network > Allow Online Access to download "
+                             "the Poly Haven props.")
     out = []
     for item in placements:
         asset, loc = item[0], item[1]
-        rz = item[2] if len(item) > 2 else 0
+        rot = item[2] if len(item) > 2 else 0
+        scale = item[3] if len(item) > 3 else 1.0
         try:
             objs = A.model(asset, coll)
         except Exception as e:                       # offline: skip scanned props
@@ -640,9 +658,11 @@ def _place_props(s, placements, coll):
             continue
         for o in [o for o in objs if o.parent is None]:
             o.location = loc
-            o.rotation_euler.z = math.radians(rz)
-            if asset in {item[0] for item in PEG_TOOLS}:
-                o.rotation_euler = (math.radians(90), 0, math.radians(90 if "wrench" in asset else 0))
+            if isinstance(rot, tuple):
+                o.rotation_euler = tuple(math.radians(a) for a in rot)
+            else:
+                o.rotation_euler = (0, 0, math.radians(rot))
+            o.scale = (scale,) * 3
         out += objs
     return out
 
@@ -674,7 +694,7 @@ def build_peg_tools(s, coll=None):
 
 
 def build_room_props(s, coll=None):
-    return _place_props(s, ROOM_PROPS, coll or _coll(s, "Props"))
+    return _place_props(s, ROOM_PROPS + SHELF_STOCK, coll or _coll(s, "Props"))
 
 
 def hex_nut_bm(bm):
@@ -1418,7 +1438,7 @@ L5 = Lesson(
     """Tertiary detail is what makes people believe a place is real: the things someone uses every day. You'll put
 scanned tools and supplies on the bench and pegboard, scatter a tray of nuts with Geometry Nodes, furnish the
 room, and then check that it all tells one story.""",
-    track=TRACK, project=PROJECT, chapter=5, minutes=45,
+    online=True, track=TRACK, project=PROJECT, chapter=5, minutes=45,
     goals=["Scanned props", "Placing things where hands put them", "Scattering small parts with Geometry Nodes",
            "Environmental storytelling"],
     steps=[
@@ -1436,9 +1456,10 @@ add Geometry Nodes: Distribute Points on Faces (high density) → Instance on Po
 Instance) and a Random Value rotation. Hundreds of nuts, one modifier.""",
              chk_tray, keys="Geometry Nodes · Distribute Points on Faces · Instance on Points · Random Value",
              solve=build_parts_tray, mode='OBJECT'),
-        Step("Furnish the room", """At least six props around the room: steel shelves on the back wall, a tool chest, old tyres
-and a wheel rim, a pump, boxes and a crate, a jerrycan, a stool, hanging lamps over the bench and bike, a
-clock.""", chk_room_props, actions=[("Download and place room props", build_room_props)],
+        Step("Furnish the room", """At least six props around the room: steel shelves on the back wall, stocked shelf by shelf
+(crates, cleaners, oil, spray cans, boxes), a tool chest, old tyres (one hung on the wall) and a wheel rim, a pump,
+boxes and a crate, a jerrycan, a stool, a fire extinguisher by the door, a fuse box, a broom, hanging lamps over the
+bench and bike, a clock.""", chk_room_props, actions=[("Download and place room props", build_room_props)],
              solve=build_room_props, mode='OBJECT'),
         Step("Tell a story", """Look through the camera and add whatever's missing until you can answer each question.""",
              checklist=STORY),
@@ -1496,7 +1517,7 @@ L6 = Lesson(
     "workshop_6_surfaces", "The Workshop 6 · Pass 5: Surfaces & Wear", 5,
     """Clean, uniform surfaces are the biggest giveaway of CG. This pass gives the room photographic materials, then
 adds the marks of use: oil stains under the bike, chipped paint on its frame, and dust settling on the bench.""",
-    track=TRACK, project=PROJECT, chapter=6, minutes=40,
+    online=True, track=TRACK, project=PROJECT, chapter=6, minutes=40,
     goals=["Photo textures at real scale", "Masks from noise", "Edge wear from Pointiness",
            "Dust from the surface normal", "The rules of wear"],
     steps=[
@@ -1581,7 +1602,7 @@ L7 = Lesson(
     """Light is what makes an interior feel real. The low afternoon sun comes through the window and cuts beams
 through dusty air; the sky fills the room with a soft cool light; tungsten bulbs and the desk lamp add warm pools.
 Every light has a source you can see. It's the recipe from "Lighting an Interior" (L106), at full scale.""",
-    track=TRACK, project=PROJECT, chapter=7, minutes=40,
+    online=True, track=TRACK, project=PROJECT, chapter=7, minutes=40,
     goals=["Sun and sky together", "Practical lights", "Volumetric light beams", "Dust motes",
            "Warm against cool"],
     steps=[
@@ -1655,7 +1676,7 @@ L8 = Lesson(
     """The last pass puts someone to work at the bench, focuses the camera, grades the image, and then hands over to you.
 The difference between a good scene and a great one is the final detail pass: render, compare, fix the biggest
 problem, and repeat, many times. Show Me has given you a complete starting point; the finished image is yours.""",
-    track=TRACK, project=PROJECT, chapter=8, minutes=120,
+    online=True, track=TRACK, project=PROJECT, chapter=8, minutes=120,
     goals=["A person who belongs in the scene", "Depth of field on the hero", "Glare, colour balance and lens",
            "Interior render settings", "A disciplined detail pass"],
     steps=[

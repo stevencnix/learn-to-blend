@@ -135,7 +135,7 @@ L_HDRI = Lesson(
 as the World, it lights your scene with real-world light and gives shiny things something to reflect. You'll
 download a free one from Poly Haven, light a scene with it, turn the sun to where you want it, and hide the
 background while keeping its light.""",
-    track=TRACK, minutes=15, setup=_setup_hdri, workspace="Shading",
+    online=True, track=TRACK, minutes=15, setup=_setup_hdri, workspace="Shading",
     goals=["What an HDRI is", "Environment Texture in the World", "Rotating an HDRI with Mapping",
            "World strength", "Transparent film"],
     steps=[
@@ -749,4 +749,378 @@ cool daylight makes the room feel lived in.""",
 )
 
 
-LESSONS = [L_HDRI, L_TYPES, L_LAMP, L_FORMS, L_INTERIOR]
+# ===========================================================================
+# Materials: procedural wood grain
+# ===========================================================================
+
+def _setup_plank(s):
+    default_scene(s, cube=False)
+    p = add_mesh(s, "Plank", H.bm_cube, scale=(1.0, 0.15, 0.025), loc=(0, 0, 0.5))
+    s.bind("plank", p)
+    c = s.scene.camera
+    if c:
+        c.location = (1.2, -1.6, 1.4)
+        c.rotation_euler = H.look_at(c.location, (0.1, 0, 0.5))
+
+
+def _wood(s):
+    p = s.obj("plank", 'MESH')
+    m = H.material(p) if p else None
+    return m, (H.principled(m) if m else None)
+
+
+def _wave(s):
+    m, p = _wood(s)
+    return H.first(H.nodes_of(m.node_tree, 'ShaderNodeTexWave')) if m and m.node_tree else None
+
+
+def chk_wood_mat(s):
+    return _wood(s)[1] is not None
+
+
+def solve_wood_mat(s):
+    H.assign_material(s.obj("plank", 'MESH'), H.new_material("Wood", (0.4, 0.22, 0.1), 0.5))
+
+
+def chk_wave(s):
+    _, p = _wood(s)
+    return bool(p and 'ShaderNodeTexWave' in H.upstream_ids(p.inputs["Base Color"]))
+
+
+def solve_wave(s):
+    m, p = _wood(s)
+    t = m.node_tree
+    w = H.node(t, 'ShaderNodeTexWave', (-500, 300), "grain")
+    w.wave_type = 'RINGS'
+    w.inputs["Scale"].default_value = 3.0
+    t.links.new(w.outputs["Color"], p.inputs["Base Color"])
+
+
+def chk_stretch(s):
+    w = _wave(s)
+    if not w or not w.inputs["Vector"].is_linked:
+        return False
+    for n in H.upstream_nodes(w.inputs["Vector"]):
+        if n.bl_idname == 'ShaderNodeMapping':
+            sc = n.inputs["Scale"].default_value
+            if max(sc) / max(1e-4, min(sc)) >= 3:
+                return True
+    return False
+
+
+def solve_stretch(s):
+    m, _ = _wood(s)
+    t = m.node_tree
+    tc = H.node(t, 'ShaderNodeTexCoord', (-1100, 300))
+    mp = H.node(t, 'ShaderNodeMapping', (-900, 300))
+    mp.inputs["Scale"].default_value = (0.15, 1.0, 1.0)
+    t.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    t.links.new(mp.outputs["Vector"], _wave(s).inputs["Vector"])
+
+
+def chk_distort(s):
+    w = _wave(s)
+    return bool(w and w.inputs["Distortion"].default_value >= 3 and w.inputs["Detail"].default_value >= 2)
+
+
+def solve_distort(s):
+    w = _wave(s)
+    w.inputs["Distortion"].default_value = 6.0
+    w.inputs["Detail"].default_value = 4.0
+
+
+def chk_ramp(s):
+    _, p = _wood(s)
+    ids = H.upstream_ids(p.inputs["Base Color"]) if p else []
+    return 'ShaderNodeValToRGB' in ids and 'ShaderNodeTexWave' in ids
+
+
+def solve_ramp(s):
+    m, p = _wood(s)
+    t = m.node_tree
+    w = _wave(s)
+    r = H.node(t, 'ShaderNodeValToRGB', (-250, 300), "wood colours")
+    el = r.color_ramp.elements
+    el[0].color, el[-1].color = (0.12, 0.05, 0.02, 1), (0.55, 0.32, 0.15, 1)
+    t.links.new(w.outputs["Fac"], r.inputs["Fac"])
+    t.links.new(r.outputs["Color"], p.inputs["Base Color"])
+
+
+def chk_bump(s):
+    _, p = _wood(s)
+    ids = H.upstream_ids(p.inputs["Normal"]) if p else []
+    return 'ShaderNodeBump' in ids and 'ShaderNodeTexWave' in ids
+
+
+def solve_bump(s):
+    m, p = _wood(s)
+    t = m.node_tree
+    b = H.node(t, 'ShaderNodeBump', (-250, -100))
+    b.inputs["Strength"].default_value = 0.15
+    t.links.new(_wave(s).outputs["Fac"], b.inputs["Height"])
+    t.links.new(b.outputs["Normal"], p.inputs["Normal"])
+
+
+L_WOOD = Lesson(
+    "mat_wood", "Procedural Wood Grain", 3,
+    """Procedural textures are made from maths, not photos, so they never repeat and work at any size. You'll build
+wood from scratch: rings from a Wave texture, stretched along the grain, wobbled by distortion, coloured with a
+ramp and given a touch of bump. The same recipe makes marble, rust, fabric and more.""",
+    track="Materials & Texturing", minutes=15, setup=_setup_plank, workspace="Shading",
+    goals=["Wave texture rings", "Mapping to stretch a pattern", "Distortion and detail", "Color Ramp",
+           "Bump from the same pattern"],
+    steps=[
+        Step("A material", """Select the plank and give it a New material.""", chk_wood_mat,
+             menu="Material Properties > New", solve=solve_wood_mat),
+        Step("Rings", """In the Shader Editor add a Wave Texture, set Wave Type to Rings, and plug its Color into Base Color.
+You see bullseye rings: the growth rings of a tree, seen end-on.""",
+             chk_wave, keys="Shift A > Texture > Wave Texture · Rings", solve=solve_wave),
+        Step("Along the grain", """A plank is cut along the trunk, so the rings are stretched. Add a Texture Coordinate (Object) →
+Mapping → the Wave's Vector, and set the Mapping's Scale X to about 0.15: the rings become long grain lines.""",
+             chk_stretch, keys="Texture Coordinate · Mapping · Scale X 0.15", solve=solve_stretch),
+        Step("Make it irregular", """Perfect rings look fake. Raise the Wave's Distortion to about 6 and Detail to 4: the grain
+wobbles and knots, like real wood.""", chk_distort, menu="Wave Texture > Distortion 6 · Detail 4",
+             solve=solve_distort),
+        Step("Wood colours", """Plug the Wave's Fac into a Color Ramp, set its ends to a dark and a light brown, and plug the
+ramp into Base Color. The ramp decides the colours; the texture only decides where they go.""",
+             chk_ramp, keys="Color Ramp between Wave Fac and Base Color", solve=solve_ramp),
+        Step("A little bump", """Plug the same Wave Fac into a Bump node (Strength about 0.15) and its Normal into the BSDF's
+Normal. The grain catches the light.""", chk_bump, solve=solve_bump),
+        Step("One recipe, many materials", """• Marble: Wave (Bands) + strong distortion + a white-grey ramp
+• Rust: two Noise textures, one masking the other, orange-brown ramp, rough
+• Fabric: a Brick or Checker texture at tiny scale, with bump
+• Vary roughness with the same ramp to make dark grain duller"""),
+    ],
+    outro="Wood from nothing but maths. Procedural or photo textures: now you can choose.",
+)
+
+
+# ===========================================================================
+# Animation: a pendulum in the Graph Editor
+# ===========================================================================
+
+def _setup_pendulum(s):
+    default_scene(s, cube=False)
+
+    def fn(bm):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(0.03, 0.03, 2.0), verts=r["verts"])
+        bmesh.ops.translate(bm, vec=(0, 0, -1.0), verts=r["verts"])
+        r = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.25)
+        bmesh.ops.translate(bm, vec=(0, 0, -2.1), verts=r["verts"])
+    p = add_mesh(s, "Pendulum", fn, loc=(0, 0, 3.0))
+    H.shade_smooth(p)
+    H.assign_material(p, H.new_material("Brass", (0.8, 0.6, 0.25), 0.25, 1.0))
+    s.bind("pendulum", p)
+    s.scene.frame_start, s.scene.frame_end, s.scene.frame_current = 1, 250, 1
+
+
+def _swing(s):
+    p = s.obj("pendulum", 'MESH')
+    return H.fcurve(p, "rotation_euler", 1) if p else None
+
+
+def chk_swing(s):
+    fc = _swing(s)
+    if not fc or len(fc.keyframe_points) < 2:
+        return False
+    vals = [k.co[1] for k in fc.keyframe_points]
+    return min(vals) < -0.3 and max(vals) > 0.3
+
+
+def solve_swing(s):
+    p = s.obj("pendulum", 'MESH')
+    for f, a in ((1, 40), (25, -40)):
+        p.rotation_euler.y = math.radians(a)
+        p.keyframe_insert("rotation_euler", index=1, frame=f)
+
+
+def chk_back(s):
+    fc = _swing(s)
+    if not fc or len(fc.keyframe_points) < 3:
+        return False
+    k = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+    return abs(k[0].co[1] - k[-1].co[1]) < 0.02 and k[-1].co[0] > k[0].co[0]
+
+
+def solve_back(s):
+    p = s.obj("pendulum", 'MESH')
+    p.rotation_euler.y = math.radians(40)
+    p.keyframe_insert("rotation_euler", index=1, frame=49)
+
+
+def chk_cycles(s):
+    fc = _swing(s)
+    return bool(fc and any(m.type == 'CYCLES' for m in fc.modifiers))
+
+
+def solve_cycles(s):
+    _swing(s).modifiers.new('CYCLES')
+
+
+def chk_loop_range(s):
+    fc = _swing(s)
+    if not fc or len(fc.keyframe_points) < 2:
+        return False
+    k = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+    return s.scene.frame_end == int(round(k[-1].co[0])) - 1 and s.scene.frame_start == int(round(k[0].co[0]))
+
+
+def solve_loop_range(s):
+    k = sorted(_swing(s).keyframe_points, key=lambda k: k.co[0])
+    s.scene.frame_start, s.scene.frame_end = int(round(k[0].co[0])), int(round(k[-1].co[0])) - 1
+
+
+L_PENDULUM = Lesson(
+    "anim_pendulum", "A Swinging Pendulum: Loops in the Graph Editor", 3,
+    """A pendulum swings forever, slowing at each end and fastest at the bottom. You'll key one swing, make it return,
+loop it endlessly with a Cycles modifier, and set the frame range so the loop is seamless. Along the way the
+Graph Editor shows you why it moves so naturally.""",
+    track="Animation", minutes=15, setup=_setup_pendulum,
+    goals=["Rotation keyframes", "Easing in the Graph Editor", "The Cycles modifier", "Seamless loop ranges"],
+    steps=[
+        Step("One swing", """The pendulum's origin is at the pivot, so rotating it swings it. At frame 1 set Rotation Y to 40 and
+press I over the field to key it. At frame 25 set -40 and key again.""",
+             chk_swing, keys="Frame 1: Rotation Y 40 · I · Frame 25: -40 · I", solve=solve_swing, mode='OBJECT'),
+        Step("And back", """At frame 49 set Rotation Y back to 40 and key it. Play (Space): one full swing there and back.""",
+             chk_back, keys="Frame 49 · Rotation Y 40 · I", solve=solve_back, mode='OBJECT'),
+        Step("Read the curve", """Open the Graph Editor (Shift+F6, or change an editor's type) and press Home. The curve is a smooth
+wave: flat at the keys (the pendulum slows and stops), steep between them (it's fastest at the bottom). That
+easing comes free with Bezier interpolation, and it's exactly how a real pendulum moves."""),
+        Step("Swing forever", """In the Graph Editor's sidebar (N) > Modifiers, add Cycles to the curve. The keys now repeat
+forever before and after, without copying anything.""",
+             chk_cycles, menu="Graph Editor > N > Modifiers > Add Modifier > Cycles", solve=solve_cycles),
+        Step("A seamless loop", """Frame 49 is the same pose as frame 1. For a loop that doesn't stutter, set the scene's End frame
+to 48, one before it, so frame 1 follows straight after frame 48.""",
+             chk_loop_range, menu="Timeline > Start 1 · End 48", solve=solve_loop_range),
+        Step("Timing is everything", """• Fewer frames between keys = faster; more = slower and heavier
+• Real pendulums: a 1 m pendulum takes about 2 s for a full swing (48 frames at 24 fps)
+• Graph Editor: V changes handle types, T changes interpolation (Linear makes it robotic)
+• Cycles works for anything that repeats: wheels, fans, breathing, walk cycles"""),
+    ],
+    outro="A natural, endless loop from three keys and one modifier.",
+)
+
+
+# ===========================================================================
+# Physics: a flag in the wind
+# ===========================================================================
+
+def _setup_flag(s):
+    default_scene(s, cube=False)
+    pole = add_mesh(s, "Pole", lambda bm: (H.bm_cylinder(bm, radius=0.04, depth=4.0, segments=16),
+                                           bmesh.ops.translate(bm, vec=(0, 0, 2.0), verts=bm.verts)))
+    H.assign_material(pole, H.new_material("Pole Metal", (0.6, 0.6, 0.62), 0.3, 1.0))
+
+    def flag_bm(bm):
+        bmesh.ops.create_grid(bm, x_segments=24, y_segments=16, size=0.5)
+        bmesh.ops.scale(bm, vec=(1.5, 1.0, 1.0), verts=bm.verts)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, 'X'), verts=bm.verts)
+        bmesh.ops.translate(bm, vec=(0.79, 0, 3.4), verts=bm.verts)
+    f = add_mesh(s, "Flag", flag_bm)
+    H.shade_smooth(f)
+    H.assign_material(f, H.new_material("Flag Red", (0.7, 0.05, 0.05), 0.7))
+    s.bind("flag", f)
+    s.scene.frame_start, s.scene.frame_end, s.scene.frame_current = 1, 120, 1
+    c = s.scene.camera
+    if c:
+        c.location = (2.5, -6.5, 3.0)
+        c.rotation_euler = H.look_at(c.location, (0.8, 0, 3.0))
+
+
+def _flag(s):
+    return s.obj("flag", 'MESH')
+
+
+def chk_cloth(s):
+    return bool(H.mod(_flag(s), 'CLOTH'))
+
+
+def solve_cloth(s):
+    _flag(s).modifiers.new("Cloth", 'CLOTH')
+
+
+def chk_pinned(s):
+    f = _flag(s)
+    m = H.mod(f, 'CLOTH')
+    g = f.vertex_groups.get(m.settings.vertex_group_mass) if m and m.settings.vertex_group_mass else None
+    if not g:
+        return False
+    xs = [v.co.x for v in f.data.vertices if any(e.group == g.index and e.weight > 0.5 for e in v.groups)]
+    return bool(xs) and max(xs) < min(v.co.x for v in f.data.vertices) + 0.15
+
+
+def solve_pin(s):
+    f = _flag(s)
+    g = f.vertex_groups.get("Pin") or f.vertex_groups.new(name="Pin")
+    minx = min(v.co.x for v in f.data.vertices)
+    g.add([v.index for v in f.data.vertices if v.co.x < minx + 0.01], 1.0, 'REPLACE')
+    H.mod(f, 'CLOTH').settings.vertex_group_mass = g.name
+
+
+def _winds(s):
+    return [o for o in s.scene.objects if o.field and o.field.type == 'WIND']
+
+
+def chk_wind(s):
+    return any(o.field.strength >= 300 for o in _winds(s))
+
+
+def solve_wind(s):
+    H.set_mode(s, H.active(s), 'OBJECT')
+    op(s, bpy.ops.object.effector_add, type='WIND', location=(-2.0, -0.8, 3.0),
+       rotation=(0, math.radians(90), math.radians(20)))
+    H.active(s).field.strength = 1000.0
+
+
+def chk_light(s):
+    m = H.mod(_flag(s), 'CLOTH')
+    return bool(m and m.settings.mass <= 0.2)
+
+
+def chk_gusts(s):
+    return any(o.field.noise > 0.2 for o in _winds(s))
+
+
+def solve_gusts(s):
+    for o in _winds(s):
+        o.field.noise = 1.5
+
+
+L_FLAG = Lesson(
+    "phys_flag", "A Flag in the Wind", 3,
+    """Cloth that hangs (L25) is only half the story; cloth that moves is the rest. You'll make a flag into cloth, pin its
+edge to the pole with a vertex group, blow it with a wind force field, make the fabric lighter, and add gusts so it
+never moves the same way twice.""",
+    track="Physics & Simulation", minutes=15, setup=_setup_flag,
+    goals=["Cloth simulation", "Pinning with a vertex group", "Force fields: Wind", "Mass and fabric",
+           "Noise for natural motion"],
+    steps=[
+        Step("Make it cloth", """Select the flag and add Cloth in Physics Properties. Press Space to play: it falls straight
+down. It needs holding on to.""", chk_cloth, menu="Physics Properties > Cloth", solve=solve_cloth,
+             mode='OBJECT'),
+        Step("Pin it to the pole", """Tab into Edit Mode, select the column of vertices next to the pole, and in Object Data
+Properties > Vertex Groups click + and Assign (call it "Pin"). Back in Physics > Cloth > Shape, set Pin Group to Pin.
+Rewind (Shift+Left) and play: the flag hangs from the pole.""",
+             chk_pinned, keys="Tab · select edge column · Vertex Groups + · Assign", menu="Cloth > Shape > Pin Group",
+             solve=solve_pin),
+        Step("Wind", """Add a Force Field > Wind (Shift+A), put it on the other side of the pole, and rotate it so its arrow points
+along the flag (+X), then turn it about 20° (R Z 20) so it hits the fabric at an angle: wind pushes on the cloth's
+faces, so wind exactly edge-on barely moves it. Set Strength to about 1000: cloth needs far stronger wind than
+the default (try 1 first to see). Play: the flag lifts and streams out.""",
+             chk_wind, keys="Shift A > Force Field > Wind · R Y 90 · R Z 20 · Strength 1000", solve=solve_wind, mode='OBJECT'),
+        Step("Lighter fabric", """Flag nylon is light. In Cloth > Physical Properties set Vertex Mass to about 0.15 kg (default
+0.3): the flag responds to the wind more quickly.""", chk_light, menu="Cloth > Vertex Mass 0.15",
+             solve=lambda s: setattr(H.mod(_flag(s), 'CLOTH').settings, "mass", 0.15)),
+        Step("Gusts", """Real wind isn't steady. On the wind field set Noise to about 1.5: the flag snaps and ripples
+irregularly.""", chk_gusts, menu="Force Field > Noise 1.5", solve=solve_gusts),
+        Step("Simulation tips", """• Bake it (Cloth > Cache > Bake) before rendering, so every render matches
+• More Quality Steps if fast cloth passes through itself
+• Pinned groups can use partial weights for a soft edge
+• The same setup makes curtains, sails, capes and washing on a line"""),
+    ],
+    outro="Cloth, pins, wind and noise: the toolkit for anything fabric that moves.",
+)
+
+
+LESSONS = [L_HDRI, L_TYPES, L_LAMP, L_FORMS, L_INTERIOR, L_WOOD, L_PENDULUM, L_FLAG]

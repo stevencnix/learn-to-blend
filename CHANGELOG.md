@@ -2,7 +2,10 @@
 
 Lesson codes are stable: new lessons are only ever added at the end of the curriculum.
 
-## Unreleased
+## 1.2.0 (2026-11-28)
+
+Detail Modeling, the Sci-Fi Hangar, Realism and The Workshop, deeper core tracks, and the whole course in
+learning order: 109 lessons in 22 tracks.
 
 ### Added
 
@@ -36,6 +39,13 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
   Face Sets, Dynamic Topology) in Sculpting; and Lighting an Interior (sun and sky through a window, a light
   portal, exposure, white balance, a practical lamp) in Realism, which prepares for The Workshop.
 
+- **More lessons for the thin tracks** (`L107`–`L109`): Procedural Wood Grain (Materials), A Swinging Pendulum:
+  Loops in the Graph Editor (Animation), and A Flag in the Wind (Physics: pinning, wind field, gusts).
+- **Offline help.** Lessons that download assets show a warning with an Open Preferences button when Allow
+  Online Access is off, and Show Me explains the cause instead of showing a raw error.
+- **A richer Workshop starting point**: stocked shelves, more tools on the pegboard, a fuse box, toolbox,
+  extinguisher, broom and a tyre on the wall.
+
 ### Changed
 
 - **Course order.** Tracks are grouped into years and listed in the order to learn them: Detail Modeling moved
@@ -43,6 +53,8 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
   come last so the Capstone is the final lesson. Lesson codes are unchanged.
 - **Next follows the course.** The Next button at the end of a lesson now goes to the next lesson in course
   order (for example Natural World 6 → Natural World 7 bonus chapter), not the next lesson number.
+- Two steps that passed before the learner did anything now ask for real work: the donut is squashed and its
+  scale applied (`L11S3`), and the subway camera is reframed with Shift Y (`L40S3`).
 - Overlapping lessons now point at each other: the Year 2 mug (`L41`) builds on `L6`, the Workshop's reference
   board builds on `L90`, and its lighting chapter on `L106`.
 - Track blurbs updated (Natural World and City Block have eight chapters); The Workshop's passes are numbered

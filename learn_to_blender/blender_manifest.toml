@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "learn_to_blender"
-version = "1.1.0"
+version = "1.2.0"
 name = "Learn to Blender"
 tagline = "Interactive step-by-step Blender lessons, inside Blender"
 maintainer = "Steven Nix"
@@ -15,4 +15,5 @@ blender_version_min = "5.0.0"
 license = ["SPDX:MIT"]
 
 [permissions]
-files = "Save lesson progress to the extension's own user folder"
+files = "Save lesson progress and downloaded free assets"
+network = "Download free CC0 assets from Poly Haven and MakeHuman"

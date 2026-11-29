@@ -104,8 +104,9 @@ class Step:
 class Lesson:
     def __init__(self, id, title, level, summary, steps, *, track="", minutes=10,
                  setup=None, goals=(), outro="", ref_offset=(4.0, 0.0, 0.0),
-                 ref_label_z=2.4, workspace=None, project=None, chapter=0):
+                 ref_label_z=2.4, workspace=None, project=None, chapter=0, online=False):
         self.project = project    # multi-chapter projects share one scene
+        self.online = online      # downloads free assets (needs Blender's Allow Online Access)
         self.chapter = chapter
         self.id = id
         self.title = title

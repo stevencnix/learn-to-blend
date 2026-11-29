@@ -227,7 +227,7 @@ L_PBR = Lesson(
     """Real surfaces have colour, roughness and bumps that vary everywhere. Photographic texture sets capture
 all three from real materials. You'll download a free CC0 asphalt set from Poly Haven, wire it up with Node
 Wrangler in one keystroke, set its real-world scale, and make it rain-wet with puddles.""",
-    track=TRACK, minutes=20, setup=_setup_pbr, workspace="Shading",
+    online=True, track=TRACK, minutes=20, setup=_setup_pbr, workspace="Shading",
     goals=["Allow Online Access", "PBR texture sets (colour, roughness, normal)", "Node Wrangler's Principled setup",
            "Real-world texture scale", "Wet surfaces with a clear coat"],
     steps=[
@@ -410,7 +410,7 @@ L_KITBASH = Lesson(
 interchangeable parts that snap together on a grid, which is kitbashing. You'll download Poly Haven's free
 modular apartment facade kit (CC0), snap 3 x 3 m wall modules into a building front, fill the openings with
 windows and doors, add trim, and turn the result into a reusable building.""",
-    track=TRACK, minutes=25, setup=lambda s: _stage(s, cam=(4.5, -11, 3.0), target=(4.5, 0, 3.0)),
+    online=True, track=TRACK, minutes=25, setup=lambda s: _stage(s, cam=(4.5, -11, 3.0), target=(4.5, 0, 3.0)),
     goals=["Modular kits and their grid", "Absolute grid snapping", "Linked duplicates (Alt D)",
            "Pieces that share an origin", "Collection instances for whole buildings"],
     steps=[
@@ -565,7 +565,7 @@ L_PEOPLE = Lesson(
     """People make a scene feel alive and tell the viewer how big everything is. MPFB (MakeHuman for Blender) is a
 free extension that builds realistic, rigged human bodies, and MakeHuman's CC0 asset packs dress them. You'll
 install both, create a person, dress them, add a rig and pose them walking.""",
-    track=TRACK, minutes=25, setup=lambda s: _stage(s, cam=(2.2, -3.6, 1.4), target=(0, 0, 0.95)),
+    online=True, track=TRACK, minutes=25, setup=lambda s: _stage(s, cam=(2.2, -3.6, 1.4), target=(0, 0, 0.95)),
     goals=["Installing extensions", "MakeHuman asset packs", "Creating a human with MPFB",
            "Clothes as fitted assets", "Adding a rig", "Posing for silhouettes"],
     steps=[

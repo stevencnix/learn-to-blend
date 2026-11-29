@@ -156,7 +156,7 @@ L10  Booleans: Carve a Die
 L11  Project: The Interactive Donut
       L11S1    About this lesson
       L11S2    Swap the cube for a torus
-      L11S3    Plump enough?
+      L11S3    Squash it a little
       L11S4    Subdivide and smooth
       L11S5    Make it lumpy
       L11S6    Select the top half
@@ -167,9 +167,9 @@ L11  Project: The Interactive Donut
       L11S11   Lesson complete!
 ```
 
-## 4 · Materials & Texturing (L12–L14)
+## 4 · Materials & Texturing (L12–L14, L107)
 
-Principled BSDF, shader nodes, procedural textures and UV unwrapping.
+Principled BSDF, shader nodes, procedural textures (including wood grain from scratch) and UV unwrapping.
 
 ```text
 L12  Materials & the Principled BSDF
@@ -205,6 +205,16 @@ L14  UV Unwrapping & Image Textures
       L14S6    Use it in a material
       L14S7    Check for stretching
       L14S8    Lesson complete!
+L107 Procedural Wood Grain
+      L107S1   About this lesson
+      L107S2   A material
+      L107S3   Rings
+      L107S4   Along the grain
+      L107S5   Make it irregular
+      L107S6   Wood colours
+      L107S7   A little bump
+      L107S8   One recipe, many materials
+      L107S9   Lesson complete!
 ```
 
 ## 5 · Lighting, Camera & Rendering (L15–L16, L102–L103)
@@ -255,9 +265,9 @@ L103 Light Types & Soft Shadows
       L103S8   Lesson complete!
 ```
 
-## 6 · Animation (L17–L18)
+## 6 · Animation (L17–L18, L108)
 
-Keyframes, the Graph Editor, constraints and paths.
+Keyframes, the Graph Editor, constraints and paths, and seamless loops.
 
 ```text
 L17  Keyframes: A Bouncing Ball
@@ -283,6 +293,15 @@ L18  Constraints: A Camera Fly-Around
       L18S8    Animate Path
       L18S9    More constraints to know
       L18S10   Lesson complete!
+L108 A Swinging Pendulum: Loops in the Graph Editor
+      L108S1   About this lesson
+      L108S2   One swing
+      L108S3   And back
+      L108S4   Read the curve
+      L108S5   Swing forever
+      L108S6   A seamless loop
+      L108S7   Timing is everything
+      L108S8   Lesson complete!
 ```
 
 ## 7 · Rigging (L19, L104)
@@ -383,9 +402,9 @@ L23  Geometry Nodes: Scatter Rocks
       L23S11   Lesson complete!
 ```
 
-## 10 · Physics & Simulation (L24–L25)
+## 10 · Physics & Simulation (L24–L25, L109)
 
-Rigid bodies and cloth.
+Rigid bodies, cloth, and cloth in the wind with force fields.
 
 ```text
 L24  Rigid Bodies: Topple a Tower
@@ -407,6 +426,15 @@ L25  Cloth: Drape a Tablecloth
       L25S7    Thickness and smoothness
       L25S8    Pinning and baking
       L25S9    Lesson complete!
+L109 A Flag in the Wind
+      L109S1   About this lesson
+      L109S2   Make it cloth
+      L109S3   Pin it to the pole
+      L109S4   Wind
+      L109S5   Lighter fabric
+      L109S6   Gusts
+      L109S7   Simulation tips
+      L109S8   Lesson complete!
 ```
 
 ## 11 · Advanced & Expert Modeling (L26–L28)
@@ -1069,7 +1097,7 @@ L106 Lighting an Interior
       L106S6   White balance
       L106S7   A practical lamp
       L106S8   Interior rules
-      L106S9   Lesson complete!
+      L106S9   Lesson complete!Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
 ```
 
 ## 21 · Year 4: Project · The Workshop (L94–L101)
@@ -1095,7 +1123,7 @@ L95  The Workshop 2 · Pass 1: The Room
       L95S5    Ceiling beams
       L95S6    Hide the blockout
       L95S7    The proportion check
-      L95S8    Lesson complete!Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L95S8    Lesson complete!
 L96  The Workshop 3 · Pass 2: The Hero Workbench
       L96S1    About this lesson
       L96S2    A Workbench collection

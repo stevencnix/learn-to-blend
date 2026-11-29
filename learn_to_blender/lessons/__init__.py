@@ -15,16 +15,17 @@ TRACKS = [
     Track(1, "Foundations", "Find your way around: navigation, transforms, adding and organising objects."),
     Track(2, "Modeling Fundamentals", "Edit Mode and the core mesh tools: extrude, inset, loop cut, proportional editing."),
     Track(3, "Modifiers", "Non-destructive modeling with the modifier stack. Includes the donut project."),
-    Track(4, "Materials & Texturing", "Principled BSDF, shader nodes, procedural textures and UV unwrapping."),
+    Track(4, "Materials & Texturing", "Principled BSDF, shader nodes, procedural textures (including wood "
+          "grain from scratch) and UV unwrapping."),
     Track(5, "Lighting, Camera & Rendering", "Light a scene, frame a shot and render it with EEVEE or Cycles: "
           "three-point lighting, the camera, HDRI worlds, and every light type."),
-    Track(6, "Animation", "Keyframes, the Graph Editor, constraints and paths."),
+    Track(6, "Animation", "Keyframes, the Graph Editor, constraints and paths, and seamless loops."),
     Track(7, "Rigging", "Armatures, skinning and posing: an organic rig with weights and IK, and a mechanical rig "
           "with bone parenting and joint limits."),
     Track(8, "Sculpting", "Shape digital clay: the main brushes, remeshing and symmetry, then forms with Clay "
           "Strips, Snake Hook, Crease, Face Sets and Dynamic Topology."),
     Track(9, "Curves & Procedural", "Curves, text, the Screw modifier and Geometry Nodes."),
-    Track(10, "Physics & Simulation", "Rigid bodies and cloth."),
+    Track(10, "Physics & Simulation", "Rigid bodies, cloth, and cloth in the wind with force fields."),
     Track(11, "Advanced & Expert Modeling", "Hard-surface workflows, topology control and retopology."),
     Track(12, "The Full Suite", "Compositing, video editing, Grease Pencil and Python scripting."),
     Track(13, "Year 1: Project · Subway Station", "An eight-chapter environment build: blockout, modular kit, "

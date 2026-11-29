@@ -5,7 +5,7 @@ import textwrap
 import bpy
 from bpy.props import StringProperty, BoolProperty, IntProperty
 
-from . import engine, lessons
+from . import assets, engine, lessons
 
 
 # ---------------------------------------------------------------------------
@@ -89,9 +89,31 @@ class LTB_OT_skip(bpy.types.Operator):
         try:
             s.solve()
         except Exception as e:
-            self.report({'WARNING'}, f"Couldn't auto-complete: {e}")
+            self.report({'WARNING'}, f"Couldn't auto-complete: {_explain(s, e)}")
         s.next()
         engine.tag_redraw()
+        return {'FINISHED'}
+
+
+def _explain(s, e):
+    """A learner-friendly reason for a failed Show Me: offline lessons say how to go online."""
+    if isinstance(e, assets.OfflineError) or (s.lesson.online and not assets.online_ok()):
+        return ("this lesson needs free assets from the internet. Turn on Edit > Preferences > System > Network > "
+                "Allow Online Access, then try again.")
+    return str(e)
+
+
+class LTB_OT_open_network_prefs(bpy.types.Operator):
+    """Open Preferences at the System section, where Allow Online Access is"""
+    bl_idname = "ltb.open_network_prefs"
+    bl_label = "Open Preferences"
+
+    def execute(self, context):
+        try:
+            context.preferences.active_section = 'SYSTEM'
+        except (AttributeError, TypeError):
+            pass
+        bpy.ops.screen.userpref_show('INVOKE_DEFAULT')
         return {'FINISHED'}
 
 
@@ -114,7 +136,7 @@ Ctrl+Z undoes it if you want to try yourself"""
         except Exception as e:
             import traceback
             traceback.print_exc()
-            self.report({'WARNING'}, f"Show Me failed: {e}")
+            self.report({'WARNING'}, f"Show Me failed: {_explain(s, e)}")
             return {'CANCELLED'}
         engine.tag_redraw()
         return {'FINISHED'}
@@ -255,7 +277,7 @@ class LTB_OT_step_action(bpy.types.Operator):
             with s.override():
                 fn(s)
         except Exception as e:
-            self.report({'ERROR'}, f"{label}: {e}")
+            self.report({'ERROR'}, f"{label}: {_explain(s, e)}")
             return {'CANCELLED'}
         finally:
             context.window.cursor_set('DEFAULT')
@@ -469,6 +491,13 @@ def draw_step(layout, context, compact=False):
     col.progress(factor=s.index / max(1, s.total - 1), type='BAR',
                  text=f"{s.code}  ·  Step {s.index + 1} of {s.total}")
 
+    if lesson.online and not assets.online_ok():
+        warn = layout.box()
+        warn.alert = True
+        wrap(warn, "This lesson downloads free CC0 assets. Turn on Allow Online Access in Preferences > System > "
+                   "Network, or Show Me can't fetch them.", context, icon='ERROR')
+        warn.operator("ltb.open_network_prefs", icon='PREFERENCES')
+
     box = layout.box()
     head = box.row()
     head.label(text=st.title, icon='CHECKMARK' if s.passed else ('TEXT' if st.check is None else 'RADIOBUT_OFF'))
@@ -651,7 +680,7 @@ def _make_panels(space, full):
 classes = [
     LTB_OT_start, LTB_OT_next, LTB_OT_prev, LTB_OT_skip, LTB_OT_show_me, LTB_OT_restart_step, LTB_OT_fix_mode, LTB_OT_tick,
     LTB_OT_goto, LTB_OT_exit, LTB_OT_next_lesson, LTB_OT_toggle_hint, LTB_OT_ref, LTB_OT_frame,
-    LTB_OT_switch_workspace, LTB_OT_copy_text, LTB_OT_step_action, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
+    LTB_OT_switch_workspace, LTB_OT_copy_text, LTB_OT_step_action, LTB_OT_open_network_prefs, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
 ]
 classes += _make_panels('VIEW_3D', True)
 for _sp in ('NODE_EDITOR', 'IMAGE_EDITOR', 'SEQUENCE_EDITOR', 'TEXT_EDITOR', 'GRAPH_EDITOR',

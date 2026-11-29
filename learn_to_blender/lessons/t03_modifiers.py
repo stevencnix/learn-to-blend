@@ -554,24 +554,26 @@ def solve_torus(s):
     s.bind("donut", H.active(s))
 
 
-def chk_thick(s):
+def _snap_height(s):
     o = _donut(s)
-    return o and o.dimensions.z > 0.7
+    if o:
+        s.snap["height"] = o.dimensions.z
 
 
-def solve_thick(s):
-    """Only fix a donut that is too flat: stretch it vertically to ~0.85 m tall."""
-    if chk_thick(s):
-        return
+def chk_squashed(s):
+    """Flatter than when the step started, still plump, and the scale applied (Scale reads 1, 1, 1)."""
+    o = _donut(s)
+    if not o or "height" not in s.snap:
+        return False
+    applied = all(abs(v - 1.0) < 1e-3 for v in o.scale)
+    return applied and 0.45 <= o.dimensions.z <= s.snap["height"] * 0.92
+
+
+def solve_squash(s):
     o = _donut(s)
     with H.edit_bm(s, o) as bm:
-        zs = [v.co.z for v in bm.verts]
-        h = max(zs) - min(zs)
-        if h > 1e-6:
-            f = 0.85 / (h * abs(o.scale.z))
-            for v in bm.verts:
-                v.co.z *= f
-    H.set_mode(s, o, 'OBJECT')
+        for v in bm.verts:
+            v.co.z *= 0.8
 
 
 def d_lumps(bm):
@@ -701,9 +703,10 @@ add simple materials.""",
         Step("Swap the cube for a torus", """Delete the cube (X). Shift+A > Mesh > Torus. In Adjust Last
 Operation set Minor Radius to 0.45 for a fat donut. Lift it: G Z 0.45.""",
              chk_torus, keys="X · Shift A > Torus · G Z 0.45", solve=solve_torus, ref=_ref_donut),
-        Step("Plump enough?", "A donut should be chunky: make sure it's at least 0.7 m tall (check "
-             "Dimensions in the Item tab). If not, scale it on Z or redo the torus with a bigger minor radius.",
-             chk_thick, keys="N > Item > Dimensions", solve=solve_thick),
+        Step("Squash it a little", "Real donuts are a little flatter than a perfect ring. Scale it on Z only "
+             "(S Z 0.8), then apply the scale with Ctrl+A > Scale, so the Item tab shows Scale 1, 1, 1. Unapplied "
+             "scale makes modifiers and bevels behave strangely, so get in the habit now.",
+             chk_squashed, keys="S Z 0.8 · Ctrl A > Scale", enter=_snap_height, solve=solve_squash),
         Step("Subdivide and smooth", "Ctrl+2 for a Subdivision Surface modifier, then right-click > Shade Smooth.",
              lambda s: chk_subsurf("donut", 1)(s) and H.is_smooth(_donut(s)), keys="Ctrl 2 · Shade Smooth",
              solve=lambda s: (solve_subsurf("donut", 2)(s), solve_smooth("donut")(s)), ref=_ref_donut_sub),
