@@ -28,6 +28,16 @@ except Exception as e:
 ltb.register()
 from learn_to_blender import engine, lessons  # noqa: E402
 
+# Optional: MPFB for the people lessons. LTB_MPFB_HOME points at an MPFB user-data folder with the CC0 packs.
+if os.environ.get("LTB_MPFB_HOME"):
+    import addon_utils
+    try:
+        addon_utils.enable("bl_ext.user_default.mpfb", default_set=True)
+        bpy.context.preferences.addons["bl_ext.user_default.mpfb"].preferences.mpfb_user_data = \
+            os.environ["LTB_MPFB_HOME"]
+    except Exception as e:
+        print("MPFB not available", e)
+
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 only = set()
 for a in argv:
@@ -127,7 +137,7 @@ for lesson in lessons.ALL:
         pre = s.evaluate()
         if pre:
             weak.append((lesson.id, i, st.title))
-        if st.solve is None:
+        if st.solve is None and not st.checklist:   # manual checklists are ticked by Show Me
             problems.append((lesson.id, f"{i} {st.title}", "check step has no solve"))
             continue
         try:

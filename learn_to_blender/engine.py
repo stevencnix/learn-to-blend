@@ -70,6 +70,8 @@ class Step:
     ref     fn(RefBuilder) adds/changes the reference model for this step
     tip     a short "pro tip" shown under the instructions
     copy    (label, fn(session) -> str): a panel button that copies text (e.g. a file path)
+    actions [(label, fn(session))]: panel buttons that do a helper job, such as downloading the
+            free assets a step needs; errors are shown to the learner
     interactive  True if the step can only be satisfied by a human in the UI
                  (viewport navigation, etc.) - tests skip its check
     checklist    [(label, fn or None)] for open-ended "challenge" steps: fn items
@@ -79,8 +81,9 @@ class Step:
 
     def __init__(self, title, text, check=None, *, keys="", menu="", hint="",
                  enter=None, solve=None, ref=None, tip="", interactive=False, mode=None,
-                 checklist=None, copy=None):
+                 checklist=None, copy=None, actions=None):
         self.copy = copy          # (button label, fn(session) -> text) puts text on the clipboard
+        self.actions = list(actions or [])   # [(button label, fn(session))]: e.g. download an asset
         self.mode = mode          # required object mode, e.g. 'OBJECT' (warns if not)
         self.checklist = list(checklist or [])
         if self.checklist and check is None:

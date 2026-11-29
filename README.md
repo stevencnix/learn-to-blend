@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="89 lessons" src="https://img.shields.io/badge/lessons-89-FF9E28">
-  <img alt="828 steps" src="https://img.shields.io/badge/steps-828-FF9E28">
+  <img alt="101 lessons" src="https://img.shields.io/badge/lessons-101-FF9E28">
+  <img alt="923 steps" src="https://img.shields.io/badge/steps-923-FF9E28">
   <img alt="5 projects" src="https://img.shields.io/badge/projects-5-2E8B57">
   <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
@@ -63,9 +63,10 @@ four full projects, to graduate topics and a capstone scene of your own.
 
 ## 📚 Curriculum
 
-89 lessons in 20 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
+101 lessons in 22 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
 lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, the
-Graduate specialisms, Detail Modeling, and the detailed Sci-Fi Hangar project.
+Graduate specialisms, Detail Modeling, the Sci-Fi Hangar, and the Realism track that ends in The Workshop,
+an original, detailed interior built in passes from free CC0 assets.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -90,6 +91,8 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
 | **19 · Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
 | **20 · Project: Sci-Fi Hangar** | `L78` 🟠 Blockout & Scale · `L79` 🟠 Panelled Walls & Beams · `L80` 🟠 Floor, Landing Pad & Lights · `L81` 🔴 The Dropship · `L82` 🟠 Greebles, Cables & Pipes · `L83` 🟣 Crew & Cargo · `L84` 🔴 Lighting & Atmosphere · `L85` 🟠 The Hero Shot |
+| **21 · Realism** | `L90` 🟣 Reading a Reference · `L91` 🟣 Photo Textures (PBR) · `L92` 🟠 Kitbashing with a Modular Kit · `L93` 🟠 People with MPFB |
+| **22 · Project: The Workshop** | `L94` 🟠 Plan the Shot · `L95` 🟠 The Room · `L96` 🔴 The Workbench · `L97` 🔴 The Bicycle · `L98` 🔴 Small Things & Story · `L99` 🔴 Surfaces & Wear · `L100` 🔴 Light & Air · `L101` 🔴 Life, Camera & Your Detail Pass |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
@@ -242,6 +245,33 @@ An eight-chapter detailed environment that puts the Detail Modeling lessons to w
 | `L84` Lighting & Atmosphere | Sunlight through the door, light strips, spotlights, haze | Motivated lighting, god rays, warm vs cool |
 | `L85` The Hero Shot | The final render | Low heroic angles, depth of field, glare, lens distortion |
 
+## 📷 Realism & Project: The Workshop
+
+Realistic detail comes from a method, not from modelling everything at once: plan the shot, decide where the
+detail goes, then build in passes from the room's big shapes down to the dust in the air. The Realism track
+teaches the core skills (references, photo textures, kitbashing, people), and the Workshop project puts them
+together in an original scene: a bicycle-repair workshop in low afternoon sun, with the workbench and a bike on
+its repair stand as the hero. All assets are free and CC0: download buttons in the lessons fetch them from
+[Poly Haven](https://polyhaven.com) and the [MakeHuman](https://www.makehumancommunity.org/) community, and
+people are made with the free [MPFB](https://extensions.blender.org/add-ons/mpfb/) extension.
+
+> Downloads need **Edit › Preferences › System › Network › Allow Online Access**. Assets are cached, so each
+> one downloads only once. See [CREDITS.md](CREDITS.md) for every asset and its author.
+
+| Chapter (pass) | You build | You learn |
+|---|---|---|
+| `L94` Plan the Shot | A reference board, detail zones, an interior blockout, a camera composed on the hero | Detail budgets, composition, real-world scale |
+| `L95` The Room | Thick walls, a window cut with a Boolean, a steel factory window, ceiling beams | Booleans, glass that lets sun through, proportion checks |
+| `L96` The Workbench | Bench, drawers with an Array, bevels, a pegboard | Primary vs secondary forms, detail made in the shader |
+| `L97` The Bicycle | Wheels with arrayed spokes, a curve-tube frame, drivetrain, a repair stand | Object-offset arrays, tubes from curves, re-use |
+| `L98` Small Things & Story | Scanned tools and supplies, a Geometry Nodes tray of nuts, furniture | Placement, scattering, environmental storytelling |
+| `L99` Surfaces & Wear | Photo-textured floor, walls and wood, oil stains, chipped paint, dust | Noise masks, Pointiness wear, dust from normals |
+| `L100` Light & Air | Low sun through the window, sky fill, tungsten practicals, sunbeams, dust motes | Sun and sky, volumetric beams, warm vs cool |
+| `L101` Life, Camera & Your Detail Pass | A mechanic, depth of field, white balance, a grade, the final render | Placing a person, interior render settings, a detail pass |
+
+Show Me gives you a working starting point at each step. The finished image depends on your own detail pass
+against your reference board, as it does for professional artists.
+
 ## 🗺️ Roadmap
 
 The goal was a complete Blender education, from first steps to graduate-level specialisms. Every stage
@@ -256,7 +286,8 @@ below is now built.
 | ✅ **Detail Modeling** | `L73`–`L77`: hard-surface panels, greebles, human base mesh, vehicle from blueprints, cables |
 | ✅ **Project: Sci-Fi Hangar** | `L78`–`L85`: a detailed environment with a dropship, crew, machinery and god-ray lighting |
 | ✅ **Year 3 bonus chapters** | `L86`–`L87` Natural World: detailed trees, rocks & grass · `L88`–`L89` City Block: facade detail, street life |
-| 🚧 **Next** | **Realism**: photographic CC0 textures, HDRIs and scanned assets from Poly Haven, and a photoreal rainy neon-alley project |
+| ✅ **Realism** | `L90`–`L93`: references, photo textures, kitbashing a modular kit, people with MPFB |
+| ✅ **Project: The Workshop** | `L94`–`L101`: the final project, an original interior built in detail passes, ending in your own detail pass |
 | 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.

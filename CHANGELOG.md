@@ -6,6 +6,19 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
 
 ### Added
 
+- **Realism** (`L90`–`L93`): reading a reference, photographic PBR textures with Node Wrangler and a wet
+  clear-coat, kitbashing Poly Haven's modular facade kit on a 3 m grid, and people with MPFB plus the CC0
+  MakeHuman clothes packs.
+- **Project: The Workshop** (`L94`–`L101`): the final project, an original bicycle-repair workshop in afternoon
+  sun, built in detail passes: planning detail zones and a blockout; the room with thick walls, a Boolean-cut
+  factory window and ceiling beams; a hero workbench (Array drawers, bevels, a pegboard whose holes are made in
+  the shader); a bicycle (spokes from an Array with an Object Offset, curve tubes) on a repair stand; scanned
+  tools and supplies and a Geometry Nodes tray of nuts; photo textures with oil stains, chipped paint from
+  Pointiness and dust from the surface normal; sun, sky, practical lights, sunbeams through dusty air and dust
+  motes; then a mechanic made with MPFB, white balance, a grade and the learner's own detail pass. Show Me
+  gives a working starting point; the final detail is the learner's.
+- **Download buttons in steps** (`Step.actions`): lessons can fetch free CC0 assets (Poly Haven, MakeHuman
+  packs) on request. Downloads only happen with Blender's *Allow Online Access* on, and are cached.
 - **Detail Modeling** (`L73`–`L77`): hard-surface panelling, greebles & kitbashing, a human base mesh with the
   Skin modifier, a hover car from code-drawn blueprints, and cables & pipes.
 - **Project: Sci-Fi Hangar** (`L78`–`L85`): a detailed eight-chapter environment with panelled walls, a landing

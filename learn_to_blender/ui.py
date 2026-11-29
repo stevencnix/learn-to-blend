@@ -237,6 +237,33 @@ class LTB_OT_copy_text(bpy.types.Operator):
         return {'FINISHED'}
 
 
+class LTB_OT_step_action(bpy.types.Operator):
+    """Run this step's helper (for example, download the free assets it needs)"""
+    bl_idname = "ltb.step_action"
+    bl_label = "Step Action"
+    bl_options = {'REGISTER', 'UNDO'}
+
+    index: IntProperty()
+
+    def execute(self, context):
+        s = engine.get()
+        if not s or self.index >= len(s.step.actions):
+            return {'CANCELLED'}
+        label, fn = s.step.actions[self.index]
+        context.window.cursor_set('WAIT')
+        try:
+            with s.override():
+                fn(s)
+        except Exception as e:
+            self.report({'ERROR'}, f"{label}: {e}")
+            return {'CANCELLED'}
+        finally:
+            context.window.cursor_set('DEFAULT')
+        self.report({'INFO'}, f"Done: {label}")
+        engine.tag_redraw()
+        return {'FINISHED'}
+
+
 class LTB_OT_ref(bpy.types.Operator):
     """Change how the reference model is shown"""
     bl_idname = "ltb.ref"
@@ -463,6 +490,8 @@ def draw_step(layout, context, compact=False):
             else:
                 row.label(text=label, icon='CHECKMARK' if done else 'RADIOBUT_OFF')
         cb.label(text="Ticked boxes are yours to judge; the others are checked for you.", icon='INFO')
+    for i, (label, _fn) in enumerate(st.actions):
+        box.operator("ltb.step_action", text=label, icon='IMPORT').index = i
     if st.copy:
         label, fn = st.copy
         try:
@@ -622,7 +651,7 @@ def _make_panels(space, full):
 classes = [
     LTB_OT_start, LTB_OT_next, LTB_OT_prev, LTB_OT_skip, LTB_OT_show_me, LTB_OT_restart_step, LTB_OT_fix_mode, LTB_OT_tick,
     LTB_OT_goto, LTB_OT_exit, LTB_OT_next_lesson, LTB_OT_toggle_hint, LTB_OT_ref, LTB_OT_frame,
-    LTB_OT_switch_workspace, LTB_OT_copy_text, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
+    LTB_OT_switch_workspace, LTB_OT_copy_text, LTB_OT_step_action, LTB_OT_toggle_track, LTB_OT_reset_progress, LTB_OT_mark_done,
 ]
 classes += _make_panels('VIEW_3D', True)
 for _sp in ('NODE_EDITOR', 'IMAGE_EDITOR', 'SEQUENCE_EDITOR', 'TEXT_EDITOR', 'GRAPH_EDITOR',

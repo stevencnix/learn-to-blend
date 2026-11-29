@@ -24,6 +24,55 @@ by the [Blender Foundation](https://www.blender.org/) and contributors, under Bl
 The same applies to the **Rigify** add-on (lessons **L66–L67**) and the **glTF** and **USD** exporters
 (**L70**): they ship with Blender, and the lessons only switch them on and use them.
 
+## Downloaded assets (Realism and The Workshop)
+
+None of these files are stored in this repository. The lessons download them on demand, from the original
+source, into the extension's cache folder, and only when the learner has turned on Blender's
+*Allow Online Access* preference (or clicks a Download button in the lesson).
+
+**Poly Haven** ([polyhaven.com](https://polyhaven.com), [CC0](https://polyhaven.com/license)):
+
+| Asset | Type | Author | License | Used in |
+|---|---|---|---|---|
+| [Worn Asphalt](https://polyhaven.com/a/worn_asphalt) | texture | Amal Kumar | CC0 | L91 |
+| [Modular Urban Apartments Facade](https://polyhaven.com/a/modular_urban_apartments_facade) | model kit | James Ray Cock | CC0 | L92 |
+| [Garage Floor](https://polyhaven.com/a/garage_floor) | texture | Jenelle van Heerden | CC0 | L99 |
+| [Whitewashed Brick](https://polyhaven.com/a/whitewashed_brick) | texture | Charlotte Baglioni | CC0 | L99 |
+| [Worn Planks](https://polyhaven.com/a/worn_planks) | texture | Dimitrios Savva | CC0 | L99 |
+| [Bench Vice 01](https://polyhaven.com/a/bench_vice_01) | model | Yann Kervran, Antanas Kep | CC0 | L98 |
+| [Small Oil Can 01](https://polyhaven.com/a/small_oil_can_01) | model | Raven van de Werken | CC0 | L98 |
+| [Lubricant Spray](https://polyhaven.com/a/lubricant_spray) | model | James Ray Cock | CC0 | L98 |
+| [Measuring Tape 01](https://polyhaven.com/a/measuring_tape_01) | model | Kuutti Siitonen | CC0 | L98 |
+| [Cleaner Tin 01](https://polyhaven.com/a/cleaner_tin_01) | model | Tom Phillips | CC0 | L98 |
+| [Retro Multimeter](https://polyhaven.com/a/retro_multimeter) | model | elli moeller | CC0 | L98 |
+| [Can Rusted](https://polyhaven.com/a/can_rusted) | model | Rahul Chaudhary | CC0 | L98 |
+| [Adjustable Wrench](https://polyhaven.com/a/adjustable_wrench) | model | Mateusz Sadek | CC0 | L98 |
+| [Combination Wrench](https://polyhaven.com/a/combination_wrench) | model | BKS | CC0 | L98 |
+| [Pliers](https://polyhaven.com/a/pliers) | model | PierreB3D | CC0 | L98 |
+| [Flathead Screwdriver](https://polyhaven.com/a/flathead_screwdriver) | model | Dylan Detwiller | CC0 | L98 |
+| [Ratchet Wrench](https://polyhaven.com/a/ratchet_wrench) | model | John Hutcheson | CC0 | L98 |
+| [Cross Pein Hammer](https://polyhaven.com/a/cross_pein_hammer) | model | Tics | CC0 | L98 |
+| [Steel Frame Shelves 01](https://polyhaven.com/a/steel_frame_shelves_01) | model | James Ray Cock | CC0 | L98 |
+| [Metal Tool Chest](https://polyhaven.com/a/metal_tool_chest) | model | Yann Kervran, John Hutcheson | CC0 | L98 |
+| [Old Tyre](https://polyhaven.com/a/old_tyre) | model | MP | CC0 | L98 |
+| [Rusted Wheel Rim 01](https://polyhaven.com/a/rusted_wheel_rim_01) | model | John Hutcheson | CC0 | L98 |
+| [Tire Pump](https://polyhaven.com/a/tire_pump) | model | Garrison Gager | CC0 | L98 |
+| [Cardboard Box 01](https://polyhaven.com/a/cardboard_box_01) | model | Rahul Chaudhary | CC0 | L98 |
+| [Metal Jerrycan](https://polyhaven.com/a/metal_jerrycan) | model | Sean Buckley | CC0 | L98 |
+| [Wooden Crate 01](https://polyhaven.com/a/wooden_crate_01) | model | James Ray Cock | CC0 | L98 |
+| [Plastic Crate 01](https://polyhaven.com/a/plastic_crate_01) | model | PierreB3D | CC0 | L98 |
+| [Hanging Industrial Lamp](https://polyhaven.com/a/hanging_industrial_lamp) | model | Kuutti Siitonen | CC0 | L98 |
+| [Wall Clock](https://polyhaven.com/a/wall_clock) | model | PierreB3D | CC0 | L98 |
+| [Wooden Stool 01](https://polyhaven.com/a/wooden_stool_01) | model | Kuutti Siitonen | CC0 | L98 |
+
+**MakeHuman community asset packs** ([makehumancommunity.org](https://www.makehumancommunity.org/), CC0
+versions): `makehuman_system_assets`, `shirts01`, `pants01`, `suits01`, `hair01`. Bodies, skins, hair and
+clothes for MPFB, used in **L93** and **L101**. The lessons download only the `_cc0` zips.
+
+**MPFB (MakeHuman Plugin For Blender)** by Joel Palmius and the MakeHuman team (GPL-3.0). The learner installs
+it themselves from Blender's *Get Extensions*; Learn to Blender calls its public services to create, dress and
+rig people. It is not bundled.
+
 ## Inspiration
 
 | Work | Author | How it is used |

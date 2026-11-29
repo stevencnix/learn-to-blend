@@ -892,7 +892,7 @@ L68  Fire, Smoke & Liquid (Mantaflow)
       L68S4    More detail
       L68S5    Glowing flames
       L68S6    A splash of water
-      L68S7    Liquid detailBlender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+      L68S7    Liquid detail
       L68S8    Bake before you render
       L68S9    Lesson complete!
 L69  Render Passes, View Layers & Light Linking
@@ -1059,5 +1059,126 @@ L85  Hangar 8 · The Hero Shot
       L85S7    Render it
       L85S8    Push it further
       L85S9    Lesson complete!
+```
+
+## 21 · Realism (L90–L93)
+
+The professional workflow for believable renders: reading a reference, photo textures (PBR), kitbashing a modular kit, and people with MPFB - all with free CC0 assets.
+
+```text
+L90  Reading a Reference
+      L90S1    About this lesson
+      L90S2    Collect references
+      L90S3    Put it in the viewport
+      L90S4    Take it apart
+      L90S5    Match the camera
+      L90S6    Rules of realism
+      L90S7    Lesson complete!
+L91  Photo Textures (PBR)
+      L91S1    About this lesson
+      L91S2    Allow downloads
+      L91S3    Download a texture set
+      L91S4    One-key material
+      L91S5    Real-world scale
+      L91S6    Make it wet
+      L91S7    Texture tips
+      L91S8    Lesson complete!
+L92  Kitbashing with a Modular Kit
+      L92S1    About this lesson
+      L92S2    Get the kit
+      L92S3    Snap to the grid
+      L92S4    Build a wall
+      L92S5    Fill the openings
+      L92S6    Trim
+      L92S7    A reusable building
+      L92S8    Kitbashing well
+      L92S9    Lesson complete!
+L93  People with MPFB
+      L93S1    About this lesson
+      L93S2    Install MPFB
+      L93S3    Clothes and hair
+      L93S4    Create a person
+      L93S5    Dress them
+      L93S6    Add a rig
+      L93S7    A walking pose
+      L93S8    Crowds
+      L93S9    Lesson complete!
+```
+
+## 22 · Project: The Workshop (L94–L101)
+
+The final eight-chapter project: an original bicycle-repair workshop in afternoon sun, built in detail passes - plan and blockout, the room, a hero workbench and bicycle, small things and story, surfaces and wear, sunbeams through dusty air, and your own detail pass.Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+```text
+L94  The Workshop 1 · Plan the Shot
+      L94S1    About this lesson
+      L94S2    A reference board
+      L94S3    Plan your detail zones
+      L94S4    A Structure collection
+      L94S5    Floor and walls
+      L94S6    The hero blocks
+      L94S7    Compose on the hero
+      L94S8    Save the project
+      L94S9    Lesson complete!
+L95  The Workshop 2 · Pass 1: The Room
+      L95S1    About this lesson
+      L95S2    The shell
+      L95S3    Cut the window
+      L95S4    A steel factory window
+      L95S5    Ceiling beams
+      L95S6    Hide the blockout
+      L95S7    The proportion check
+      L95S8    Lesson complete!
+L96  The Workshop 3 · Pass 2: The Workbench
+      L96S1    About this lesson
+      L96S2    A Workbench collection
+      L96S3    The bench
+      L96S4    Drawers with an Array
+      L96S5    Bevel everything
+      L96S6    A pegboard in the shader
+      L96S7    Lesson complete!
+L97  The Workshop 4 · Pass 2: The Bicycle
+      L97S1    About this lesson
+      L97S2    A Bicycle collection
+      L97S3    One wheel
+      L97S4    The second wheel
+      L97S5    The frame
+      L97S6    Saddle, bars and drivetrain
+      L97S7    The repair stand
+      L97S8    Lesson complete!
+L98  The Workshop 5 · Pass 3: Small Things & Story
+      L98S1    About this lesson
+      L98S2    On the bench
+      L98S3    Tools on the pegboard
+      L98S4    A tray of nuts
+      L98S5    Furnish the room
+      L98S6    Tell a story
+      L98S7    Lesson complete!
+L99  The Workshop 6 · Pass 4: Surfaces & Wear
+      L99S1    About this lesson
+      L99S2    Download the textures
+      L99S3    Photographic materials
+      L99S4    Oil under the bike
+      L99S5    Chipped paint
+      L99S6    Dust on the bench
+      L99S7    Where wear goes
+      L99S8    Lesson complete!
+L100 The Workshop 7 · Pass 5: Light & Air
+      L100S1   About this lesson
+      L100S2   The afternoon sun
+      L100S3   The sky
+      L100S4   Practical lights
+      L100S5   Dusty air
+      L100S6   Dust motes
+      L100S7   Lesson complete!
+L101 The Workshop 8 · Pass 6: Life, Camera & Your Detail Pass
+      L101S1   About this lesson
+      L101S2   The mechanic
+      L101S3   Focus on the hero
+      L101S4   The grade
+      L101S5   Interior render settings
+      L101S6   Your detail pass
+      L101S7   Render the final
+      L101S8   Lesson complete!
 ```
 

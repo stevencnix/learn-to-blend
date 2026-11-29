@@ -63,9 +63,9 @@
 
     <g font-size="16" font-weight="600">
       <rect x="423" y="236" width="120" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
-      <text x="483" y="258" text-anchor="middle" fill="#ffb35c">89 lessons</text>
+      <text x="483" y="258" text-anchor="middle" fill="#ffb35c">101 lessons</text>
       <rect x="555" y="236" width="110" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
-      <text x="610" y="258" text-anchor="middle" fill="#ffb35c">20 tracks</text>
+      <text x="610" y="258" text-anchor="middle" fill="#ffb35c">22 tracks</text>
       <rect x="677" y="236" width="212" height="34" rx="17" fill="#ff9e28" fill-opacity="0.14" stroke="#ff9e28" stroke-opacity="0.6"/>
       <text x="783" y="258" text-anchor="middle" fill="#ffb35c">Beginner → Graduate</text>
       <rect x="901" y="236" width="150" height="34" rx="17" fill="#5aa9ff" fill-opacity="0.12" stroke="#5aa9ff" stroke-opacity="0.55"/>

@@ -40,6 +40,11 @@ TRACKS = [
           "a human base mesh, a vehicle from blueprints, and cables & pipes."),
     Track(20, "Project: Sci-Fi Hangar", "An eight-chapter detailed environment: panelled walls, a landing pad, "
           "a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot."),
+    Track(21, "Realism", "The professional workflow for believable renders: reading a reference, photo "
+          "textures (PBR), kitbashing a modular kit, and people with MPFB - all with free CC0 assets."),
+    Track(22, "Project: The Workshop", "The final eight-chapter project: an original bicycle-repair workshop in "
+          "afternoon sun, built in detail passes - plan and blockout, the room, a hero workbench and bicycle, small "
+          "things and story, surfaces and wear, sunbeams through dusty air, and your own detail pass."),
 ]
 
 _MODULES = [
@@ -55,6 +60,8 @@ _MODULES = [
     "d_detail",
     "p05_hangar",
     "x_upgrades",
+    "r_realism",
+    "p06_workshop",
 ]
 
 ALL = []
