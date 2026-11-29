@@ -260,3 +260,14 @@ def install_makehuman_packs():
         with zipfile.ZipFile(z) as f:
             f.extractall(dest)
     return dest
+
+
+# ---------------------------------------------------------------------------
+# HDRIs
+# ---------------------------------------------------------------------------
+
+def hdri_file(asset_id, res="1k"):
+    """Download a Poly Haven HDRI (.hdr) and return its path."""
+    files = _json("files", asset_id)
+    f = files["hdri"][res]["hdr"]
+    return _fetch(f["url"], os.path.join(cache_dir(asset_id, res), os.path.basename(f["url"])))

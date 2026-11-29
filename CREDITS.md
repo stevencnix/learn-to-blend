@@ -24,7 +24,7 @@ by the [Blender Foundation](https://www.blender.org/) and contributors, under Bl
 The same applies to the **Rigify** add-on (lessons **L66–L67**) and the **glTF** and **USD** exporters
 (**L70**): they ship with Blender, and the lessons only switch them on and use them.
 
-## Downloaded assets (Realism and The Workshop)
+## Downloaded assets
 
 None of these files are stored in this repository. The lessons download them on demand, from the original
 source, into the extension's cache folder, and only when the learner has turned on Blender's
@@ -34,6 +34,7 @@ source, into the extension's cache folder, and only when the learner has turned 
 
 | Asset | Type | Author | License | Used in |
 |---|---|---|---|---|
+| [Kloofendal 48d Partly Cloudy (Pure Sky)](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) | HDRI | Greg Zaal, Jarod Guest | CC0 | L102 |
 | [Worn Asphalt](https://polyhaven.com/a/worn_asphalt) | texture | Amal Kumar | CC0 | L91 |
 | [Modular Urban Apartments Facade](https://polyhaven.com/a/modular_urban_apartments_facade) | model kit | James Ray Cock | CC0 | L92 |
 | [Garage Floor](https://polyhaven.com/a/garage_floor) | texture | Jenelle van Heerden | CC0 | L99 |

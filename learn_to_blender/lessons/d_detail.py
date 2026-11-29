@@ -12,7 +12,7 @@ from mathutils import Matrix
 from ._common import *
 from .p01_subway import ensure_coll, in_coll
 
-TRACK = "Detail Modeling"
+TRACK = "Year 2: Detail Modeling"
 
 
 def _stage(s, cam, target, floor=10.0, energy=3.0, engine_name='BLENDER_EEVEE', world=(0.05, 0.05, 0.06)):
@@ -798,7 +798,7 @@ The blocks melt into a smooth mannequin.""",
              solve=solve_smooth_body),
         Step("Where it goes next", """• Apply the modifiers (Object > Apply > Visual Geometry to Mesh) and sculpt
 muscles, face and clothes folds (Track 8: Sculpting)
-• Retopologise for animation (L28), rig with Rigify (L66)
+• Retopologise for animation (L28), later, rig it with Rigify (Graduate, L66)
 • As-is it's a great background person: duplicate, pose with Proportional Editing, and scatter in
 scenes. The Sci-Fi Hangar project does just that."""),
     ],

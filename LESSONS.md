@@ -207,9 +207,9 @@ L14  UV Unwrapping & Image Textures
       L14S8    Lesson complete!
 ```
 
-## 5 · Lighting, Camera & Rendering (L15–L16)
+## 5 · Lighting, Camera & Rendering (L15–L16, L102–L103)
 
-Light a scene, frame a shot and render it with EEVEE or Cycles.
+Light a scene, frame a shot and render it with EEVEE or Cycles: three-point lighting, the camera, HDRI worlds, and every light type.
 
 ```text
 L15  Three-Point Lighting
@@ -235,6 +235,24 @@ L16  Camera & Rendering
       L16S8    Samples & denoising
       L16S9    Render!
       L16S10   Lesson complete!
+L102 Lighting with an HDRI
+      L102S1   About this lesson
+      L102S2   Download an HDRI
+      L102S3   Light the world with it
+      L102S4   Turn the sun
+      L102S5   Set the brightness
+      L102S6   Keep the light, hide the sky
+      L102S7   HDRI tips
+      L102S8   Lesson complete!
+L103 Light Types & Soft Shadows
+      L103S1   About this lesson
+      L103S2   A point light
+      L103S3   Bigger light, softer shadow
+      L103S4   A spot light
+      L103S5   The sun
+      L103S6   Warm and cool
+      L103S7   Light types recap
+      L103S8   Lesson complete!
 ```
 
 ## 6 · Animation (L17–L18)
@@ -267,9 +285,9 @@ L18  Constraints: A Camera Fly-Around
       L18S10   Lesson complete!
 ```
 
-## 7 · Rigging (L19)
+## 7 · Rigging (L19, L104)
 
-Armatures, skinning and posing.
+Armatures, skinning and posing: an organic rig with weights and IK, and a mechanical rig with bone parenting and joint limits.
 
 ```text
 L19  Armatures: Rig a Bendy Tube
@@ -284,11 +302,20 @@ L19  Armatures: Rig a Bendy Tube
       L19S9    See the weights
       L19S10   Rigging essentials
       L19S11   Lesson complete!
+L104 Rig a Desk Lamp: Bone Parenting & Limits
+      L104S1   About this lesson
+      L104S2   Add an armature
+      L104S3   Bones at the joints
+      L104S4   Parent parts to bones
+      L104S5   Pose the lamp
+      L104S6   Limit the joints
+      L104S7   Two kinds of rig
+      L104S8   Lesson complete!
 ```
 
-## 8 · Sculpting (L20)
+## 8 · Sculpting (L20, L105)
 
-Shape digital clay with brushes, remeshing and symmetry.
+Shape digital clay: the main brushes, remeshing and symmetry, then forms with Clay Strips, Snake Hook, Crease, Face Sets and Dynamic Topology.
 
 ```text
 L20  Sculpting Basics
@@ -304,6 +331,15 @@ L20  Sculpting Basics
       L20S10   Multiresolution for detail
       L20S11   Brushes to explore
       L20S12   Lesson complete!
+L105 Sculpting Forms: A Horned Creature
+      L105S1   About this lesson
+      L105S2   Block in with Clay Strips
+      L105S3   Pull out horns with Snake Hook
+      L105S4   Cut lines with Crease
+      L105S5   Organise with Face Sets
+      L105S6   Detail where you need it: Dynamic Topology
+      L105S7   The sculptor's order
+      L105S8   Lesson complete!
 ```
 
 ## 9 · Curves & Procedural (L21–L23)
@@ -454,7 +490,7 @@ L32  Python Scripting
       L32S8    Lesson complete!
 ```
 
-## 13 · Project: Subway Station (L33–L40)
+## 13 · Year 1: Project · Subway Station (L33–L40)
 
 An eight-chapter environment build: blockout, modular kit, track, props as assets, materials, lighting, set dressing and the final render - all in one scene.
 
@@ -644,9 +680,67 @@ L47  Link, Append & Library Overrides
       L47S9    Lesson complete!
 ```
 
-## 15 · Year 3: Project · Natural World (L48–L53, L86–L87)
+## 15 · Year 2: Detail Modeling (L73–L77)
 
-A six-chapter mountain lake valley: terrain, slope and height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot.
+Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, a human base mesh, a vehicle from blueprints, and cables & pipes.
+
+```text
+L73  Hard-Surface Detail: A Sci-Fi Hull Panel
+      L73S1    About this lesson
+      L73S2    Cut it into panels
+      L73S3    Panel seams
+      L73S4    A hatch
+      L73S5    Bolts in every corner
+      L73S6    Catch the light
+      L73S7    Clean shading
+      L73S8    Two-tone paint
+      L73S9    Hard-surface rules
+      L73S10   Lesson complete!
+L74  Greebles & Kitbashing
+      L74S1    About this lesson
+      L74S2    A Greebles collection
+      L74S3    Model three greebles
+      L74S4    Scatter them
+      L74S5    Lie flat on every face
+      L74S6    Hide the kit
+      L74S7    Kitbashing well
+      L74S8    Lesson complete!
+L75  A Human Base Mesh with the Skin Modifier
+      L75S1    About this lesson
+      L75S2    A single vertex
+      L75S3    The spine
+      L75S4    Mirror it
+      L75S5    Arms and legs
+      L75S6    Skin it
+      L75S7    Shape the body
+      L75S8    Smooth it
+      L75S9    Where it goes next
+      L75S10   Lesson complete!
+L76  A Vehicle from Blueprints: Hover Car
+      L76S1    About this lesson
+      L76S2    Read the blueprints
+      L76S3    Block it out
+      L76S4    Shape the profile
+      L76S5    Mirror it
+      L76S6    Paint and glass
+      L76S7    Hover pods
+      L76S8    Smooth bodywork
+      L76S9    Headlights
+      L76S10   Polish ideas
+      L76S11   Lesson complete!
+L77  Cables, Pipes & Hoses
+      L77S1    About this lesson
+      L77S2    Hang a cable
+      L77S3    Give it thickness
+      L77S4    A bundle
+      L77S5    A pipe with clamps
+      L77S6    More cable tricks
+      L77S7    Lesson complete!
+```
+
+## 16 · Year 3: Project · Natural World (L48–L53, L86–L87)
+
+An eight-chapter mountain lake valley: terrain, slope and height materials, water, a Geometry Nodes forest, a physical sky with haze, the landscape shot, then detailed branching trees, rocks and grass.
 
 ```text
 L48  Nature 1 · Terrain
@@ -721,9 +815,9 @@ L87  Nature 8 · Rocks & Grass
       L87S5    Lesson complete!
 ```
 
-## 16 · Year 3: Project · City Block (L54–L59, L88–L89)
+## 17 · Year 3: Project · City Block (L54–L59, L88–L89)
 
-A six-chapter night street: real street dimensions, a modular building kit, a Geometry Nodes building generator, street details, night lighting and the shot.
+An eight-chapter night street: real street dimensions, a modular building kit, a Geometry Nodes building generator, street details, night lighting, the shot, then facade detail and street life.
 
 ```text
 L54  City 1 · Street Layout
@@ -801,7 +895,7 @@ L89  City 8 · Street Life
       L89S8    Lesson complete!
 ```
 
-## 17 · Year 3: Project · Stylised World (L60–L64)
+## 18 · Year 3: Project · Stylised World (L60–L64)
 
 A five-chapter toon island diorama: chunky modelling, cel shading with Shader to RGB, inverted-hull outlines, a stylised sky and sea, an orthographic shot.
 
@@ -849,144 +943,7 @@ L64  Stylised 5 · The Diorama Shot
       L64S7    Lesson complete!
 ```
 
-## 18 · Graduate: Specialisms (L65–L72)
-
-Advanced, standalone topics: simulation nodes, Rigify characters, a walk cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and a capstone.
-
-```text
-L65  Simulation Nodes: Falling Snow
-      L65S1    About this lesson
-      L65S2    Geometry Nodes on the cloud
-      L65S3    A Simulation Zone
-      L65S4    Gravity
-      L65S5    A breeze
-      L65S6    Settle on the ground
-      L65S7    Show the flakes
-      L65S8    Bake it
-      L65S9    Lesson complete!
-L66  Character Rig with Rigify
-      L66S1    About this lesson
-      L66S2    Turn on Rigify
-      L66S3    Add the meta-rig
-      L66S4    Fit the bones
-      L66S5    Generate the rig
-      L66S6    Bind the hero
-      L66S7    Hide the meta-rig
-      L66S8    Pose: a crouch
-      L66S9    Rig controls
-      L66S10   Lesson complete!
-L67  A Walk Cycle
-      L67S1    About this lesson
-      L67S2    Contact pose (frame 1)
-      L67S3    The other contact (frame 13)
-      L67S4    Close the loop (frame 25)
-      L67S5    Passing poses (frames 7 and 19)
-      L67S6    Bob the body
-      L67S7    Loop it forever
-      L67S8    Polish
-      L67S9    Lesson complete!
-L68  Fire, Smoke & Liquid (Mantaflow)
-      L68S1    About this lesson
-      L68S2    Quick Smoke
-      L68S3    Make it fire
-      L68S4    More detail
-      L68S5    Glowing flames
-      L68S6    A splash of water
-      L68S7    Liquid detail
-      L68S8    Bake before you render
-      L68S9    Lesson complete!
-L69  Render Passes, View Layers & Light Linking
-      L69S1    About this lesson
-      L69S2    Turn on passes
-      L69S3    Set the mist range
-      L69S4    Light linking
-      L69S5    Multilayer EXR
-      L69S6    A background view layer
-      L69S7    Fog from the mist pass
-      L69S8    Lesson complete!
-L70  Game Export: glTF & USD
-      L70S1    About this lesson
-      L70S2    Apply transforms
-      L70S3    Name it properly
-      L70S4    Export glTF
-      L70S5    Export USD
-      L70S6    Export checklist
-      L70S7    Lesson complete!
-L71  Write Your Own Add-on
-      L71S1    About this lesson
-      L71S2    Open the Scripting workspace
-      L71S3    Write the operator
-      L71S4    Run it
-      L71S5    Use your tool
-      L71S6    Make it an extension
-      L71S7    Where to learn more
-      L71S8    Lesson complete!
-L72  Capstone: Your Own Scene
-      L72S1    About this lesson
-      L72S2    The brief
-      L72S3    Build your scene
-      L72S4    Lesson complete!
-```
-
-## 19 · Detail Modeling (L73–L77)
-
-Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, a human base mesh, a vehicle from blueprints, and cables & pipes.
-
-```text
-L73  Hard-Surface Detail: A Sci-Fi Hull Panel
-      L73S1    About this lesson
-      L73S2    Cut it into panels
-      L73S3    Panel seams
-      L73S4    A hatch
-      L73S5    Bolts in every corner
-      L73S6    Catch the light
-      L73S7    Clean shading
-      L73S8    Two-tone paint
-      L73S9    Hard-surface rules
-      L73S10   Lesson complete!
-L74  Greebles & Kitbashing
-      L74S1    About this lesson
-      L74S2    A Greebles collection
-      L74S3    Model three greebles
-      L74S4    Scatter them
-      L74S5    Lie flat on every face
-      L74S6    Hide the kit
-      L74S7    Kitbashing well
-      L74S8    Lesson complete!
-L75  A Human Base Mesh with the Skin Modifier
-      L75S1    About this lesson
-      L75S2    A single vertex
-      L75S3    The spine
-      L75S4    Mirror it
-      L75S5    Arms and legs
-      L75S6    Skin it
-      L75S7    Shape the body
-      L75S8    Smooth it
-      L75S9    Where it goes next
-      L75S10   Lesson complete!
-L76  A Vehicle from Blueprints: Hover Car
-      L76S1    About this lesson
-      L76S2    Read the blueprints
-      L76S3    Block it out
-      L76S4    Shape the profile
-      L76S5    Mirror it
-      L76S6    Paint and glass
-      L76S7    Hover pods
-      L76S8    Smooth bodywork
-      L76S9    Headlights
-      L76S10   Polish ideas
-      L76S11   Lesson complete!
-L77  Cables, Pipes & Hoses
-      L77S1    About this lesson
-      L77S2    Hang a cable
-      L77S3    Give it thickness
-      L77S4    A bundle
-      L77S5    A pipe with clamps
-      L77S6    More cable tricks
-      L77S7    Lesson complete!
-```
-
-## 20 · Project: Sci-Fi Hangar (L78–L85)
+## 19 · Year 3: Project · Sci-Fi Hangar (L78–L85)
 
 An eight-chapter detailed environment: panelled walls, a landing pad, a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot.
 
@@ -1061,9 +1018,9 @@ L85  Hangar 8 · The Hero Shot
       L85S9    Lesson complete!
 ```
 
-## 21 · Realism (L90–L93)
+## 20 · Year 4: Realism (L90–L93, L106)
 
-The professional workflow for believable renders: reading a reference, photo textures (PBR), kitbashing a modular kit, and people with MPFB - all with free CC0 assets.
+The professional workflow for believable renders: reading a reference, photo textures (PBR), kitbashing a modular kit, people with MPFB, and lighting an interior - all with free CC0 assets.
 
 ```text
 L90  Reading a Reference
@@ -1103,11 +1060,21 @@ L93  People with MPFB
       L93S7    A walking pose
       L93S8    Crowds
       L93S9    Lesson complete!
+L106 Lighting an Interior
+      L106S1   About this lesson
+      L106S2   Sun through the window
+      L106S3   The sky fills the room
+      L106S4   A light portal
+      L106S5   Expose like a camera
+      L106S6   White balance
+      L106S7   A practical lamp
+      L106S8   Interior rules
+      L106S9   Lesson complete!
 ```
 
-## 22 · Project: The Workshop (L94–L101)
+## 21 · Year 4: Project · The Workshop (L94–L101)
 
-The final eight-chapter project: an original bicycle-repair workshop in afternoon sun, built in detail passes - plan and blockout, the room, a hero workbench and bicycle, small things and story, surfaces and wear, sunbeams through dusty air, and your own detail pass.Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+An eight-chapter, original bicycle-repair workshop in afternoon sun, built in detail passes: plan and blockout, the room, a hero workbench and bicycle, small things and story, surfaces and wear, sunbeams through dusty air, and your own detail pass.
 
 ```text
 L94  The Workshop 1 · Plan the Shot
@@ -1128,8 +1095,8 @@ L95  The Workshop 2 · Pass 1: The Room
       L95S5    Ceiling beams
       L95S6    Hide the blockout
       L95S7    The proportion check
-      L95S8    Lesson complete!
-L96  The Workshop 3 · Pass 2: The Workbench
+      L95S8    Lesson complete!Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+L96  The Workshop 3 · Pass 2: The Hero Workbench
       L96S1    About this lesson
       L96S2    A Workbench collection
       L96S3    The bench
@@ -1137,7 +1104,7 @@ L96  The Workshop 3 · Pass 2: The Workbench
       L96S5    Bevel everything
       L96S6    A pegboard in the shader
       L96S7    Lesson complete!
-L97  The Workshop 4 · Pass 2: The Bicycle
+L97  The Workshop 4 · Pass 3: The Hero Bicycle
       L97S1    About this lesson
       L97S2    A Bicycle collection
       L97S3    One wheel
@@ -1146,7 +1113,7 @@ L97  The Workshop 4 · Pass 2: The Bicycle
       L97S6    Saddle, bars and drivetrain
       L97S7    The repair stand
       L97S8    Lesson complete!
-L98  The Workshop 5 · Pass 3: Small Things & Story
+L98  The Workshop 5 · Pass 4: Small Things & Story
       L98S1    About this lesson
       L98S2    On the bench
       L98S3    Tools on the pegboard
@@ -1154,7 +1121,7 @@ L98  The Workshop 5 · Pass 3: Small Things & Story
       L98S5    Furnish the room
       L98S6    Tell a story
       L98S7    Lesson complete!
-L99  The Workshop 6 · Pass 4: Surfaces & Wear
+L99  The Workshop 6 · Pass 5: Surfaces & Wear
       L99S1    About this lesson
       L99S2    Download the textures
       L99S3    Photographic materials
@@ -1163,7 +1130,7 @@ L99  The Workshop 6 · Pass 4: Surfaces & Wear
       L99S6    Dust on the bench
       L99S7    Where wear goes
       L99S8    Lesson complete!
-L100 The Workshop 7 · Pass 5: Light & Air
+L100 The Workshop 7 · Pass 6: Light & Air
       L100S1   About this lesson
       L100S2   The afternoon sun
       L100S3   The sky
@@ -1171,7 +1138,7 @@ L100 The Workshop 7 · Pass 5: Light & Air
       L100S5   Dusty air
       L100S6   Dust motes
       L100S7   Lesson complete!
-L101 The Workshop 8 · Pass 6: Life, Camera & Your Detail Pass
+L101 The Workshop 8 · Pass 7: Life, Camera & Your Detail Pass
       L101S1   About this lesson
       L101S2   The mechanic
       L101S3   Focus on the hero
@@ -1180,5 +1147,84 @@ L101 The Workshop 8 · Pass 6: Life, Camera & Your Detail Pass
       L101S6   Your detail pass
       L101S7   Render the final
       L101S8   Lesson complete!
+```
+
+## 22 · Graduate: Specialisms (L65–L72)
+
+Advanced, standalone topics: simulation nodes, Rigify characters, a walk cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and finally the capstone: a scene of your own.
+
+```text
+L65  Simulation Nodes: Falling Snow
+      L65S1    About this lesson
+      L65S2    Geometry Nodes on the cloud
+      L65S3    A Simulation Zone
+      L65S4    Gravity
+      L65S5    A breeze
+      L65S6    Settle on the ground
+      L65S7    Show the flakes
+      L65S8    Bake it
+      L65S9    Lesson complete!
+L66  Character Rig with Rigify
+      L66S1    About this lesson
+      L66S2    Turn on Rigify
+      L66S3    Add the meta-rig
+      L66S4    Fit the bones
+      L66S5    Generate the rig
+      L66S6    Bind the hero
+      L66S7    Hide the meta-rig
+      L66S8    Pose: a crouch
+      L66S9    Rig controls
+      L66S10   Lesson complete!
+L67  A Walk Cycle
+      L67S1    About this lesson
+      L67S2    Contact pose (frame 1)
+      L67S3    The other contact (frame 13)
+      L67S4    Close the loop (frame 25)
+      L67S5    Passing poses (frames 7 and 19)
+      L67S6    Bob the body
+      L67S7    Loop it forever
+      L67S8    Polish
+      L67S9    Lesson complete!
+L68  Fire, Smoke & Liquid (Mantaflow)
+      L68S1    About this lesson
+      L68S2    Quick Smoke
+      L68S3    Make it fire
+      L68S4    More detail
+      L68S5    Glowing flames
+      L68S6    A splash of water
+      L68S7    Liquid detail
+      L68S8    Bake before you render
+      L68S9    Lesson complete!
+L69  Render Passes, View Layers & Light Linking
+      L69S1    About this lesson
+      L69S2    Turn on passes
+      L69S3    Set the mist range
+      L69S4    Light linking
+      L69S5    Multilayer EXR
+      L69S6    A background view layer
+      L69S7    Fog from the mist pass
+      L69S8    Lesson complete!
+L70  Game Export: glTF & USD
+      L70S1    About this lesson
+      L70S2    Apply transforms
+      L70S3    Name it properly
+      L70S4    Export glTF
+      L70S5    Export USD
+      L70S6    Export checklist
+      L70S7    Lesson complete!
+L71  Write Your Own Add-on
+      L71S1    About this lesson
+      L71S2    Open the Scripting workspace
+      L71S3    Write the operator
+      L71S4    Run it
+      L71S5    Use your tool
+      L71S6    Make it an extension
+      L71S7    Where to learn more
+      L71S8    Lesson complete!
+L72  Capstone: Your Own Scene
+      L72S1    About this lesson
+      L72S2    The brief
+      L72S3    Build your scene
+      L72S4    Lesson complete!
 ```
 

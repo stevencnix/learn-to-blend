@@ -9,7 +9,7 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
 - **Realism** (`L90`–`L93`): reading a reference, photographic PBR textures with Node Wrangler and a wet
   clear-coat, kitbashing Poly Haven's modular facade kit on a 3 m grid, and people with MPFB plus the CC0
   MakeHuman clothes packs.
-- **Project: The Workshop** (`L94`–`L101`): the final project, an original bicycle-repair workshop in afternoon
+- **Project: The Workshop** (`L94`–`L101`): Year 4's project, an original bicycle-repair workshop in afternoon
   sun, built in detail passes: planning detail zones and a blockout; the room with thick walls, a Boolean-cut
   factory window and ceiling beams; a hero workbench (Array drawers, bevels, a pegboard whose holes are made in
   the shader); a bicycle (spokes from an Array with an Object Offset, curve tubes) on a repair stand; scanned
@@ -28,6 +28,25 @@ Lesson codes are stable: new lessons are only ever added at the end of the curri
   branching Skin-modifier trees with leaf cards, displaced rocks, a grass layer) and City Block 7-8
   (`L88`–`L89`: window frames, cornices, balconies, random floor modules, shops; cars, a crossing, street
   furniture, a traffic light, pedestrians).
+
+- **More depth in the thinnest tracks** (`L102`–`L106`, placed inside their tracks): Lighting with an HDRI
+  (a free Poly Haven HDRI, rotated with Mapping, transparent film) and Light Types & Soft Shadows (light size,
+  spot cone and blend, sun angle, warm vs cool) in Lighting; Rig a Desk Lamp (a mechanical rig with bone
+  parenting and Limit Rotation) in Rigging; Sculpting Forms: A Horned Creature (Clay Strips, Snake Hook, Crease,
+  Face Sets, Dynamic Topology) in Sculpting; and Lighting an Interior (sun and sky through a window, a light
+  portal, exposure, white balance, a practical lamp) in Realism, which prepares for The Workshop.
+
+### Changed
+
+- **Course order.** Tracks are grouped into years and listed in the order to learn them: Detail Modeling moved
+  into Year 2, the Sci-Fi Hangar into Year 3, Realism and The Workshop form Year 4, and the Graduate specialisms
+  come last so the Capstone is the final lesson. Lesson codes are unchanged.
+- **Next follows the course.** The Next button at the end of a lesson now goes to the next lesson in course
+  order (for example Natural World 6 → Natural World 7 bonus chapter), not the next lesson number.
+- Overlapping lessons now point at each other: the Year 2 mug (`L41`) builds on `L6`, the Workshop's reference
+  board builds on `L90`, and its lighting chapter on `L106`.
+- Track blurbs updated (Natural World and City Block have eight chapters); The Workshop's passes are numbered
+  1-7; forward references to Graduate lessons are labelled.
 
 ## 1.1.0 (2026-11-28)
 

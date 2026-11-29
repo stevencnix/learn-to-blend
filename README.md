@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://www.blender.org/download/"><img alt="Blender 5.0+" src="https://img.shields.io/badge/Blender-5.0%2B-F5792A?logo=blender&logoColor=white"></a>
   <img alt="Extension" src="https://img.shields.io/badge/type-Blender%20extension-3B4252">
-  <img alt="101 lessons" src="https://img.shields.io/badge/lessons-101-FF9E28">
-  <img alt="923 steps" src="https://img.shields.io/badge/steps-923-FF9E28">
+  <img alt="106 lessons" src="https://img.shields.io/badge/lessons-106-FF9E28">
+  <img alt="964 steps" src="https://img.shields.io/badge/steps-964-FF9E28">
   <img alt="5 projects" src="https://img.shields.io/badge/projects-5-2E8B57">
   <img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-3B4252">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
@@ -63,10 +63,18 @@ four full projects, to graduate topics and a capstone scene of your own.
 
 ## 📚 Curriculum
 
-101 lessons in 22 tracks, from your first orbit around the viewport to a capstone of your own: 32 core
-lessons, an 8-chapter environment project, Year 2's production asset skills, Year 3's three worlds, the
-Graduate specialisms, Detail Modeling, the Sci-Fi Hangar, and the Realism track that ends in The Workshop,
-an original, detailed interior built in passes from free CC0 assets.
+106 lessons in 22 tracks, from your first orbit around the viewport to a capstone of your own, in five stages:
+
+- **Year 1:** 32 core lessons, one tool at a time, then the Subway Station project
+- **Year 2:** production asset skills, then detailed modelling (hard-surface, greebles, a human, a vehicle)
+- **Year 3:** four scene projects: Natural World, City Block, Stylised World and the Sci-Fi Hangar
+- **Year 4:** Realism (references, photo textures, kitbashing, people), then The Workshop, an original
+  interior built in detail passes from free CC0 assets
+- **Graduate:** standalone specialisms, ending with the Capstone, a scene of your own
+
+The Learn panel lists the tracks in this order, and **Next** at the end of a lesson follows it. Lesson codes
+(`L1`, `L2`, ...) record when a lesson was added, so a few appear out of numeric order (for example the Natural
+World bonus chapters `L86`–`L87`, or `L102`–`L103` in Lighting); the codes never change, so your progress and notes stay valid.
 Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · 🔴 Expert
 
 | Track | Lessons |
@@ -75,28 +83,28 @@ Levels: 🟢 Beginner · 🔵 Novice · 🟣 Intermediate · 🟠 Advanced · �
 | **2 · Modeling Fundamentals** | `L5` 🟢 Edit Mode: Build a Little House · `L6` 🔵 Model a Coffee Mug · `L7` 🔵 Selections & Proportional Editing *(terrain)* |
 | **3 · Modifiers** | `L8` 🔵 The Modifier Stack · `L9` 🔵 Mirror & Array *(table and stairs)* · `L10` 🟣 Booleans: Carve a Die · `L11` 🔵 **Project: The Interactive Donut** |
 | **4 · Materials & Texturing** | `L12` 🟢 Materials & the Principled BSDF · `L13` 🟣 Shader Nodes & Procedural Textures · `L14` 🟣 UV Unwrapping & Image Textures |
-| **5 · Lighting, Camera & Rendering** | `L15` 🔵 Three-Point Lighting · `L16` 🔵 Camera & Rendering *(depth of field, EEVEE vs Cycles)* |
+| **5 · Lighting, Camera & Rendering** | `L15` 🔵 Three-Point Lighting · `L16` 🔵 Camera & Rendering *(depth of field, EEVEE vs Cycles)* · `L102` 🔵 Lighting with an HDRI · `L103` 🔵 Light Types & Soft Shadows |
 | **6 · Animation** | `L17` 🔵 Keyframes: A Bouncing Ball · `L18` 🟣 Constraints: A Camera Fly-Around |
-| **7 · Rigging** | `L19` 🟣 Armatures: Rig a Bendy Tube *(auto weights, IK, weight paint)* |
-| **8 · Sculpting** | `L20` 🔵 Sculpting Basics *(remesh, brushes, masks, multires)* |
+| **7 · Rigging** | `L19` 🟣 Armatures: Rig a Bendy Tube *(auto weights, IK, weight paint)* · `L104` 🟣 Rig a Desk Lamp: Bone Parenting & Limits |
+| **8 · Sculpting** | `L20` 🔵 Sculpting Basics *(remesh, brushes, masks, multires)* · `L105` 🟣 Sculpting Forms: A Horned Creature |
 | **9 · Curves & Procedural** | `L21` 🔵 Text & Curves · `L22` 🟣 Lathe a Wine Glass *(Screw)* · `L23` 🟠 Geometry Nodes: Scatter Rocks |
 | **10 · Physics & Simulation** | `L24` 🔵 Rigid Bodies: Topple a Tower · `L25` 🟣 Cloth: Drape a Tablecloth |
 | **11 · Advanced & Expert Modeling** | `L26` 🟠 Hard-Surface Workflow · `L27` 🟠 Creases & Support Loops · `L28` 🔴 Retopology Basics |
 | **12 · The Full Suite** | `L29` 🟣 Compositing · `L30` 🔵 Video Sequencer · `L31` 🔵 Grease Pencil · `L32` 🟠 Python Scripting |
-| **13 · Project: Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
+| **13 · Year 1: Project · Subway Station** | `L33` 🟣 Blockout & Scale · `L34` 🟣 Modular Tile Kit · `L35` 🟣 Track & Tunnel · `L36` 🟣 Props as Assets · `L37` 🟠 Surfaces & Grime · `L38` 🟠 Underground Lighting · `L39` 🟠 Set Dressing · `L40` 🟠 The Hero Shot |
 | **14 · Year 2: Making Assets** | `L41` 🟣 Real-World Scale: A Coffee Mug · `L42` 🟠 Weathered Materials: A Rusty Barrel · `L43` 🟠 Trim Sheets & Decals · `L44` 🟠 Baking: High Poly to Low Poly · `L45` 🟣 Shape Keys & Drivers · `L46` 🟣 Hair & Fur · `L47` 🟣 Link, Append & Library Overrides |
-| **15 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot · bonus: `L86` 🔴 Detailed Trees · `L87` 🟠 Rocks & Grass |
-| **16 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot · bonus: `L88` 🔴 Facade Detail · `L89` 🟠 Street Life |
-| **17 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
-| **18 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
-| **19 · Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
-| **20 · Project: Sci-Fi Hangar** | `L78` 🟠 Blockout & Scale · `L79` 🟠 Panelled Walls & Beams · `L80` 🟠 Floor, Landing Pad & Lights · `L81` 🔴 The Dropship · `L82` 🟠 Greebles, Cables & Pipes · `L83` 🟣 Crew & Cargo · `L84` 🔴 Lighting & Atmosphere · `L85` 🟠 The Hero Shot |
-| **21 · Realism** | `L90` 🟣 Reading a Reference · `L91` 🟣 Photo Textures (PBR) · `L92` 🟠 Kitbashing with a Modular Kit · `L93` 🟠 People with MPFB |
-| **22 · Project: The Workshop** | `L94` 🟠 Plan the Shot · `L95` 🟠 The Room · `L96` 🔴 The Workbench · `L97` 🔴 The Bicycle · `L98` 🔴 Small Things & Story · `L99` 🔴 Surfaces & Wear · `L100` 🔴 Light & Air · `L101` 🔴 Life, Camera & Your Detail Pass |
+| **15 · Year 2: Detail Modeling** | `L73` 🟠 Hard-Surface Detail: A Sci-Fi Hull Panel · `L74` 🟠 Greebles & Kitbashing · `L75` 🟠 A Human Base Mesh with the Skin Modifier · `L76` 🟠 A Vehicle from Blueprints: Hover Car · `L77` 🟣 Cables, Pipes & Hoses |
+| **16 · Year 3: Project · Natural World** | `L48` 🟣 Terrain · `L49` 🟣 Grass, Rock & Snow · `L50` 🟣 The Lake · `L51` 🟠 A Geometry Nodes Forest · `L52` 🟠 Sky & Atmosphere · `L53` 🟠 The Landscape Shot · bonus: `L86` 🔴 Detailed Trees · `L87` 🟠 Rocks & Grass |
+| **17 · Year 3: Project · City Block** | `L54` 🟣 Street Layout · `L55` 🟣 A Modular Building Kit · `L56` 🟠 The Building Generator · `L57` 🟣 Street Details · `L58` 🟠 Night Lighting · `L59` 🟠 The Street Shot · bonus: `L88` 🔴 Facade Detail · `L89` 🟠 Street Life |
+| **18 · Year 3: Project · Stylised World** | `L60` 🟣 Island & Cottage · `L61` 🟠 Toon Shading · `L62` 🟠 Ink Outlines · `L63` 🟣 Sky, Sea & Clouds · `L64` 🟣 The Diorama Shot |
+| **19 · Year 3: Project · Sci-Fi Hangar** | `L78` 🟠 Blockout & Scale · `L79` 🟠 Panelled Walls & Beams · `L80` 🟠 Floor, Landing Pad & Lights · `L81` 🔴 The Dropship · `L82` 🟠 Greebles, Cables & Pipes · `L83` 🟣 Crew & Cargo · `L84` 🔴 Lighting & Atmosphere · `L85` 🟠 The Hero Shot |
+| **20 · Year 4: Realism** | `L90` 🟣 Reading a Reference · `L91` 🟣 Photo Textures (PBR) · `L92` 🟠 Kitbashing with a Modular Kit · `L93` 🟠 People with MPFB · `L106` 🟠 Lighting an Interior |
+| **21 · Year 4: Project · The Workshop** | `L94` 🟠 Plan the Shot · `L95` 🟠 The Room · `L96` 🔴 The Workbench · `L97` 🔴 The Bicycle · `L98` 🔴 Small Things & Story · `L99` 🔴 Surfaces & Wear · `L100` 🔴 Light & Air · `L101` 🔴 Life, Camera & Your Detail Pass |
+| **22 · Graduate: Specialisms** | `L65` 🔴 Simulation Nodes: Falling Snow · `L66` 🟠 Character Rig with Rigify · `L67` 🟠 A Walk Cycle · `L68` 🟠 Fire, Smoke & Liquid · `L69` 🔴 Render Passes, View Layers & Light Linking · `L70` 🟣 Game Export: glTF & USD · `L71` 🟠 Write Your Own Add-on · `L72` 🔴 **Capstone: Your Own Scene** |
 
 Every step of every lesson is listed in **[LESSONS.md](LESSONS.md)**.
 
-## 🚇 Project: Subway Station
+## 🚇 Year 1 Project: Subway Station
 
 <p align="center">
   <img src="assets/subway-render.jpg" alt="Cycles render of the finished subway station: tiled wall, green columns, benches, a fluorescent light and a red signal glowing in the tunnel mouth" width="100%">
@@ -139,6 +147,24 @@ Seven standalone lessons, each one a professional technique applied to a real as
 | `L45` Shape Keys & Drivers | A squishy slime with a control | Basis and shape keys, Copy as New Driver, animating a control |
 | `L46` Hair & Fur | A fluffy creature | Empty Hair, Generate / Frizz Hair Curves, Principled Hair BSDF, Curves Sculpt Mode |
 | `L47` Link, Append & Overrides | A street lamp and traffic cone from a library file | Linking, library overrides, appending, asset library folders |
+
+## 🔩 Year 2: Detail Modeling
+
+<p align="center">
+  <img src="assets/detail-modeling.jpg" alt="Five renders: a sci-fi hull panel with seams, an orange hatch and bolts; a wall covered in scattered greebles; a smooth human mannequin beside a height guide; a red hover car with a glass cabin, glowing headlights and hover pods; and a bundle of sagging cables over a pipe with clamp rings" width="100%">
+  <br><sub>What you make in <b>L73–L77</b>, rendered in Cycles.</sub>
+</p>
+
+The techniques behind realistic, detailed models. The builders from these lessons also furnish the
+upcoming Sci-Fi Hangar project.
+
+| Lesson | You make | You learn |
+|---|---|---|
+| `L73` Hard-Surface Detail | A sci-fi hull panel | Big/medium/small detail, panel seams, hatches, mirrored bolts, Bevel + Weighted Normal |
+| `L74` Greebles & Kitbashing | A wall covered in mechanical detail | A reusable kit, Poisson scattering, aligning instances to the surface |
+| `L75` Human Base Mesh | A 1.75 m mannequin | 8-head proportions, vertex skeletons, Mirror, the Skin modifier, skin radii |
+| `L76` Vehicle from Blueprints | A hover car | Reference blueprints, stations, profile and belt line, mirror modelling, material zones |
+| `L77` Cables, Pipes & Hoses | Cable bundles and a clamped pipe | Bezier curves, Bevel Depth, sag, Array (Fit Curve) + Curve modifier |
 
 ## 🏔️ Year 3 Project: Natural World
 
@@ -189,43 +215,7 @@ A six-chapter world build in one scene, with checkpoints so you can start at any
 | `L63` Sky, Sea & Clouds | A gradient sky, banded toon sea, a metaball cloud | World gradients, Wave Texture bands, metaballs |
 | `L64` The Diorama Shot | A square orthographic render | Standard vs AgX, orthographic cameras, Ortho Scale |
 
-## 🎓 Graduate: Specialisms
-
-<p align="center">
-  <img src="assets/graduate.jpg" alt="Three renders: a Rigify-rigged blocky hero crouching with feet planted, the same hero at the passing pose of a walk cycle, and snowflakes from a Simulation Zone drifting down onto the ground" width="100%">
-  <br><sub>A Rigify crouch (<b>L66</b>), the passing pose of the walk cycle (<b>L67</b>) and simulation-node snow (<b>L65</b>).</sub>
-</p>
-
-| Lesson | You learn |
-|---|---|
-| `L65` Simulation Nodes | Simulation Zones, Delta Time, noise wind, selections, instancing, baking |
-| `L66` Rigify | Bundled add-ons, meta-rigs, Generate Rig, binding to DEF bones, rig controls |
-| `L67` A Walk Cycle | Contact and passing poses, flipped pose paste, body bob, cyclic F-curves |
-| `L68` Fire, Smoke & Liquid | Mantaflow domains and flows, Quick Effects, resolution, blackbody flames, baking |
-| `L69` Passes & Light Linking | Mist and Cryptomatte, light linking, multi-layer EXR, view layers and holdouts, compositing |
-| `L70` Game Export | Applying transforms, naming, glTF (.glb) and USD export |
-| `L71` Write Your Own Add-on | Operators, properties, registration, menus, extension manifests |
-| `L72` Capstone | Your own scene, judged by a checklist of technical and artistic goals |
-
-## 🔩 Detail Modeling
-
-<p align="center">
-  <img src="assets/detail-modeling.jpg" alt="Five renders: a sci-fi hull panel with seams, an orange hatch and bolts; a wall covered in scattered greebles; a smooth human mannequin beside a height guide; a red hover car with a glass cabin, glowing headlights and hover pods; and a bundle of sagging cables over a pipe with clamp rings" width="100%">
-  <br><sub>What you make in <b>L73–L77</b>, rendered in Cycles.</sub>
-</p>
-
-The techniques behind realistic, detailed models. The builders from these lessons also furnish the
-upcoming Sci-Fi Hangar project.
-
-| Lesson | You make | You learn |
-|---|---|---|
-| `L73` Hard-Surface Detail | A sci-fi hull panel | Big/medium/small detail, panel seams, hatches, mirrored bolts, Bevel + Weighted Normal |
-| `L74` Greebles & Kitbashing | A wall covered in mechanical detail | A reusable kit, Poisson scattering, aligning instances to the surface |
-| `L75` Human Base Mesh | A 1.75 m mannequin | 8-head proportions, vertex skeletons, Mirror, the Skin modifier, skin radii |
-| `L76` Vehicle from Blueprints | A hover car | Reference blueprints, stations, profile and belt line, mirror modelling, material zones |
-| `L77` Cables, Pipes & Hoses | Cable bundles and a clamped pipe | Bezier curves, Bevel Depth, sag, Array (Fit Curve) + Curve modifier |
-
-## 🚀 Project: Sci-Fi Hangar
+## 🚀 Year 3 Project: Sci-Fi Hangar
 
 <p align="center">
   <img src="assets/hangar-render.jpg" alt="Cycles render of the sci-fi hangar: a white dropship with swept wings and engines on a landing pad ringed by cyan lights, fuel hoses running to it, crew in orange flight suits, panelled dark walls covered in machinery, ceiling beams with light strips, and warm hazy sunlight pouring through the hangar door" width="100%">
@@ -245,7 +235,7 @@ An eight-chapter detailed environment that puts the Detail Modeling lessons to w
 | `L84` Lighting & Atmosphere | Sunlight through the door, light strips, spotlights, haze | Motivated lighting, god rays, warm vs cool |
 | `L85` The Hero Shot | The final render | Low heroic angles, depth of field, glare, lens distortion |
 
-## 📷 Realism & Project: The Workshop
+## 📷 Year 4: Realism & Project: The Workshop
 
 Realistic detail comes from a method, not from modelling everything at once: plan the shot, decide where the
 detail goes, then build in passes from the room's big shapes down to the dust in the air. The Realism track
@@ -272,6 +262,24 @@ people are made with the free [MPFB](https://extensions.blender.org/add-ons/mpfb
 Show Me gives you a working starting point at each step. The finished image depends on your own detail pass
 against your reference board, as it does for professional artists.
 
+## 🎓 Graduate: Specialisms
+
+<p align="center">
+  <img src="assets/graduate.jpg" alt="Three renders: a Rigify-rigged blocky hero crouching with feet planted, the same hero at the passing pose of a walk cycle, and snowflakes from a Simulation Zone drifting down onto the ground" width="100%">
+  <br><sub>A Rigify crouch (<b>L66</b>), the passing pose of the walk cycle (<b>L67</b>) and simulation-node snow (<b>L65</b>).</sub>
+</p>
+
+| Lesson | You learn |
+|---|---|
+| `L65` Simulation Nodes | Simulation Zones, Delta Time, noise wind, selections, instancing, baking |
+| `L66` Rigify | Bundled add-ons, meta-rigs, Generate Rig, binding to DEF bones, rig controls |
+| `L67` A Walk Cycle | Contact and passing poses, flipped pose paste, body bob, cyclic F-curves |
+| `L68` Fire, Smoke & Liquid | Mantaflow domains and flows, Quick Effects, resolution, blackbody flames, baking |
+| `L69` Passes & Light Linking | Mist and Cryptomatte, light linking, multi-layer EXR, view layers and holdouts, compositing |
+| `L70` Game Export | Applying transforms, naming, glTF (.glb) and USD export |
+| `L71` Write Your Own Add-on | Operators, properties, registration, menus, extension manifests |
+| `L72` Capstone | Your own scene, judged by a checklist of technical and artistic goals |
+
 ## 🗺️ Roadmap
 
 The goal was a complete Blender education, from first steps to graduate-level specialisms. Every stage
@@ -279,15 +287,11 @@ below is now built.
 
 | Stage | Lessons and projects |
 |---|---|
-| ✅ **Year 1: Foundations to expert tools** | `L1`–`L32`, plus the Subway Station project (`L33`–`L40`) |
-| ✅ **Year 2: Making assets** | `L41`–`L47`: scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking |
-| ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`) · **City Block** (`L54`–`L59`) · **Stylised World** (`L60`–`L64`) |
-| ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, **Capstone** |
-| ✅ **Detail Modeling** | `L73`–`L77`: hard-surface panels, greebles, human base mesh, vehicle from blueprints, cables |
-| ✅ **Project: Sci-Fi Hangar** | `L78`–`L85`: a detailed environment with a dropship, crew, machinery and god-ray lighting |
-| ✅ **Year 3 bonus chapters** | `L86`–`L87` Natural World: detailed trees, rocks & grass · `L88`–`L89` City Block: facade detail, street life |
-| ✅ **Realism** | `L90`–`L93`: references, photo textures, kitbashing a modular kit, people with MPFB |
-| ✅ **Project: The Workshop** | `L94`–`L101`: the final project, an original interior built in detail passes, ending in your own detail pass |
+| ✅ **Year 1: Foundations to expert tools** | `L1`–`L32` (plus `L102`–`L105`: HDRIs, light types, a mechanical rig, sculpting forms), then the Subway Station project (`L33`–`L40`) |
+| ✅ **Year 2: Assets and detail** | Making Assets (`L41`–`L47`): scale, weathering, trim sheets & decals, baking, shape keys & drivers, hair, linking · Detail Modeling (`L73`–`L77`): hard-surface panels, greebles, human base mesh, vehicle, cables |
+| ✅ **Year 3: Scenes & worlds** | **Natural World** (`L48`–`L53`, `L86`–`L87`) · **City Block** (`L54`–`L59`, `L88`–`L89`) · **Stylised World** (`L60`–`L64`) · **Sci-Fi Hangar** (`L78`–`L85`) |
+| ✅ **Year 4: Realism** | Realism (`L90`–`L93`, `L106`): references, photo textures, kitbashing, people with MPFB, interior lighting · **The Workshop** (`L94`–`L101`): an original interior built in detail passes |
+| ✅ **Graduate: Specialisms** | `L65`–`L72`: simulation nodes, Rigify, walk cycle, Mantaflow, passes & light linking, game export, add-ons, ending with the **Capstone** |
 | 💡 **Ideas for later** | Sculpting a character head · cloth for clothing · Grease Pencil 2D animation · procedural texturing deep-dive · camera tracking · more projects |
 
 New lessons are always added at the end, so existing lesson codes never change.

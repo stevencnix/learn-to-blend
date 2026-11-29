@@ -16,7 +16,7 @@ from .t03_modifiers import _apply_scale
 from .t04_materials import _shading_is, _set_shading
 from .t12_suite import _ctree, _insert, solve_new_comp, chk_glare_type, solve_glare_type, _c_feeds
 
-TRACK = "Project: Subway Station"
+TRACK = "Year 1: Project · Subway Station"
 PROJECT = "Subway Station"
 
 # ---------------------------------------------------------------------------

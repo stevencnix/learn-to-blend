@@ -12,7 +12,7 @@ import os
 from ._common import *
 from .. import assets as A
 
-TRACK = "Realism"
+TRACK = "Year 4: Realism"
 MPFB = "bl_ext.user_default.mpfb"
 
 

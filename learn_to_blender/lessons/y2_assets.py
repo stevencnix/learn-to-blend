@@ -228,8 +228,8 @@ def _ref_bevel(R):
 L_MUG = Lesson(
     "y2_scale", "Real-World Scale: A Coffee Mug", 3,
     """Assets have to be built at their real size: a mug must be 10 cm tall, not "about 2 units". If the size is
-wrong, lighting, bevels, physics, depth of field and every scene you put the asset in go wrong with it. You'll
-model a mug to measurements, fix an object that was scaled the wrong way and add a bevel sized for it.""",
+wrong, lighting, bevels, physics, depth of field and every scene you put the asset in go wrong with it. In L6
+you modelled a mug by eye; this time you'll model one to real measurements, fix an object that was scaled the wrong way and add a bevel sized for it.""",
     track=TRACK, minutes=15, setup=_setup_mug, ref_offset=(0, 0.2, 0), ref_label_z=0.14,
     goals=["Scene units in centimetres", "Typing sizes with units (4cm, 5mm)",
            "Adjust Last Operation", "Inset and extrude to exact depths", "Join objects (Ctrl J)",

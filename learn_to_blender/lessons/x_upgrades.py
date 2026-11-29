@@ -1284,7 +1284,8 @@ round lamps (red at the top). Give the red lamp a glowing material and the other
 is on red.""",
              chk_traffic_light, keys="Cylinder pole · box head · 3 lamps · red emission", solve=solve_traffic_light,
              mode='OBJECT'),
-        Step("People", """Append the L75 mannequin and pose its arms down (as in Hangar 6). Place at least six
+        Step("People", """Append the L75 mannequin and pose its arms down (in Edit Mode, select each arm and rotate it
+around the shoulder). Place at least six
 people on the pavements: a pair chatting, someone waiting at the crossing, others walking. Give them
 different coat colours. Shift+D copies can each be re-posed.""",
              chk_pedestrians, keys="Append · pose arms · Shift D · R Z · new coat material", solve=solve_pedestrians,

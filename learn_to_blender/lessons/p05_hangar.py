@@ -17,7 +17,7 @@ from .p01_subway import ensure_coll, chk_coll_active, solve_coll, in_coll, _find
 from .t12_suite import solve_new_comp, chk_glare_type, solve_glare_type
 from . import d_detail as D
 
-TRACK = "Project: Sci-Fi Hangar"
+TRACK = "Year 3: Project · Sci-Fi Hangar"
 PROJECT = "Sci-Fi Hangar"
 
 SPEC = {   # key: (size, centre)
@@ -1417,7 +1417,7 @@ Denoise on. Output: 1920 x 1080.""",
 vehicle, people, machinery and cinematic light.""", interactive=True),
         Step("Push it further", """• Panel lines on the dropship (bevel edge loops, extrude inward) and decals (L43)
 • Weathering on the hull: edge wear and grime (L42), dirt under the engines
-• Animate: engines spooling up (emission), the crew walking (L67), a camera push-in
+• Animate: engines spooling up (emission), the crew walking (Graduate: A Walk Cycle, L67), a camera push-in
 • Swap the planet outside for a starfield and a docking-bay force field"""),
     ],
     outro="The Sci-Fi Hangar is finished: blockout, modular detail, vehicles, kitbash, people, light and "

@@ -23,7 +23,7 @@ from .t12_suite import chk_glare_type
 from . import d_detail as D
 from .. import assets as A
 
-TRACK = "Project: The Workshop"
+TRACK = "Year 4: Project · The Workshop"
 PROJECT = "Workshop"
 
 ROOM_X, ROOM_Y, ROOM_Z = 4.0, 10.0, 3.8
@@ -1117,7 +1117,7 @@ ZONES = [
 
 L1 = Lesson(
     "workshop_1_plan", "The Workshop 1 · Plan the Shot", 4,
-    """The final project is a detailed interior of your own: a bicycle-repair workshop in low afternoon sun. Realistic
+    """Year 4's project is a detailed interior of your own: a bicycle-repair workshop in low afternoon sun. Realistic
 detail doesn't come from modelling everything at once. Professionals plan the shot, decide where the detail goes,
 and then build in passes: the room's big shapes, the hero pieces, small things and story, surfaces and wear,
 light and air, and a final pass. Each chapter is one pass. Show Me always gives you a working version; the
@@ -1126,10 +1126,10 @@ final detail pass is yours.""",
     goals=["A reference board", "Detail zones and a detail budget", "An interior blockout in real metres",
            "A camera composed on the hero"],
     steps=[
-        Step("A reference board", """Collect 10-20 photos of real workshops, garages and bike shops: your own photos are
-best, and Unsplash and Pexels are free sources (check each licence). Use several photos, each for a different
-thing: how a bench is built, what hangs on a pegboard, how sunlight falls through a dusty window, where grease
-and dust collect. Keep them open next to Blender."""),
+        Step("A reference board", """In "Reading a Reference" (L90) you analysed one photo. A big scene needs a board: 10-20
+photos of real workshops, garages and bike shops, each chosen for one thing (how a bench is built, what hangs on a
+pegboard, how sunlight falls through a dusty window, where grease and dust collect). Your own photos are best;
+Unsplash and Pexels are free (check each licence). Keep the board open next to Blender."""),
         Step("Plan your detail zones", """Detail is a budget. Spend it where the camera looks. Tick each zone when you've
 written down what it needs.""", checklist=ZONES),
         Step("A Structure collection", """Make a collection "Structure" and click it to make it active.""",
@@ -1277,7 +1277,7 @@ def chk_pegboard(s):
 
 
 L3 = Lesson(
-    "workshop_3_bench", "The Workshop 3 · Pass 2: The Workbench", 5,
+    "workshop_3_bench", "The Workshop 3 · Pass 2: The Hero Workbench", 5,
     """The workbench is half of the hero, so it gets the most care. You'll build its primary forms (top, legs, shelf,
 back board), add drawers with an Array, bevel every edge so it catches the light, and hang a pegboard whose
 hundreds of holes cost no geometry at all: they're made in the shader.""",
@@ -1346,7 +1346,7 @@ def chk_stand(s):
 
 
 L4 = Lesson(
-    "workshop_4_bike", "The Workshop 4 · Pass 2: The Bicycle", 5,
+    "workshop_4_bike", "The Workshop 4 · Pass 3: The Hero Bicycle", 5,
     """The bicycle is the other half of the hero, and a great modelling exercise: it's made of a few repeated ideas.
 Spokes are one spoke repeated round the hub by an Array; tubes are curves with a bevel; the second wheel is the
 first one again. Work from photos of a real bike, and keep the proportions right (wheel base about 1 m, 700 mm
@@ -1414,7 +1414,7 @@ STORY = [
 
 
 L5 = Lesson(
-    "workshop_5_props", "The Workshop 5 · Pass 3: Small Things & Story", 5,
+    "workshop_5_props", "The Workshop 5 · Pass 4: Small Things & Story", 5,
     """Tertiary detail is what makes people believe a place is real: the things someone uses every day. You'll put
 scanned tools and supplies on the bench and pegboard, scatter a tray of nuts with Geometry Nodes, furnish the
 room, and then check that it all tells one story.""",
@@ -1493,7 +1493,7 @@ def chk_dust(s):
 
 
 L6 = Lesson(
-    "workshop_6_surfaces", "The Workshop 6 · Pass 4: Surfaces & Wear", 5,
+    "workshop_6_surfaces", "The Workshop 6 · Pass 5: Surfaces & Wear", 5,
     """Clean, uniform surfaces are the biggest giveaway of CG. This pass gives the room photographic materials, then
 adds the marks of use: oil stains under the bike, chipped paint on its frame, and dust settling on the bench.""",
     track=TRACK, project=PROJECT, chapter=6, minutes=40,
@@ -1577,10 +1577,10 @@ def chk_motes(s):
 
 
 L7 = Lesson(
-    "workshop_7_light", "The Workshop 7 · Pass 5: Light & Air", 5,
+    "workshop_7_light", "The Workshop 7 · Pass 6: Light & Air", 5,
     """Light is what makes an interior feel real. The low afternoon sun comes through the window and cuts beams
 through dusty air; the sky fills the room with a soft cool light; tungsten bulbs and the desk lamp add warm pools.
-Every light has a source you can see.""",
+Every light has a source you can see. It's the recipe from "Lighting an Interior" (L106), at full scale.""",
     track=TRACK, project=PROJECT, chapter=7, minutes=40,
     goals=["Sun and sky together", "Practical lights", "Volumetric light beams", "Dust motes",
            "Warm against cool"],
@@ -1651,7 +1651,7 @@ DETAIL_PASS = [
 
 
 L8 = Lesson(
-    "workshop_8_final", "The Workshop 8 · Pass 6: Life, Camera & Your Detail Pass", 5,
+    "workshop_8_final", "The Workshop 8 · Pass 7: Life, Camera & Your Detail Pass", 5,
     """The last pass puts someone to work at the bench, focuses the camera, grades the image, and then hands over to you.
 The difference between a good scene and a great one is the final detail pass: render, compare, fix the biggest
 problem, and repeat, many times. Show Me has given you a complete starting point; the finished image is yours.""",

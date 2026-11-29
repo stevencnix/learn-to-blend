@@ -16,35 +16,42 @@ TRACKS = [
     Track(2, "Modeling Fundamentals", "Edit Mode and the core mesh tools: extrude, inset, loop cut, proportional editing."),
     Track(3, "Modifiers", "Non-destructive modeling with the modifier stack. Includes the donut project."),
     Track(4, "Materials & Texturing", "Principled BSDF, shader nodes, procedural textures and UV unwrapping."),
-    Track(5, "Lighting, Camera & Rendering", "Light a scene, frame a shot and render it with EEVEE or Cycles."),
+    Track(5, "Lighting, Camera & Rendering", "Light a scene, frame a shot and render it with EEVEE or Cycles: "
+          "three-point lighting, the camera, HDRI worlds, and every light type."),
     Track(6, "Animation", "Keyframes, the Graph Editor, constraints and paths."),
-    Track(7, "Rigging", "Armatures, skinning and posing."),
-    Track(8, "Sculpting", "Shape digital clay with brushes, remeshing and symmetry."),
+    Track(7, "Rigging", "Armatures, skinning and posing: an organic rig with weights and IK, and a mechanical rig "
+          "with bone parenting and joint limits."),
+    Track(8, "Sculpting", "Shape digital clay: the main brushes, remeshing and symmetry, then forms with Clay "
+          "Strips, Snake Hook, Crease, Face Sets and Dynamic Topology."),
     Track(9, "Curves & Procedural", "Curves, text, the Screw modifier and Geometry Nodes."),
     Track(10, "Physics & Simulation", "Rigid bodies and cloth."),
     Track(11, "Advanced & Expert Modeling", "Hard-surface workflows, topology control and retopology."),
     Track(12, "The Full Suite", "Compositing, video editing, Grease Pencil and Python scripting."),
-    Track(13, "Project: Subway Station", "An eight-chapter environment build: blockout, modular kit, track, "
-          "props as assets, materials, lighting, set dressing and the final render - all in one scene."),
+    Track(13, "Year 1: Project · Subway Station", "An eight-chapter environment build: blockout, modular kit, "
+          "track, props as assets, materials, lighting, set dressing and the final render - all in one scene."),
     Track(14, "Year 2: Making Assets", "Production asset skills: real-world scale, layered weathering, "
           "trim sheets & decals, baking, shape keys & drivers, hair, and linking from libraries."),
-    Track(15, "Year 3: Project · Natural World", "A six-chapter mountain lake valley: terrain, slope and "
-          "height materials, water, a Geometry Nodes forest, a physical sky with haze, and the final shot."),
-    Track(16, "Year 3: Project · City Block", "A six-chapter night street: real street dimensions, a modular "
-          "building kit, a Geometry Nodes building generator, street details, night lighting and the shot."),
-    Track(17, "Year 3: Project · Stylised World", "A five-chapter toon island diorama: chunky modelling, "
+    Track(15, "Year 2: Detail Modeling", "Realistic, detailed modelling: hard-surface panels, greebles and "
+          "kitbashing, a human base mesh, a vehicle from blueprints, and cables & pipes."),
+    Track(16, "Year 3: Project · Natural World", "An eight-chapter mountain lake valley: terrain, slope and "
+          "height materials, water, a Geometry Nodes forest, a physical sky with haze, the landscape shot, then "
+          "detailed branching trees, rocks and grass."),
+    Track(17, "Year 3: Project · City Block", "An eight-chapter night street: real street dimensions, a modular "
+          "building kit, a Geometry Nodes building generator, street details, night lighting, the shot, then "
+          "facade detail and street life."),
+    Track(18, "Year 3: Project · Stylised World", "A five-chapter toon island diorama: chunky modelling, "
           "cel shading with Shader to RGB, inverted-hull outlines, a stylised sky and sea, an orthographic shot."),
-    Track(18, "Graduate: Specialisms", "Advanced, standalone topics: simulation nodes, Rigify characters, a walk "
-          "cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and a capstone."),
-    Track(19, "Detail Modeling", "Realistic, detailed modelling: hard-surface panels, greebles and kitbashing, "
-          "a human base mesh, a vehicle from blueprints, and cables & pipes."),
-    Track(20, "Project: Sci-Fi Hangar", "An eight-chapter detailed environment: panelled walls, a landing pad, "
-          "a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot."),
-    Track(21, "Realism", "The professional workflow for believable renders: reading a reference, photo "
-          "textures (PBR), kitbashing a modular kit, and people with MPFB - all with free CC0 assets."),
-    Track(22, "Project: The Workshop", "The final eight-chapter project: an original bicycle-repair workshop in "
-          "afternoon sun, built in detail passes - plan and blockout, the room, a hero workbench and bicycle, small "
-          "things and story, surfaces and wear, sunbeams through dusty air, and your own detail pass."),
+    Track(19, "Year 3: Project · Sci-Fi Hangar", "An eight-chapter detailed environment: panelled walls, a landing "
+          "pad, a dropship and hover car, kitbashed machinery, crew and cargo, god-ray lighting and a hero shot."),
+    Track(20, "Year 4: Realism", "The professional workflow for believable renders: reading a reference, photo "
+          "textures (PBR), kitbashing a modular kit, people with MPFB, and lighting an interior - all with free "
+          "CC0 assets."),
+    Track(21, "Year 4: Project · The Workshop", "An eight-chapter, original bicycle-repair workshop in afternoon "
+          "sun, built in detail passes: plan and blockout, the room, a hero workbench and bicycle, small things and "
+          "story, surfaces and wear, sunbeams through dusty air, and your own detail pass."),
+    Track(22, "Graduate: Specialisms", "Advanced, standalone topics: simulation nodes, Rigify characters, a walk "
+          "cycle, Mantaflow, render passes and light linking, game export, writing add-ons, and finally the "
+          "capstone: a scene of your own."),
 ]
 
 _MODULES = [
@@ -62,6 +69,7 @@ _MODULES = [
     "x_upgrades",
     "r_realism",
     "p06_workshop",
+    "x_more",
 ]
 
 ALL = []
@@ -107,10 +115,20 @@ def by_id(lesson_id):
     return _BY_ID.get(lesson_id)
 
 
+def learning_order():
+    """Every lesson in the order a learner should take them: track by track, chapters in order.
+
+    Lesson numbers only record when a lesson was added (so codes never change); this is the course order."""
+    names = [tr.name for tr in TRACKS]
+    rank = {n: i for i, n in enumerate(names)}
+    return sorted(ALL, key=lambda l: (rank.get(l.track, len(names)), l.chapter or 0, l.number))
+
+
 def next_after(lesson_id):
-    ids = [l.id for l in ALL]
+    order = learning_order()
+    ids = [l.id for l in order]
     try:
         i = ids.index(lesson_id)
     except ValueError:
         return None
-    return ALL[i + 1] if i + 1 < len(ALL) else None
+    return order[i + 1] if i + 1 < len(order) else None
